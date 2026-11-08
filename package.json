@@ -2,7 +2,7 @@
   "name": "kalost",
   "version": "0.1.0",
   "private": true,
-  "description": "Kalost: hábitos, enfoque y escudos DNS en el reino de Valdera.",
+  "description": "Kalost: hábitos, enfoque y escudos DNS en el reino de Magnar.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

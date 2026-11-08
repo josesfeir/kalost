@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kalost</title>
-<meta name="description" content="Hábitos, enfoque y escudos en el reino de Valdera.">
+<meta name="description" content="Hábitos, enfoque y escudos en el reino de Magnar.">
 <meta name="theme-color" content="#141B29">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
@@ -163,6 +163,29 @@ p{margin:0}
 .steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px}
 .steps li::marker{color:var(--niebla)}
 a.btn{text-decoration:none}
+
+/* Tutorial */
+.help{flex:none;width:44px;height:44px;margin-right:-6px;border:0;background:none;display:grid;place-items:center;color:var(--niebla);font-family:var(--f-pixel);font-weight:700;font-size:20px}
+.help::before{content:"";position:absolute;width:30px;height:30px;border:2px solid var(--pizarra);border-radius:50%}
+.help{position:relative}
+.help:hover{color:var(--marfil)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#tut{position:fixed;inset:0;z-index:70}
+.tut-block{position:absolute;inset:0;background:transparent;cursor:pointer}
+.tut-block.dim{background:rgba(8,11,18,.82)}
+.tut-hole{position:fixed;border:3px solid var(--menta);border-radius:16px;box-shadow:0 0 0 9999px rgba(8,11,18,.82);pointer-events:none;transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease}
+.tut-box{position:fixed;left:50%;width:min(428px,calc(100% - 32px));background:var(--piedra);border:3px solid var(--oro);border-radius:14px;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 3px var(--obsidiana),0 14px 36px rgba(0,0,0,.55)}
+.tut-head{display:flex;align-items:center;gap:10px}
+.tut-sprite{flex:none;display:block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.tut-name{font-family:var(--f-pixel);font-size:20px;font-weight:700;color:var(--menta)}
+.tut-step{font-size:13px;color:var(--niebla);font-variant-numeric:tabular-nums}
+.tut-skip{margin-left:auto;min-height:44px;padding:0 6px;border:0;background:none;color:var(--niebla);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tut-text{font-size:17px;line-height:1.4;min-height:4.2em;cursor:pointer}
+.tut-actions{display:flex;gap:8px;justify-content:flex-end}
+.tut-actions .btn{min-width:110px}
+.tut-ready #tut-next{animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(3px)}}
 .err{color:var(--ambar);font-size:15px}
 .nav button[aria-current="page"]{color:var(--menta)}
 .nav button[aria-current="page"] svg{transform:translateY(-1px)}
@@ -205,11 +228,12 @@ a.btn{text-decoration:none}
 <body>
 
 <div class="app">
-  <header class="top">
+  <header class="top" id="tut-top">
     <div class="brand">
       <span id="logo" aria-hidden="true"></span>
       <span class="name">KALOST</span>
       <span class="lv" id="lv"></span>
+      <button type="button" class="help" data-act="tutorial" aria-label="Ver el tutorial">?</button>
     </div>
     <div class="xpbar" role="progressbar" aria-label="Experiencia hasta el siguiente nivel" id="xpbar"><i id="xpfill"></i></div>
     <div class="xpline"><span id="xptext"></span><span id="kmtext"></span></div>
@@ -226,11 +250,30 @@ a.btn{text-decoration:none}
   <ul>
     <li><button type="button" data-go="hoy"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Hoy</button></li>
     <li><button type="button" data-go="enfoque"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Enfoque</button></li>
-    <li><button type="button" data-go="mapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Valdera</button></li>
+    <li><button type="button" data-go="mapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Magnar</button></li>
     <li><button type="button" data-go="diario"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Diario</button></li>
     <li><button type="button" data-go="escudos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Escudos</button></li>
   </ul>
 </nav>
+
+<div id="tut" hidden>
+  <div class="tut-block" id="tut-block"></div>
+  <div class="tut-hole" id="tut-hole" hidden></div>
+  <section class="tut-box" id="tut-box" role="dialog" aria-modal="true" aria-labelledby="tut-name" aria-describedby="tut-sr">
+    <div class="tut-head">
+      <span class="tut-sprite" id="tut-sprite" aria-hidden="true"></span>
+      <span class="tut-name" id="tut-name">Lumen</span>
+      <span class="tut-step" id="tut-step"></span>
+      <button type="button" class="tut-skip" id="tut-skip" data-act="tut-skip">Saltar</button>
+    </div>
+    <p class="tut-text" id="tut-text" aria-hidden="true"></p>
+    <p class="sr" id="tut-sr" aria-live="polite"></p>
+    <div class="tut-actions">
+      <button type="button" class="btn ghost" data-act="tut-back" id="tut-back">Atrás</button>
+      <button type="button" class="btn menta" data-act="tut-next" id="tut-next">Siguiente</button>
+    </div>
+  </section>
+</div>
 
 <section class="overlay" id="ov-impulso" role="dialog" aria-modal="true" aria-label="Pequeño Monstruo" hidden></section>
 <section class="overlay" id="ov-gran" role="dialog" aria-modal="true" aria-label="Gran Monstruo" hidden></section>
@@ -248,7 +291,7 @@ var ATTRS = [
   {id:'foco',name:'Foco'},{id:'calma',name:'Calma'},{id:'cuerpo',name:'Cuerpo'},{id:'vinculos',name:'Vínculos'}
 ];
 var STOPS = [
-  {km:0, name:'Claro del Despertar', note:'Aquí llegaste a Valdera.'},
+  {km:0, name:'Claro del Despertar', note:'Aquí llegaste a Magnar.'},
   {km:10, name:'Aldea del Alba', note:'Libera la primera mentira.', lie:0},
   {km:25, name:'Bosque de Bruma', note:'Libera la segunda mentira.', lie:1},
   {km:45, name:'Puente de Piedra', note:'Libera la tercera mentira.', lie:2},
@@ -435,14 +478,14 @@ function renderHoy(){
   var day=daysBetween(S.start,today())+1;
   var done=S.quests.filter(function(q){return q.done}).length;
   var h='';
-  h+='<div style="display:flex;flex-direction:column;gap:2px"><p class="sub small">Día '+day+' en Valdera</p><h1 class="pixel" style="font-size:30px;line-height:1.1">Una misión a la vez.</h1></div>';
+  h+='<div style="display:flex;flex-direction:column;gap:2px"><p class="sub small">Día '+day+' en Magnar</p><h1 class="pixel" style="font-size:30px;line-height:1.1">Una misión a la vez.</h1></div>';
 
-  h+='<section class="card main" aria-labelledby="m-main"><p class="eyebrow" id="m-main" style="color:var(--oro)">Misión principal</p>';
+  h+='<section class="card main" id="tut-main" aria-labelledby="m-main"><p class="eyebrow" id="m-main" style="color:var(--oro)">Misión principal</p>';
   h+='<label class="sub small" for="main-input">Lo más importante de hoy</label>';
   h+='<input class="input" id="main-input" value="'+esc(S.main)+'" maxlength="80" autocomplete="off">';
   h+='<button type="button" class="btn oro full" data-act="go-focus">Empezar enfoque de 25 min</button></section>';
 
-  h+='<section class="card" aria-labelledby="m-quests"><div class="row" style="justify-content:space-between"><h2 id="m-quests" style="font-size:18px">Misiones de hoy</h2><span class="sub small" style="font-variant-numeric:tabular-nums">'+done+' de '+S.quests.length+'</span></div>';
+  h+='<section class="card" id="tut-quests" aria-labelledby="m-quests"><div class="row" style="justify-content:space-between"><h2 id="m-quests" style="font-size:18px">Misiones de hoy</h2><span class="sub small" style="font-variant-numeric:tabular-nums">'+done+' de '+S.quests.length+'</span></div>';
   h+='<ul class="quests">';
   S.quests.forEach(function(q){
     h+='<li class="quest'+(q.done?' done':'')+'"><button type="button" class="check" data-act="quest" data-id="'+q.id+'" aria-pressed="'+q.done+'"><span class="box">'+(q.done?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="'+C.obs+'" stroke-width="3.5" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>':'')+'</span><span class="qname">'+esc(q.name)+'</span><span class="qtag" style="color:'+ATTR_COLOR[q.attr]+'">'+attrIcon(q.attr,16)+'</span></button>';
@@ -455,14 +498,14 @@ function renderHoy(){
   h+='<button class="btn menta" type="submit" style="padding:0 14px">Añadir</button></form>';
   h+='<p class="sub small">Cada misión hecha: +10 XP y +1 km.</p></section>';
 
-  h+='<section aria-labelledby="m-attrs" style="display:flex;flex-direction:column;gap:8px"><h2 id="m-attrs" style="font-size:18px">Atributos</h2><div class="attrs">';
+  h+='<section id="tut-attrs" aria-labelledby="m-attrs" style="display:flex;flex-direction:column;gap:8px"><h2 id="m-attrs" style="font-size:18px">Atributos</h2><div class="attrs">';
   ATTRS.forEach(function(a){h+='<div class="attr"><span style="color:'+ATTR_COLOR[a.id]+'">'+attrIcon(a.id,22)+'</span><b>'+(S.attrs[a.id]||0)+'</b><span>'+a.name+'</span></div>'});
   h+='</div></section>';
 
   h+='<section aria-label="Los dos monstruos" class="monsters">';
-  h+='<button type="button" class="mon peq" data-act="impulso">'+sprite(PEQ,PEQ_PAL,46)+'<span class="t">Pequeño Monstruo</span><span class="d">Tengo un impulso</span></button>';
+  h+='<button type="button" class="mon peq" id="tut-peq" data-act="impulso">'+sprite(PEQ,PEQ_PAL,46)+'<span class="t">Pequeño Monstruo</span><span class="d">Tengo un impulso</span></button>';
   var st=liesStanding();
-  h+='<button type="button" class="mon gran" data-act="gran">'+sprite(GRAN,GRAN_PAL,46)+'<span class="t">Gran Monstruo</span><span class="d">'+(st?st+(st===1?' mentira en pie':' mentiras en pie'):'Ya no le queda ninguna mentira')+'</span></button>';
+  h+='<button type="button" class="mon gran" id="tut-gran" data-act="gran">'+sprite(GRAN,GRAN_PAL,46)+'<span class="t">Gran Monstruo</span><span class="d">'+(st?st+(st===1?' mentira en pie':' mentiras en pie'):'Ya no le queda ninguna mentira')+'</span></button>';
   h+='</section>';
   document.getElementById('view-hoy').innerHTML='<div style="display:flex;flex-direction:column;gap:18px">'+h+'</div>';
 }
@@ -474,7 +517,7 @@ function renderEnfoque(){
   var total=(T.mode==='focus'?T.len:5)*60;
   var h='<div style="display:flex;flex-direction:column;gap:2px"><p class="sub small">'+(T.mode==='focus'?'Expedición de enfoque':'Descanso en el campamento')+'</p><h1 class="pixel" style="font-size:26px;line-height:1.15">'+(T.mode==='focus'?esc(S.main||'Elige tu misión principal en Hoy'):'Levántate y estira las piernas')+'</h1></div>';
   h+='<section class="timer">';
-  h+='<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="'+C.pie+'" stroke-width="10"/><circle id="ring-arc" cx="60" cy="60" r="52" fill="none" stroke="'+(T.mode==='focus'?C.men:C.sal)+'" stroke-width="10" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>';
+  h+='<div class="ring" id="tut-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="'+C.pie+'" stroke-width="10"/><circle id="ring-arc" cx="60" cy="60" r="52" fill="none" stroke="'+(T.mode==='focus'?C.men:C.sal)+'" stroke-width="10" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>';
   h+='<div class="clock"><b id="clock" role="timer" aria-live="off">'+fmt(T.left)+'</b><span class="sub small">'+(T.mode==='focus'?'minutos de enfoque':'minutos de descanso')+'</span></div></div>';
   if(T.mode==='focus'){
     h+='<div class="presets" role="group" aria-label="Duración">';
@@ -543,7 +586,7 @@ function resetTimer(){
 /* ---------- Mapa ---------- */
 function renderMapa(){
   var h='<div style="display:flex;flex-direction:column;gap:4px"><p class="sub small">Camino a la Torre</p><h1 class="pixel" style="font-size:40px;line-height:1;color:var(--menta)">Km '+S.km+'</h1><p class="sub">Nada de lo que caminaste se borra. Cada misión suma 1 km y cada expedición de enfoque, 2.</p></div>';
-  h+='<ol class="route" aria-label="Paradas del camino">';
+  h+='<ol class="route" id="tut-route" aria-label="Paradas del camino">';
   var current=0; STOPS.forEach(function(s,i){if(S.km>=s.km) current=i});
   STOPS.forEach(function(s,i){
     var reached=S.km>=s.km;
@@ -568,7 +611,7 @@ function slipDays(){var m={};S.slips.forEach(function(s){m[s.date]=true});return
 function renderDiario(){
   var total=daysBetween(S.start,today())+1, sd=slipDays(), slipCount=Object.keys(sd).length;
   var free=Math.max(0,total-slipCount);
-  var h='<div style="display:flex;flex-direction:column;gap:4px"><p class="sub small">Reto privado · solo se guarda en este navegador</p><p class="big">'+free+(free===1?' día libre':' días libres')+'</p><p class="sub">Se suman. Nunca vuelven a cero.</p></div>';
+  var h='<div id="tut-diario" style="display:flex;flex-direction:column;gap:4px"><p class="sub small">Reto privado · solo se guarda en este navegador</p><p class="big">'+free+(free===1?' día libre':' días libres')+'</p><p class="sub">Se suman. Nunca vuelven a cero.</p></div>';
   h+='<section class="card" aria-label="Últimas cinco semanas"><div class="cal">';
   var now=new Date();
   for(var i=34;i>=0;i--){
@@ -622,7 +665,7 @@ function renderImpulso(){
     h+='</div></section>';
     h+='<div style="display:flex;gap:8px"><button type="button" class="btn ambar" style="flex:1" data-act="slept">Se durmió</button><button type="button" class="btn ghost" data-act="ate">Comió algo</button></div>';
   } else {
-    h+='<div class="stage" style="align-items:flex-start;gap:16px"><p class="big-msg" style="color:var(--ambar)">+30 XP</p><p style="font-size:26px;font-weight:700;line-height:1.15">Se durmió sin que pelearas.</p><p class="sub">Calma sube a '+S.attrs.calma+' y avanzas 1 km por Valdera.</p></div>';
+    h+='<div class="stage" style="align-items:flex-start;gap:16px"><p class="big-msg" style="color:var(--ambar)">+30 XP</p><p style="font-size:26px;font-weight:700;line-height:1.15">Se durmió sin que pelearas.</p><p class="sub">Calma sube a '+S.attrs.calma+' y avanzas 1 km por Magnar.</p></div>';
     h+='<button type="button" class="btn oro full" data-act="close">Volver a Hoy</button>';
   }
   document.querySelector('#ov-impulso').innerHTML='<div class="inner">'+h+'</div>';
@@ -678,7 +721,7 @@ function openDesliz(){D={cause:null,saved:false};show('ov-desliz');renderDesliz(
 function renderDesliz(){
   var h='<div class="ohead"><span></span><button type="button" class="close" data-act="close" aria-label="Cerrar y volver">'+X_ICON+'</button></div>';
   h+='<div style="display:flex;flex-direction:column;gap:8px"><h1 class="pixel" style="font-size:32px;line-height:1.05">Nada de lo que caminaste se borra.</h1><p class="sub" style="font-size:17px">El monstruo comió algo, nada más. Veamos qué pasó, sin juicio.</p></div>';
-  h+='<div class="stats"><div class="stat"><span>Valdera</span><b>Km '+S.km+'</b></div><div class="stat"><span>Nivel</span><b>'+level()+'</b></div><div class="stat"><span>XP</span><b>'+S.xp+'</b></div></div>';
+  h+='<div class="stats"><div class="stat"><span>Magnar</span><b>Km '+S.km+'</b></div><div class="stat"><span>Nivel</span><b>'+level()+'</b></div><div class="stat"><span>XP</span><b>'+S.xp+'</b></div></div>';
   if(!D.saved){
     h+='<section aria-labelledby="dz-q" style="display:flex;flex-direction:column;gap:10px"><h2 id="dz-q" style="font-size:17px">¿Qué había justo antes?</h2><div class="causes">';
     CAUSES.forEach(function(c){h+='<button type="button" class="chip" data-act="cause" data-id="'+c.id+'" aria-pressed="'+(D.cause===c.id)+'">'+c.label+'</button>'});
@@ -730,7 +773,7 @@ function shieldRow(it){
 }
 function renderEscudos(){
   var c=E.cfg, s=E.state, h='';
-  h+='<div style="display:flex;flex-direction:column;gap:4px"><p class="sub small">Barreras del reino</p><h1 class="pixel" style="font-size:30px;line-height:1.1">Escudos</h1><p class="sub">Bloquean sitios y apps en tus dispositivos a través de un filtro DNS. Tú decides cuáles se activan.</p></div>';
+  h+='<div id="tut-escudos" style="display:flex;flex-direction:column;gap:4px"><p class="sub small">Barreras del reino</p><h1 class="pixel" style="font-size:30px;line-height:1.1">Escudos</h1><p class="sub">Bloquean sitios y apps en tus dispositivos a través de un filtro DNS. Tú decides cuáles se activan.</p></div>';
   if(!c){
     h+='<section class="card">'+(E.err?'<p class="err">'+esc(E.err)+'</p><button type="button" class="btn ghost" data-act="sh-retry">Reintentar</button>':'<p class="sub">Cargando…</p>')+'</section>';
   } else if(!c.configured||!c.pinSet){
@@ -810,7 +853,120 @@ function closeOverlays(){
   if(lastFocus&&document.body.contains(lastFocus)) lastFocus.focus();
 }
 
+/* ---------- Tutorial (Lumen, guía del portal) ---------- */
+var LUMEN=[
+  '....l....',
+  '...lml...',
+  '..lmmml..',
+  '.lmMMMml.',
+  'lmMDMDMml',
+  '.lmMMMml.',
+  '..lmmml..',
+  '...lml...',
+  '....l....'
+];
+var LUMEN_PAL={l:'#4E9C8C',m:C.men,M:C.mar,D:C.obs};
+var TUT=[
+  {view:'hoy',t:null,text:'¡Bienvenido a Magnar! Acabas de cruzar el portal y aquí empieza tu aventura. Soy Lumen, y en un minuto te enseño cómo funciona este reino.'},
+  {view:'hoy',t:'tut-top',text:'Este es tu nivel. Todo lo que haces te da XP, y cada 100 XP subes un nivel. Aquí nada se pierde: ni la XP ni los kilómetros que camines.'},
+  {view:'hoy',t:'tut-main',text:'La misión principal es lo más importante de tu día. Escríbela aquí y pulsa el botón para empezar a trabajar en ella.'},
+  {view:'hoy',t:'tut-quests',text:'Las misiones de hoy son acciones pequeñas y concretas. Al marcar una ganas 10 XP y avanzas 1 km. Puedes añadir las tuyas y quitar las que no te sirvan.'},
+  {view:'hoy',t:'tut-attrs',text:'Cada misión sube un atributo: Foco, Calma, Cuerpo o Vínculos. Así ves en qué parte de tu vida estás creciendo.'},
+  {view:'hoy',t:'tut-peq',text:'El Pequeño Monstruo es ese impulso que aparece de golpe. Cuando lo sientas, toca aquí. No tienes que pelear con él: solo no darle de comer durante 20 minutos.'},
+  {view:'hoy',t:'tut-gran',text:'El Gran Monstruo vive en la Torre y se alimenta de mentiras. No se vence con fuerza de voluntad, sino dejando de creer lo que te dice.'},
+  {view:'enfoque',t:'tut-ring',text:'Esto es Enfoque. Elige 15, 25 o 45 minutos y dedícalos a tu misión principal. Al terminar ganas XP, Foco y 2 km.'},
+  {view:'mapa',t:'tut-route',text:'Este es el camino de Magnar hasta la Torre, a 80 km. Cada refugio que alcanzas libera una mentira del Gran Monstruo para que la desmontes.'},
+  {view:'diario',t:'tut-diario',text:'El Diario es privado. Cuenta tus días libres, que se suman y nunca vuelven a cero. Si un día el monstruo come algo, lo anotas sin culpa y descubres qué lo despertó.'},
+  {view:'escudos',t:'tut-escudos',text:'Los Escudos bloquean sitios y apps en tus dispositivos. Activarlos es inmediato. Quitarlos tarda 20 minutos, por si es el monstruo quien te lo pide.'},
+  {view:'hoy',t:null,final:true,text:''}
+];
+var TU={on:false,i:0,iv:0,done:true,text:''};
+var REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tutText(st){
+  if(!st.final) return st.text;
+  return S.tutorialDone
+    ? 'Eso es todo. Puedes volver a ver este tutorial cuando quieras con el botón «?» de arriba.'
+    : 'Eso es todo. Tu primera recompensa: +20 XP por llegar a Magnar. Si olvidas algo, el botón «?» de arriba repite este tutorial.';
+}
+function startTutorial(){
+  if(TU.on) return;
+  clearInterval(I.iv);
+  document.querySelectorAll('.overlay').forEach(function(o){o.hidden=true});
+  TU.on=true; TU.i=0;
+  document.getElementById('tut-sprite').innerHTML=sprite(LUMEN,LUMEN_PAL,36);
+  document.getElementById('tut').hidden=false;
+  document.documentElement.style.overflow='hidden'; document.body.style.overflow='hidden';
+  showTutStep();
+}
+function showTutStep(){
+  var st=TUT[TU.i];
+  if(st.view!==VIEW) go(st.view);
+  var el=st.t?document.getElementById(st.t):null;
+  if(el){var r=el.getBoundingClientRect(); window.scrollTo(0,Math.max(0,window.scrollY+r.top-(window.innerHeight-r.height)/2))}
+  document.getElementById('tut-step').textContent=(TU.i+1)+' / '+TUT.length;
+  document.getElementById('tut-back').disabled=TU.i===0;
+  document.getElementById('tut-next').textContent=st.final?'¡A jugar!':'Siguiente';
+  document.getElementById('tut-skip').hidden=!!st.final;
+  requestAnimationFrame(placeTut);
+  typeTut(tutText(st));
+  setTimeout(function(){document.getElementById('tut-next').focus({preventScroll:true})},30);
+}
+function placeTut(){
+  if(!TU.on) return;
+  var st=TUT[TU.i], el=st.t&&document.getElementById(st.t);
+  var hole=document.getElementById('tut-hole'), box=document.getElementById('tut-box'), block=document.getElementById('tut-block');
+  if(!el){
+    hole.hidden=true; block.classList.add('dim');
+    box.style.top='50%'; box.style.bottom='auto'; box.style.transform='translate(-50%,-50%)';
+    return;
+  }
+  var r=el.getBoundingClientRect(), p=6;
+  hole.hidden=false; block.classList.remove('dim');
+  hole.style.left=(r.left-p)+'px'; hole.style.top=(r.top-p)+'px';
+  hole.style.width=(r.width+p*2)+'px'; hole.style.height=(r.height+p*2)+'px';
+  box.style.transform='translateX(-50%)';
+  if(r.top+r.height/2>window.innerHeight*0.5){box.style.top='calc(12px + env(safe-area-inset-top,0px))';box.style.bottom='auto'}
+  else{box.style.bottom='calc(12px + env(safe-area-inset-bottom,0px))';box.style.top='auto'}
+}
+function typeTut(s){
+  clearInterval(TU.iv);
+  var out=document.getElementById('tut-text'), box=document.getElementById('tut-box');
+  document.getElementById('tut-sr').textContent=s;
+  TU.text=s; box.classList.remove('tut-ready');
+  if(REDUCE){out.textContent=s; TU.done=true; box.classList.add('tut-ready'); return}
+  TU.done=false; var n=0; out.textContent='';
+  TU.iv=setInterval(function(){
+    n+=2; out.textContent=s.slice(0,n);
+    if(n>=s.length){clearInterval(TU.iv); TU.done=true; box.classList.add('tut-ready')}
+  },24);
+}
+function finishTyping(){clearInterval(TU.iv); document.getElementById('tut-text').textContent=TU.text; TU.done=true; document.getElementById('tut-box').classList.add('tut-ready')}
+function tutNext(){
+  if(!TU.done){finishTyping(); return}
+  if(TU.i>=TUT.length-1){endTutorial(true); return}
+  TU.i++; showTutStep();
+}
+function tutBack(){if(TU.i>0){TU.i--; showTutStep()}}
+function endTutorial(completed){
+  clearInterval(TU.iv); TU.on=false;
+  document.getElementById('tut').hidden=true;
+  document.documentElement.style.overflow=''; document.body.style.overflow='';
+  var first=!S.tutorialDone;
+  S.tutorialDone=true; save();
+  go('hoy');
+  if(completed&&first) reward(20,0,null,'Bienvenida a Magnar');
+  var h=document.querySelector('.help'); if(h) h.focus({preventScroll:true});
+}
+window.addEventListener('resize',function(){if(TU.on) placeTut()});
+
 document.addEventListener('click',function(e){
+  if(TU.on){
+    if(e.target.closest('#tut-block')||e.target.closest('#tut-text')){tutNext();return}
+    var ta=e.target.closest('[data-act]'); if(!ta) return;
+    var act=ta.getAttribute('data-act');
+    if(act==='tut-next') tutNext(); else if(act==='tut-back') tutBack(); else if(act==='tut-skip') endTutorial(false);
+    return;
+  }
   var g=e.target.closest('[data-go]'); if(g){go(g.getAttribute('data-go'));return}
   var b=e.target.closest('[data-act]'); if(!b) return;
   var a=b.getAttribute('data-act'), id=b.getAttribute('data-id');
@@ -841,6 +997,7 @@ document.addEventListener('click',function(e){
     case 'cause': D.cause=id; renderDesliz(); break;
     case 'save-slip': if(!D.cause) break; S.slips.push({date:today(),cause:D.cause}); save(); D.saved=true; renderDesliz(); break;
     case 'shield': S.shields[id]=!S.shields[id]; save(); renderDiario(); break;
+    case 'tutorial': startTutorial(); break;
     case 'sh-set': setShield(b.getAttribute('data-kind'),id,b.getAttribute('data-on')==='true'); break;
     case 'sh-cancel': cancelShield(b.getAttribute('data-kind'),id); break;
     case 'sh-retry': E.err=''; renderEscudos(); loadEscudos(); break;
@@ -874,6 +1031,18 @@ document.addEventListener('input',function(e){
   if(e.target.id==='main-input'){S.main=e.target.value; save()}
 });
 document.addEventListener('keydown',function(e){
+  if(TU.on){
+    if(e.key==='Escape'){e.preventDefault(); endTutorial(false)}
+    else if(e.key==='ArrowRight'){e.preventDefault(); tutNext()}
+    else if(e.key==='ArrowLeft'){e.preventDefault(); tutBack()}
+    else if(e.key==='Tab'){
+      var f=[].filter.call(document.querySelectorAll('#tut-box button'),function(b){return !b.disabled&&!b.hidden});
+      var i=f.indexOf(document.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
+      else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}
+    }
+    return;
+  }
   if(e.key==='Escape'){var open=[].some.call(document.querySelectorAll('.overlay'),function(o){return !o.hidden}); if(open) closeOverlays()}
 });
 window.addEventListener('hashchange',function(){var v=location.hash.slice(1); if(v!==VIEW&&RENDER[v]) go(v)});
@@ -881,6 +1050,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){rol
 
 renderHeader();
 go(RENDER[location.hash.slice(1)]?location.hash.slice(1):'hoy');
+if(!S.tutorialDone) setTimeout(startTutorial,400);
 if('serviceWorker' in navigator && location.protocol==='https:'){
   window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
 }

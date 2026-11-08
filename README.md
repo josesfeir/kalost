@@ -1,6 +1,6 @@
 # Kalost
 
-App de hábitos con temporizador de enfoque, el mapa de Valdera, los dos monstruos y **escudos** que bloquean sitios y apps mediante un filtro DNS (NextDNS). Funciona como web app instalable en Android y iPhone.
+App de hábitos con temporizador de enfoque, el mapa de Magnar, los dos monstruos y **escudos** que bloquean sitios y apps mediante un filtro DNS (NextDNS). Funciona como web app instalable en Android y iPhone.
 
 ## Qué guarda cada parte
 
