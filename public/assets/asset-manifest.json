@@ -1,0 +1,628 @@
+{
+  "version": 1,
+  "project": "Kalost",
+  "world": "Magnar",
+  "generatedBy": "scripts/extract-assets.js",
+  "assets": [
+    {
+      "id": "brasa-idle",
+      "path": "/assets/characters/brasa-errante/sprites/brasa-idle.png",
+      "type": "sprite",
+      "width": 69,
+      "height": 75,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        588,
+        565,
+        69,
+        75
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Brasa Errante (Pequeño Monstruo) de la ficha \"Brasa Errante (32x32)\". Incluye sus chispas. Fondo quitado (color de ficha rgb(11,7,25), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "brasa-neutral",
+      "path": "/assets/characters/brasa-errante/sprites/brasa-neutral.png",
+      "type": "sprite",
+      "width": 49,
+      "height": 57,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        699,
+        595,
+        49,
+        57
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Fila \"Animaciones / Estados\", 1.ª pose: ojos de punto. Fondo quitado (color de ficha rgb(10,6,26), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "brasa-happy",
+      "path": "/assets/characters/brasa-errante/sprites/brasa-happy.png",
+      "type": "sprite",
+      "width": 49,
+      "height": 57,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        764,
+        595,
+        49,
+        57
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Fila \"Animaciones / Estados\", 2.ª pose: ojos ^ ^. Fondo quitado (color de ficha rgb(11,7,26), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "brasa-calm",
+      "path": "/assets/characters/brasa-errante/sprites/brasa-calm.png",
+      "type": "sprite",
+      "width": 51,
+      "height": 58,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        828,
+        594,
+        51,
+        58
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Fila \"Animaciones / Estados\", 3.ª pose: ojos cerrados y sonrisa. Fondo quitado (color de ficha rgb(12,8,27), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "brasa-sleep",
+      "path": "/assets/characters/brasa-errante/sprites/brasa-sleep.png",
+      "type": "sprite",
+      "width": 54,
+      "height": 64,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        895,
+        588,
+        54,
+        64
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Fila \"Animaciones / Estados\", 4.ª pose: dormida con \"z Z\". Fondo quitado (color de ficha rgb(11,7,27), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "brasa-eat",
+      "path": "/assets/characters/brasa-errante/sprites/brasa-eat.png",
+      "type": "sprite",
+      "width": 51,
+      "height": 58,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        967,
+        594,
+        51,
+        58
+      ],
+      "extractionMethod": "crop",
+      "confidence": "medium",
+      "transparentBackground": true,
+      "notes": "Fila \"Animaciones / Estados\", 5.ª pose: comiendo. El borde inferior roza la ficha. Fondo quitado (color de ficha rgb(11,7,27), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "lumen-idle",
+      "path": "/assets/characters/lumen/sprites/lumen-idle.png",
+      "type": "sprite",
+      "width": 37,
+      "height": 35,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        706,
+        431,
+        37,
+        35
+      ],
+      "extractionMethod": "crop",
+      "confidence": "medium",
+      "transparentBackground": true,
+      "notes": "Fila \"Vuelo / Flotación (8f)\", 1.ª pose. La lámina muestra 6 poses, no 8: no se crea animación. Fondo quitado (color de ficha rgb(13,8,31), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "hero-portrait",
+      "path": "/assets/characters/hero/portraits/hero-portrait.png",
+      "type": "sprite",
+      "width": 112,
+      "height": 166,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        46,
+        426,
+        112,
+        166
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": false,
+      "notes": "Ficha \"Héroe (64x64)\": busto con el fondo de la ficha (no se puede aislar sin inventar el contorno del pelo). Opaco, sin quitar fondo. Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "nav-hoy",
+      "path": "/assets/icons/navigation/nav-hoy.png",
+      "type": "icon",
+      "width": 41,
+      "height": 35,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        1014,
+        855,
+        41,
+        35
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Casa. Fondo quitado (color de ficha rgb(11,7,29), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "nav-enfoque",
+      "path": "/assets/icons/navigation/nav-enfoque.png",
+      "type": "icon",
+      "width": 34,
+      "height": 33,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        1072,
+        856,
+        34,
+        33
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Diana / mira. Fondo quitado (color de ficha rgb(11,7,27), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "nav-magnar",
+      "path": "/assets/icons/navigation/nav-magnar.png",
+      "type": "icon",
+      "width": 36,
+      "height": 35,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        1122,
+        854,
+        36,
+        35
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Castillo. Fondo quitado (color de ficha rgb(14,8,29), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "nav-diario",
+      "path": "/assets/icons/navigation/nav-diario.png",
+      "type": "icon",
+      "width": 36,
+      "height": 31,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        1174,
+        858,
+        36,
+        31
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Libro abierto. Fondo quitado (color de ficha rgb(13,8,30), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "nav-escudos",
+      "path": "/assets/icons/navigation/nav-escudos.png",
+      "type": "icon",
+      "width": 31,
+      "height": 34,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        1226,
+        855,
+        31,
+        34
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Escudo. Fondo quitado (color de ficha rgb(13,9,30), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "icon-gear",
+      "path": "/assets/icons/actions/icon-gear.png",
+      "type": "icon",
+      "width": 32,
+      "height": 31,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        1273,
+        856,
+        32,
+        31
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Engranaje. Fondo quitado (color de ficha rgb(14,9,31), tolerancia 34). También se vaciaron los huecos interiores con el color de la ficha. Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "icon-bolt",
+      "path": "/assets/icons/actions/icon-bolt.png",
+      "type": "icon",
+      "width": 26,
+      "height": 36,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        1324,
+        853,
+        26,
+        36
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Rayo. Fondo quitado (color de ficha rgb(16,12,32), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "icon-dumbbell",
+      "path": "/assets/icons/actions/icon-dumbbell.png",
+      "type": "icon",
+      "width": 39,
+      "height": 22,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        1368,
+        861,
+        39,
+        22
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Pesa. Fondo quitado (color de ficha rgb(17,13,34), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "icon-mountain",
+      "path": "/assets/icons/actions/icon-mountain.png",
+      "type": "icon",
+      "width": 42,
+      "height": 33,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        1420,
+        852,
+        42,
+        33
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Montaña. Fondo quitado (color de ficha rgb(18,13,34), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "icon-trophy",
+      "path": "/assets/icons/actions/icon-trophy.png",
+      "type": "icon",
+      "width": 38,
+      "height": 36,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        1473,
+        852,
+        38,
+        36
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Trofeo. Fondo quitado (color de ficha rgb(17,13,34), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "potion-red",
+      "path": "/assets/objects/rewards/potion-red.png",
+      "type": "sprite",
+      "width": 34,
+      "height": 44,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        467,
+        239,
+        34,
+        44
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Poción roja. Fondo quitado (color de ficha rgb(17,11,32), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "potion-blue",
+      "path": "/assets/objects/rewards/potion-blue.png",
+      "type": "sprite",
+      "width": 33,
+      "height": 44,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        508,
+        239,
+        33,
+        44
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Poción azul. Fondo quitado (color de ficha rgb(16,12,33), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "potion-teal",
+      "path": "/assets/objects/rewards/potion-teal.png",
+      "type": "sprite",
+      "width": 33,
+      "height": 43,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        548,
+        239,
+        33,
+        43
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Poción turquesa. Fondo quitado (color de ficha rgb(16,12,32), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "coin",
+      "path": "/assets/objects/rewards/coin.png",
+      "type": "sprite",
+      "width": 38,
+      "height": 39,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        590,
+        242,
+        38,
+        39
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Moneda. Fondo quitado (color de ficha rgb(18,11,33), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "gem",
+      "path": "/assets/objects/rewards/gem.png",
+      "type": "sprite",
+      "width": 32,
+      "height": 47,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        639,
+        238,
+        32,
+        47
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Gema morada. Fondo quitado (color de ficha rgb(21,12,35), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "key",
+      "path": "/assets/objects/rewards/key.png",
+      "type": "sprite",
+      "width": 35,
+      "height": 41,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        678,
+        240,
+        35,
+        41
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Llave. Fondo quitado (color de ficha rgb(21,13,34), tolerancia 34). También se vaciaron los huecos interiores con el color de la ficha. Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "chest",
+      "path": "/assets/objects/rewards/chest.png",
+      "type": "sprite",
+      "width": 46,
+      "height": 44,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        719,
+        239,
+        46,
+        44
+      ],
+      "extractionMethod": "crop",
+      "confidence": "high",
+      "transparentBackground": true,
+      "notes": "Cofre. Fondo quitado (color de ficha rgb(23,14,35), tolerancia 34). Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "bosque-de-bruma",
+      "path": "/assets/environments/magnar/landmarks/bosque-de-bruma.png",
+      "type": "background",
+      "width": 140,
+      "height": 85,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        60,
+        761,
+        140,
+        85
+      ],
+      "extractionMethod": "crop",
+      "confidence": "medium",
+      "transparentBackground": false,
+      "notes": "Miniatura recortada dentro del marco. Opaco, sin quitar fondo. Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "lago-quieto",
+      "path": "/assets/environments/magnar/landmarks/lago-quieto.png",
+      "type": "background",
+      "width": 135,
+      "height": 85,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        245,
+        761,
+        135,
+        85
+      ],
+      "extractionMethod": "crop",
+      "confidence": "medium",
+      "transparentBackground": false,
+      "notes": "Miniatura recortada dentro del marco. Opaco, sin quitar fondo. Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "ruinas-antiguas",
+      "path": "/assets/environments/magnar/landmarks/ruinas-antiguas.png",
+      "type": "background",
+      "width": 140,
+      "height": 85,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        430,
+        761,
+        140,
+        85
+      ],
+      "extractionMethod": "crop",
+      "confidence": "medium",
+      "transparentBackground": false,
+      "notes": "Miniatura recortada dentro del marco. Opaco, sin quitar fondo. Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "puente-de-piedra",
+      "path": "/assets/environments/magnar/landmarks/puente-de-piedra.png",
+      "type": "background",
+      "width": 140,
+      "height": 85,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        60,
+        893,
+        140,
+        85
+      ],
+      "extractionMethod": "crop",
+      "confidence": "medium",
+      "transparentBackground": false,
+      "notes": "Miniatura recortada dentro del marco. Opaco, sin quitar fondo. Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "campamento",
+      "path": "/assets/environments/magnar/landmarks/campamento.png",
+      "type": "background",
+      "width": 135,
+      "height": 85,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        245,
+        893,
+        135,
+        85
+      ],
+      "extractionMethod": "crop",
+      "confidence": "medium",
+      "transparentBackground": false,
+      "notes": "Miniatura recortada dentro del marco. Opaco, sin quitar fondo. Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    },
+    {
+      "id": "torre-de-magnar",
+      "path": "/assets/environments/magnar/landmarks/torre-de-magnar.png",
+      "type": "background",
+      "width": 140,
+      "height": 85,
+      "sourceReferences": [
+        "REF-14"
+      ],
+      "sourceBox": [
+        430,
+        893,
+        140,
+        85
+      ],
+      "extractionMethod": "crop",
+      "confidence": "medium",
+      "transparentBackground": false,
+      "notes": "Miniatura recortada dentro del marco. Opaco, sin quitar fondo. Las láminas son pixel art generado por IA sin cuadrícula exacta: se conservan los píxeles de origen, sin reescalar."
+    }
+  ]
+}

@@ -7,7 +7,7 @@
 <meta name="description" content="Hábitos, enfoque y escudos en el reino de Magnar.">
 <meta name="theme-color" content="#14122B">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -172,6 +172,14 @@ p{margin:0}
 .switch{flex:none;min-width:96px;min-height:44px;border-radius:22px;border:2px solid var(--pizarra);background:transparent;font-weight:700;font-size:14px;padding:0 12px}
 .switch[aria-pressed="true"]{background:var(--salvia);border-color:var(--salvia);color:var(--obsidiana)}
 .switch.cancel{border-color:var(--ambar);color:var(--ambar)}
+
+/* Recordatorios */
+.slot{display:grid;grid-template-columns:minmax(0,1fr) 112px auto;align-items:center;gap:8px;min-height:56px;padding:6px 6px 6px 14px;background:var(--obsidiana);border-radius:12px}
+.slot .lbl{font-size:15px;min-width:0}
+.slot .lbl small{display:block;font-size:13px;color:var(--niebla)}
+.slot .input{min-height:44px;padding:0 8px;font-variant-numeric:tabular-nums;color-scheme:dark}
+.slot .input:disabled{opacity:.45}
+.slot .switch{min-width:72px}
 .code{display:flex;align-items:center;gap:8px;background:var(--obsidiana);border-radius:12px;padding:6px 6px 6px 14px}
 .code code{flex:1;min-width:0;overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:14px;color:var(--menta)}
 .steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px}
@@ -529,7 +537,8 @@ function fresh(){
       {id:uid(),name:'Tres respiraciones lentas antes de comer',attr:'calma',done:false}
     ],
     lies:[false,false,false,false],
-    slips:[], shields:{}, focusMin:0, sessions:0, slept:0
+    slips:[], shields:{}, focusMin:0, sessions:0, slept:0,
+    notif:{on:false,id:null,token:null,showMission:true,slots:{morning:{on:true,t:'09:00'},afternoon:{on:true,t:'15:00'},evening:{on:true,t:'20:30'}}}
   };
 }
 var S;
@@ -543,8 +552,10 @@ try{var raw=localStorage.getItem(KEY); S=raw?JSON.parse(raw):null}catch(e){S=nul
   if(!Array.isArray(S.quests)) S.quests=base.quests;
   if(!Array.isArray(S.slips)) S.slips=[];
   if(!Array.isArray(S.lies)||S.lies.length!==4) S.lies=base.lies;
+  S.notif=Object.assign({},base.notif,S.notif);
+  S.notif.slots=Object.assign({},base.notif.slots,S.notif.slots);
 })();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} queuePush()}
 function rollDay(){
   var t=today();
   if(S.day!==t){S.day=t; S.quests.forEach(function(q){q.done=false}); save()}
@@ -619,6 +630,7 @@ function renderHoy(){
   var st=liesStanding();
   h+='<button type="button" class="mon gran" id="tut-gran" data-act="gran"><span class="rey-thumb" aria-hidden="true"></span><span class="t">Rey Demonio</span><span class="d">'+(st?st+(st===1?' mentira en pie':' mentiras en pie'):'Ya no le queda ninguna mentira')+'</span></button>';
   h+='</section>';
+  h+=renderAvisos();
   document.getElementById('view-hoy').innerHTML='<div style="display:flex;flex-direction:column;gap:18px">'+h+'</div>';
   paintScene(document.getElementById('scene'));
 }
@@ -959,6 +971,99 @@ function cancelShield(kind,id){
   .catch(function(e){E.err=e.message}).then(function(){E.busy=false; renderEscudos()});
 }
 
+/* ---------- Recordatorios (Web Push) ---------- */
+// El servidor manda hasta tres avisos al día. La app le pasa la misión principal y cuántas misiones quedan.
+// Nunca se envía nada del Diario ni del reto privado.
+var N={busy:false,err:'',sig:'',t:0};
+var SLOT_NAMES={morning:['Mañana','Tu misión principal'],afternoon:['Tarde','Si quedan misiones'],evening:['Noche','Cierre del día']};
+function pushSupported(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+function isIOS(){return /iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function isStandalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+function b64uToBytes(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+function pushApi(url,body){
+  return fetch(url,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+  .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok) throw new Error(j.error||'El servidor respondió '+r.status+'.'); return j})});
+}
+function pushSummary(){return {day:S.day,main:S.main,total:S.quests.length,done:S.quests.filter(function(q){return q.done}).length}}
+function userTz(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){return 'UTC'}}
+function getSub(){
+  return navigator.serviceWorker.register('/sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(reg){
+    return reg.pushManager.getSubscription().then(function(sub){
+      if(sub) return sub;
+      return pushApi('/api/push/key').then(function(k){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(k.publicKey)})});
+    });
+  });
+}
+function pushSync(withSub){
+  var n=S.notif; if(!n.on) return Promise.resolve();
+  var body={id:n.id,token:n.token,tz:userTz(),prefs:n.slots,showMission:n.showMission,summary:pushSummary()};
+  var p=withSub?getSub().then(function(sub){body.subscription=sub.toJSON()}):Promise.resolve();
+  return p.then(function(){return pushApi('/api/push/sync',body)}).then(function(r){
+    n.id=r.id; n.token=r.token;
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  });
+}
+// Avisa al servidor cuando cambian la misión principal, las misiones o las horas (con un pequeño retraso).
+function queuePush(){
+  if(!N||!S||!S.notif||!S.notif.on) return; // N aún no existe durante el arranque
+  var sig=JSON.stringify([pushSummary(),S.notif.slots,S.notif.showMission]);
+  if(sig===N.sig) return;
+  clearTimeout(N.t);
+  N.t=setTimeout(function(){N.sig=sig; pushSync(false).catch(function(){N.sig=''})},1500);
+}
+function enablePush(){
+  if(N.busy) return;
+  N.busy=true; N.err='';
+  var ask=Notification.requestPermission(); // debe llamarse dentro del toque del usuario
+  renderHoyKeep();
+  Promise.resolve(ask).then(function(p){
+    if(p!=='granted') throw new Error(p==='denied'?'Los avisos están bloqueados para esta web. Permítelos en los ajustes del navegador y vuelve a intentarlo.':'No se dio permiso para los avisos.');
+    S.notif.on=true;
+    return pushSync(true);
+  }).then(function(){N.sig=''; save(); toast('Recordatorios activados.')})
+  .catch(function(e){S.notif.on=false; N.err=e.message||'No se pudieron activar.'; save()})
+  .then(function(){N.busy=false; renderHoyKeep()});
+}
+function disablePush(){
+  var n=S.notif, id=n.id, token=n.token;
+  n.on=false; n.id=null; n.token=null; save(); renderHoyKeep();
+  if(id) pushApi('/api/push/unsubscribe',{id:id,token:token}).catch(function(){});
+  if(pushSupported()) navigator.serviceWorker.getRegistration().then(function(reg){return reg&&reg.pushManager.getSubscription()}).then(function(sub){if(sub) sub.unsubscribe()}).catch(function(){});
+  toast('Recordatorios desactivados.');
+}
+function testPush(){
+  var n=S.notif; if(!n.on||!n.id) return;
+  pushSync(true).then(function(){return pushApi('/api/push/test',{id:n.id,token:n.token})})
+  .then(function(){toast('Aviso de prueba enviado.')},function(e){toast(e.message||'No se pudo enviar.')});
+}
+// Vuelve a pintar Hoy sin perder la posición de la página.
+function renderHoyKeep(){if(VIEW!=='hoy') return; var y=window.scrollY; renderHoy(); window.scrollTo(0,y)}
+function renderAvisos(){
+  var n=S.notif, h='<section class="card" id="avisos" aria-labelledby="m-avisos"><h2 id="m-avisos" style="font-size:18px">Recordatorios</h2>';
+  if(!pushSupported()){
+    h+=isIOS()&&!isStandalone()
+      ?'<p class="sub small">En iPhone, los avisos solo funcionan con Kalost en la pantalla de inicio: en Safari toca Compartir → «Añadir a pantalla de inicio» y ábrelo desde ese icono.</p>'
+      :'<p class="sub small">Este navegador no admite avisos. Prueba con Chrome en Android o con Kalost en la pantalla de inicio del iPhone.</p>';
+  } else if(!n.on){
+    h+='<p class="sub small">Hasta tres avisos al día con tu misión principal y una frase para arrancar. Nunca mencionan tu reto privado.</p>';
+    if(N.err) h+='<p class="err">'+esc(N.err)+'</p>';
+    h+='<button type="button" class="btn menta full" data-act="push-on"'+(N.busy?' disabled':'')+'>'+(N.busy?'Activando…':'Activar recordatorios')+'</button>';
+  } else {
+    h+='<div class="sh-group">';
+    ['morning','afternoon','evening'].forEach(function(k){
+      var s=n.slots[k], nm=SLOT_NAMES[k];
+      h+='<div class="slot"><label class="lbl" for="slot-'+k+'">'+nm[0]+'<small>'+nm[1]+'</small></label>';
+      h+='<input class="input" type="time" id="slot-'+k+'" data-slot="'+k+'" value="'+esc(s.t)+'"'+(s.on?'':' disabled')+'>';
+      h+='<button type="button" class="switch" data-act="push-slot" data-id="'+k+'" aria-pressed="'+s.on+'" aria-label="Aviso de la '+nm[0].toLowerCase()+'">'+(s.on?'Sí':'No')+'</button></div>';
+    });
+    h+='</div>';
+    h+='<button type="button" class="toggle" data-act="push-mission" aria-pressed="'+n.showMission+'"><span>Mostrar el nombre de la misión en el aviso</span><em>'+(n.showMission?'Sí':'No')+'</em></button>';
+    h+='<p class="sub small">Los avisos se ven en la pantalla de bloqueo. Nunca hablan del Diario.</p>';
+    h+='<div class="row"><button type="button" class="btn ghost" style="flex:1" data-act="push-test">Probar aviso</button><button type="button" class="btn ghost" style="flex:1" data-act="push-off">Desactivar</button></div>';
+  }
+  return h+'</section>';
+}
+
 /* ---------- Navegación ---------- */
 var VIEW='hoy', lastFocus=null;
 var RENDER={hoy:renderHoy,enfoque:renderEnfoque,mapa:renderMapa,diario:renderDiario,escudos:function(){renderEscudos();loadEscudos()}};
@@ -1129,6 +1234,11 @@ document.addEventListener('click',function(e){
     case 'save-slip': if(!D.cause) break; S.slips.push({date:today(),cause:D.cause}); save(); D.saved=true; renderDesliz(); break;
     case 'shield': S.shields[id]=!S.shields[id]; save(); renderDiario(); break;
     case 'tutorial': startTutorial(); break;
+    case 'push-on': enablePush(); break;
+    case 'push-off': disablePush(); break;
+    case 'push-test': testPush(); break;
+    case 'push-slot': S.notif.slots[id].on=!S.notif.slots[id].on; save(); renderHoyKeep(); break;
+    case 'push-mission': S.notif.showMission=!S.notif.showMission; save(); renderHoyKeep(); break;
     case 'sh-set': setShield(b.getAttribute('data-kind'),id,b.getAttribute('data-on')==='true'); break;
     case 'sh-cancel': cancelShield(b.getAttribute('data-kind'),id); break;
     case 'sh-retry': E.err=''; renderEscudos(); loadEscudos(); break;
@@ -1161,6 +1271,10 @@ document.addEventListener('submit',function(e){
 document.addEventListener('input',function(e){
   if(e.target.id==='main-input'){S.main=e.target.value; save()}
 });
+document.addEventListener('change',function(e){
+  var k=e.target.getAttribute&&e.target.getAttribute('data-slot');
+  if(k&&S.notif.slots[k]&&/^\d{2}:\d{2}$/.test(e.target.value)){S.notif.slots[k].t=e.target.value; save()}
+});
 document.addEventListener('keydown',function(e){
   if(TU.on){
     if(e.key==='Escape'){e.preventDefault(); endTutorial(false)}
@@ -1183,8 +1297,15 @@ document.querySelectorAll('[data-icon]').forEach(function(el){var g=NAV_PX[el.ge
 renderHeader();
 go(RENDER[location.hash.slice(1)]?location.hash.slice(1):'hoy');
 if(!S.tutorialDone) setTimeout(startTutorial,400);
-if('serviceWorker' in navigator && location.protocol==='https:'){
-  window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+    // Si los avisos estaban activos, renueva la suscripción (el navegador puede cambiarla).
+    if(S.notif.on&&pushSupported()){
+      if(Notification.permission==='granted') pushSync(true).catch(function(){});
+      else if(Notification.permission==='denied'){S.notif.on=false; save(); renderHoyKeep()}
+    }
+  });
 }
 })();
 </script>

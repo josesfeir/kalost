@@ -6,6 +6,7 @@ App de hábitos con temporizador de enfoque, el mapa de Magnar, los dos monstruo
 
 - **Progreso, misiones, diario:** en el navegador de cada dispositivo (localStorage). No se envía al servidor.
 - **Escudos:** viven en tu perfil de NextDNS. El servidor de Kalost solo guarda las desactivaciones pendientes en `data/pending.json`.
+- **Recordatorios:** si los activas, el servidor guarda en `data/push.json` la suscripción del dispositivo, tu zona horaria, las horas elegidas, el texto de la misión principal y cuántas misiones hay hechas. Nunca recibe nada del Diario. Las claves de envío están en `data/vapid.json`.
 
 ## 1. Preparar NextDNS
 
@@ -31,7 +32,8 @@ gh repo create kalost --private --source . --push
    - `NEXTDNS_PROFILE`, `NEXTDNS_API_KEY`
    - `KALOST_PIN`: obligatorio. Sin él la API de escudos no se abre.
    - `UNLOCK_DELAY_MINUTES`: minutos que tarda en quitarse un escudo (por defecto 20).
-5. **Mounts:** añade un volumen en `/app/data` para que las desactivaciones pendientes sobrevivan a un reinicio.
+   - `VAPID_SUBJECT`: `mailto:` con un correo tuyo. Los servicios de avisos (sobre todo el de Apple) lo usan como contacto.
+5. **Mounts:** añade un volumen en `/app/data` para que las desactivaciones pendientes, las suscripciones a avisos y las claves de envío sobrevivan a un reinicio. Si se pierden las claves, cada dispositivo tiene que volver a activar los recordatorios.
 6. **Domains:** asigna tu dominio con HTTPS, puerto interno `3000`. HTTPS es necesario para instalarla como app.
 7. Deploy.
 
@@ -40,6 +42,7 @@ gh repo create kalost --private --source . --push
 - **Android (Chrome):** abre tu dominio → menú ⋮ → *Instalar app*. Luego, en Kalost → Escudos, sigue los pasos de DNS privado.
 - **iPhone (Safari):** abre tu dominio → Compartir → *Añadir a pantalla de inicio*. En Kalost → Escudos descarga el perfil y ve a Ajustes → Perfil descargado → Instalar.
 - Comprueba que el filtro funciona abriendo https://test.nextdns.io en el teléfono.
+- **Recordatorios:** en Hoy → Recordatorios → *Activar recordatorios*. En iPhone solo funcionan con Kalost añadida a la pantalla de inicio (iOS 16.4 o superior). Hay hasta tres avisos al día (mañana, tarde y noche), cada uno con su hora, y nunca mencionan el reto privado.
 
 ## Probar en local
 
@@ -57,4 +60,21 @@ Abre http://localhost:3000.
 
 ## Iconos
 
-Se generan con `node scripts/make-icons.js` (ya están incluidos en `public/icons`).
+El icono de la app sale de la ilustración `design/icon-kalost.png`:
+
+```bash
+node scripts/make-icons-from-art.js design/icon-kalost.png
+```
+
+Los iconos anteriores (el Portal) están en `public/icons/legacy/`, y `scripts/make-icons.js` todavía puede regenerarlos.
+
+## Recursos gráficos
+
+Los personajes, los iconos y los lugares se extraen de las láminas de `references/`. Esa carpeta no se sube a git: se copia desde el kit.
+
+```bash
+node scripts/extract-assets.js
+node scripts/validate-assets.js
+```
+
+El resultado queda en `public/assets/` con `asset-manifest.json`. El inventario, el método y los límites están en `docs/ASSET_INVENTORY.md`, y la vista previa en `docs/asset-contact-sheet.png`.

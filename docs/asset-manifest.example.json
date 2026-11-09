@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "project": "Kalost",
+  "world": "Magnar",
+  "assets": [
+    {
+      "id": "hero-idle-down",
+      "path": "/assets/characters/hero/animations/hero-idle-down.png",
+      "type": "spritesheet",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 4,
+      "fps": 4,
+      "loop": true,
+      "direction": "down",
+      "sourceReferences": [
+        "REF-xx"
+      ],
+      "extractionMethod": "crop",
+      "confidence": "medium",
+      "transparentBackground": true,
+      "notes": "Ejemplo de esquema; sustituir valores tras medir el recurso real."
+    }
+  ]
+}

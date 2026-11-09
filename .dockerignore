@@ -3,3 +3,6 @@ data
 node_modules
 *.md
 .env
+references
+docs
+scripts

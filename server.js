@@ -47,6 +47,10 @@ const CATALOG = {
 
 const configured = () => Boolean(API_KEY && PROFILE);
 
+// ---------- Recordatorios (Web Push) ----------
+try { fs.mkdirSync(DATA_DIR, { recursive: true }); } catch {}
+const reminders = require('./push').create({ dataDir: DATA_DIR, subject: process.env.VAPID_SUBJECT || 'mailto:avisos@kalost.app' });
+
 // ---------- Desactivaciones pendientes (regla de los 20 minutos) ----------
 let pending = [];
 try {
@@ -244,6 +248,16 @@ const server = http.createServer(async (req, res) => {
         'Content-Type': 'application/x-apple-aspen-config',
         'Content-Disposition': 'attachment; filename="kalost.mobileconfig"'
       });
+    }
+    // Recordatorios push: no dependen de NextDNS ni del PIN de los escudos.
+    if (p.startsWith('/api/push/')) {
+      if (p === '/api/push/key' && req.method === 'GET') return send(res, 200, { publicKey: reminders.publicKey });
+      if (req.method !== 'POST') return send(res, 405, { error: 'Método no permitido.' });
+      const body = await readBody(req);
+      if (p === '/api/push/sync') return send(res, 200, reminders.sync(body));
+      if (p === '/api/push/test') return send(res, 200, await reminders.test(body.id, body.token));
+      if (p === '/api/push/unsubscribe') return send(res, 200, { ok: reminders.remove(body.id, body.token) });
+      return send(res, 404, { error: 'No existe.' });
     }
     if (p.startsWith('/api/')) {
       if (!configured()) return send(res, 503, { error: 'Faltan NEXTDNS_API_KEY o NEXTDNS_PROFILE en el servidor.' });

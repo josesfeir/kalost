@@ -3,7 +3,7 @@ WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3000 \
     DATA_DIR=/app/data
-COPY package.json server.js ./
+COPY package.json server.js push.js ./
 COPY public ./public
 RUN mkdir -p /app/data && chown -R node:node /app
 USER node
