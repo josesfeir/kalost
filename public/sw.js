@@ -1,7 +1,7 @@
 // Service worker de Kalost: permite abrir la app sin conexión y muestra los recordatorios.
 // La API y el perfil de iPhone nunca se guardan en caché.
-// v5: icono nuevo y avisos push.
-const CACHE = 'kalost-v5';
+// v6: diseño del artefacto Kalost (claude.ai).
+const CACHE = 'kalost-v6';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-64.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
