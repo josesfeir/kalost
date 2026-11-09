@@ -211,6 +211,14 @@ a.btn{text-decoration:none}
 .err{color:var(--ambar);font-size:15px}
 .nav button[aria-current="page"]{color:var(--menta)}
 .nav button[aria-current="page"] svg{transform:translateY(-1px)}
+.art{display:block;max-width:none}
+.art.px{image-rendering:pixelated}
+.avatar .art{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.35);transform-origin:50% 30%}
+.nav .art{opacity:.7;transition:opacity .2s ease,transform .2s ease}
+.nav button[aria-current="page"] .art{opacity:1;transform:translateY(-1px);filter:drop-shadow(0 0 4px rgba(124,240,200,.6))}
+.node.pic{overflow:hidden;padding:0}
+.node.pic .art{width:100%;height:100%;object-fit:cover}
+.stop:not(.reached) .node.pic .art{filter:grayscale(.85) brightness(.55)}
 
 /* Pantallas de monstruo */
 .overlay{position:fixed;inset:0;z-index:40;background:var(--obsidiana);overflow-y:auto}
@@ -372,6 +380,30 @@ function parseKey(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function daysBetween(a,b){return Math.round((parseKey(b)-parseKey(a))/86400000)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function uid(){return Math.random().toString(36).slice(2,9)}
+
+/* Recursos extraídos de las láminas oficiales (public/assets, ver docs/ASSET_INVENTORY.md).
+   [ruta, ancho, alto] en píxeles de origen. Las cuadrículas de letras de abajo quedan como respaldo. */
+var AS='/assets/';
+var ART={
+  hero:[AS+'characters/hero/portraits/hero-portrait.png',112,166],
+  brasa:[AS+'characters/brasa-errante/sprites/brasa-idle.png',88,79],
+  brasaSleep:[AS+'characters/brasa-errante/sprites/brasa-sleep.png',66,71],
+  lumen:[AS+'characters/lumen/sprites/lumen-idle.png',48,48],
+  'nav-hoy':[AS+'icons/navigation/nav-hoy.png',48,46],
+  'nav-enfoque':[AS+'icons/navigation/nav-enfoque.png',46,46],
+  'nav-mapa':[AS+'icons/navigation/nav-magnar.png',46,46],
+  'nav-diario':[AS+'icons/navigation/nav-diario.png',48,46],
+  'nav-escudos':[AS+'icons/navigation/nav-escudos.png',44,41],
+  bosque:[AS+'environments/magnar/landmarks/bosque-de-bruma.png',140,85],
+  puente:[AS+'environments/magnar/landmarks/puente-de-piedra.png',140,85],
+  lago:[AS+'environments/magnar/landmarks/lago-quieto.png',135,85],
+  torre:[AS+'environments/magnar/landmarks/torre-de-magnar.png',140,85]
+};
+// scale: tamaño en CSS respecto al original. Solo se usa escalado "pixelated" si es entero (2x, 3x).
+function art(id,scale,label,cls){
+  var a=ART[id], whole=scale>=1&&scale%1===0;
+  return '<img class="art'+(whole?' px':'')+(cls?' '+cls:'')+'" src="'+a[0]+'" width="'+Math.round(a[1]*scale)+'" height="'+Math.round(a[2]*scale)+'" alt="'+(label?esc(label):'')+'"'+(label?'':' aria-hidden="true"')+' decoding="async" draggable="false">';
+}
 
 /* Dibuja pixel art a partir de una cuadrícula de letras */
 function sprite(rows, pal, w, label){
@@ -582,7 +614,7 @@ function reward(xp,km,attr,msg){
 
 /* ---------- Cabecera ---------- */
 function renderHeader(){
-  var av=document.getElementById('avatar'); if(!av.firstChild) av.innerHTML=sprite(AVATAR,AVATAR_PAL,34);
+  var av=document.getElementById('avatar'); if(!av.firstChild) av.innerHTML=art('hero',0.5);
   var lv=level(), into=S.xp%100;
   document.getElementById('lv').textContent='Lv. '+lv;
   document.getElementById('xpfill').style.width=into+'%';
@@ -626,7 +658,7 @@ function renderHoy(){
   h+='</div></section>';
 
   h+='<section aria-label="Los dos monstruos" class="monsters">';
-  h+='<button type="button" class="mon peq" id="tut-peq" data-act="impulso">'+sprite(PEQ,PEQ_PAL,56)+'<span class="t">Pequeño Monstruo</span><span class="d">Tengo un impulso</span></button>';
+  h+='<button type="button" class="mon peq" id="tut-peq" data-act="impulso">'+art('brasa',0.75)+'<span class="t">Pequeño Monstruo</span><span class="d">Tengo un impulso</span></button>';
   var st=liesStanding();
   h+='<button type="button" class="mon gran" id="tut-gran" data-act="gran"><span class="rey-thumb" aria-hidden="true"></span><span class="t">Rey Demonio</span><span class="d">'+(st?st+(st===1?' mentira en pie':' mentiras en pie'):'Ya no le queda ninguna mentira')+'</span></button>';
   h+='</section>';
@@ -717,6 +749,8 @@ function resetTimer(){
 }
 
 /* ---------- Mapa ---------- */
+// Miniaturas de las láminas para las paradas que tienen una (Claro y Aldea no aparecen en ellas).
+var STOP_ART={2:'bosque',3:'puente',4:'lago',5:'torre'};
 function renderMapa(){
   var h='<div style="display:flex;flex-direction:column;gap:4px"><p class="sub small">Camino a la Torre</p><h1 class="pixel" style="font-size:40px;line-height:1;color:var(--menta)">Km '+S.km+'</h1><p class="sub">Nada de lo que caminaste se borra. Cada misión suma 1 km y cada expedición de enfoque, 2.</p></div>';
   h+='<ol class="route" id="tut-route" aria-label="Paradas del camino">';
@@ -726,12 +760,13 @@ function renderMapa(){
     var next=STOPS[i+1], fill=0;
     if(next){fill=Math.max(0,Math.min(1,(S.km-s.km)/(next.km-s.km)))}
     var icon;
-    if(i===STOPS.length-1) icon=sprite(['..L.L..','..LLL..','..LoL..','.LLLLL.','.LLoLL.','.LLLLL.'],{L:reached?C.lav:C.piz,o:C.oro},26);
+    if(i===STOPS.length-1&&!STOP_ART[i]) icon=sprite(['..L.L..','..LLL..','..LoL..','.LLLLL.','.LLoLL.','.LLLLL.'],{L:reached?C.lav:C.piz,o:C.oro},26);
     else if(i===0) icon=sprite(PORTAL,PORTAL_PAL,26);
+    else if(STOP_ART[i]) icon=art(STOP_ART[i],0.5);
     else icon='<svg width="22" height="22" viewBox="0 0 24 24" fill="'+(reached?C.men:'none')+'" stroke="'+(reached?C.men:C.piz)+'" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 20L12 5l9 15z"/></svg>';
     var lieTxt='';
     if(s.lie!==undefined){lieTxt=S.lies[s.lie]?'Mentira desmontada':(reached?'Mentira liberada: ve a desmontarla':s.note)}
-    h+='<li class="stop'+(reached?' reached':'')+'"><span class="line"><i style="height:'+(next?Math.round(fill*100):0)+'%"></i></span><span class="node">'+icon+'</span>';
+    h+='<li class="stop'+(reached?' reached':'')+'"><span class="line"><i style="height:'+(next?Math.round(fill*100):0)+'%"></i></span><span class="node'+(STOP_ART[i]?' pic':'')+'">'+icon+'</span>';
     h+='<div style="min-width:0"><h3>'+s.name+(i===current?'<span class="you">Estás aquí</span>':'')+'</h3><p>'+(lieTxt||s.note)+'</p></div><span class="km">'+s.km+' km</span></li>';
   });
   h+='</ol>';
@@ -791,7 +826,7 @@ function renderImpulso(){
   if(!I.done){
     h+='<div style="display:flex;flex-direction:column;gap:4px"><h1 class="pixel" style="font-size:30px;line-height:1.08">No lo pelees. No le des de comer.</h1><p class="sub">No tienes que decidir nada ahora. Quédate aquí 20 minutos.</p></div>';
     I.sleepy=v.str<35;
-    h+='<div class="stage"><p class="zz" id="i-zz"'+(I.sleepy?'':' hidden')+' aria-hidden="true">z Z</p><div id="i-sprite" style="transform:scale('+v.scale+');transition:transform .6s ease">'+sprite(I.sleepy?PEQ_SLEEP:PEQ,PEQ_PAL,170,'El Pequeño Monstruo: se encoge y se duerme cuando pierde fuerza')+'</div>';
+    h+='<div class="stage"><p class="zz" id="i-zz" hidden aria-hidden="true">z Z</p><div id="i-sprite" style="transform:scale('+v.scale+');transition:transform .6s ease">'+art(I.sleepy?'brasaSleep':'brasa',2,'El Pequeño Monstruo: se encoge y se duerme cuando pierde fuerza')+'</div>';
     h+='<div class="force"><div class="lbl"><span>Fuerza</span><b id="i-breath">'+v.breath+'</b><span id="i-str">'+v.str+'%</span></div><div class="track"><i id="i-bar" style="width:'+v.str+'%"></i></div></div></div>';
     h+='<button type="button" class="voice" data-act="voice">'+VOICES[I.voice%VOICES.length]+'</button>';
     h+='<section aria-labelledby="i-mv" style="display:flex;flex-direction:column;gap:6px"><h2 id="i-mv" style="font-size:15px">Elige una cosa con el cuerpo</h2><div class="moves">';
@@ -799,7 +834,7 @@ function renderImpulso(){
     h+='</div></section>';
     h+='<div style="display:flex;gap:8px"><button type="button" class="btn ambar" style="flex:1" data-act="slept">Se durmió</button><button type="button" class="btn ghost" data-act="ate">Comió algo</button></div>';
   } else {
-    h+='<div class="stage" style="align-items:flex-start;gap:16px"><div style="align-self:center;display:flex;flex-direction:column;align-items:center"><p class="zz" aria-hidden="true">z Z</p>'+sprite(PEQ_SLEEP,PEQ_PAL,120,'El Pequeño Monstruo, dormido')+'</div><p class="big-msg" style="color:var(--ambar)">+30 XP</p><p style="font-size:26px;font-weight:700;line-height:1.15">Se durmió sin que pelearas.</p><p class="sub">Calma sube a '+S.attrs.calma+' y avanzas 1 km por Magnar.</p></div>';
+    h+='<div class="stage" style="align-items:flex-start;gap:16px"><div style="align-self:center;display:flex;flex-direction:column;align-items:center">'+art('brasaSleep',2,'El Pequeño Monstruo, dormido')+'</div><p class="big-msg" style="color:var(--ambar)">+30 XP</p><p style="font-size:26px;font-weight:700;line-height:1.15">Se durmió sin que pelearas.</p><p class="sub">Calma sube a '+S.attrs.calma+' y avanzas 1 km por Magnar.</p></div>';
     h+='<button type="button" class="btn oro full" data-act="close">Volver a Hoy</button>';
   }
   document.querySelector('#ov-impulso').innerHTML='<div class="inner">'+h+'</div>';
@@ -812,7 +847,7 @@ function updImpulso(){
   if(q('i-sprite')){
     q('i-sprite').style.transform='scale('+v.scale+')';
     var sl=v.str<35;
-    if(sl!==I.sleepy){I.sleepy=sl; q('i-sprite').innerHTML=sprite(sl?PEQ_SLEEP:PEQ,PEQ_PAL,170,'El Pequeño Monstruo: se encoge y se duerme cuando pierde fuerza'); if(q('i-zz')) q('i-zz').hidden=!sl}
+    if(sl!==I.sleepy){I.sleepy=sl; q('i-sprite').innerHTML=art(sl?'brasaSleep':'brasa',2,'El Pequeño Monstruo: se encoge y se duerme cuando pierde fuerza')}
   }
   if(q('i-breath')) q('i-breath').textContent=v.breath;
   if(q('i-str')) q('i-str').textContent=v.str+'%';
@@ -1129,7 +1164,7 @@ function startTutorial(){
   clearInterval(I.iv);
   document.querySelectorAll('.overlay').forEach(function(o){o.hidden=true});
   TU.on=true; TU.i=0;
-  document.getElementById('tut-sprite').innerHTML=sprite(LUMEN,LUMEN_PAL,36);
+  document.getElementById('tut-sprite').innerHTML=art('lumen',1);
   document.getElementById('tut').hidden=false;
   document.documentElement.style.overflow='hidden'; document.body.style.overflow='hidden';
   showTutStep();
@@ -1293,7 +1328,7 @@ document.addEventListener('keydown',function(e){
 window.addEventListener('hashchange',function(){var v=location.hash.slice(1); if(v!==VIEW&&RENDER[v]) go(v)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden){rollDay(); if(T.running) tick()}});
 
-document.querySelectorAll('[data-icon]').forEach(function(el){var g=NAV_PX[el.getAttribute('data-icon')]; el.innerHTML=sprite(g,{x:'currentColor'},Math.round(24*g[0].length/9))});
+document.querySelectorAll('[data-icon]').forEach(function(el){el.innerHTML=art('nav-'+el.getAttribute('data-icon'),0.5)});
 renderHeader();
 go(RENDER[location.hash.slice(1)]?location.hash.slice(1):'hoy');
 if(!S.tutorialDone) setTimeout(startTutorial,400);

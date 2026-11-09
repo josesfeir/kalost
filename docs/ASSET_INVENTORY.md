@@ -48,3 +48,18 @@ Todo se extrajo de una sola lámina para que los recursos sean coherentes entre 
 - La 5.ª pose de la Brasa (`brasa-eat`) toca el borde inferior de su ficha.
 - `lumen-idle` y las fichas de la Brasa estaban junto a líneas de marco. Las cajas se ajustaron para dejarlas fuera, y se comprobó en la hoja de contacto.
 - Las miniaturas de lugares tienen marco con esquinas redondeadas. Se recortaron 3–5 px hacia dentro para no arrastrar la línea del marco.
+
+## Integración en la app (Fase 3)
+Se cargan con `<img>` desde `ART` y `art()` en `public/index.html`. No cambian IDs, estado guardado ni lógica. Las cuadrículas de letras (`AVATAR`, `PEQ`, `LUMEN`, `NAV_PX`…) siguen en el código como respaldo.
+
+| Dónde | Recurso | Tamaño en pantalla |
+|---|---|---|
+| Cabecera (`#avatar`) | `hero-portrait`, recortado en círculo por la cara | 44 px |
+| Hoy, tarjeta del Pequeño Monstruo | `brasa-idle` | 0,75x |
+| Pequeño Monstruo (`#i-sprite`) | `brasa-idle` / `brasa-sleep` (la dormida ya trae «z Z», así que `#i-zz` queda oculto) | 2x, `pixelated` |
+| Pequeño Monstruo, final | `brasa-sleep` | 2x, `pixelated` |
+| Tutorial (`#tut-sprite`) | `lumen-idle` | 1x |
+| Barra inferior | `nav-*`; la activa con brillo menta y las demás atenuadas | 0,5x (1:1 en pantallas de densidad 2x) |
+| Mapa | Bosque, Puente, Lago y Torre como miniatura en el nodo. Las paradas no alcanzadas, en gris | 44 px |
+
+Escalado: `image-rendering: pixelated` solo con factores enteros. Las reducciones usan el suavizado normal, porque las láminas no tienen una cuadrícula exacta y reducir con vecino más cercano perdería líneas.
