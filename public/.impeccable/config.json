@@ -10,7 +10,16 @@
           "C:/Users/jsfei/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/ce7996b6-3f57-4cb6-8c30-2a5b154dcd33/94ca7bb3-da01-4859-9203-3cac253067a3/scratch-2026-11-06-667953/kalost/public/index.html"
         ],
         "createdAt": "2026-11-09T00:20:55.384Z",
-        "reason": "Claude: the user's reference image explicitly shows a glowing gold title and a purple aura on the Rey Demonio; the glow reproduces that art direction"
+        "reason": "Claude: the user's reference image explicitly shows a glowing gold title and a purple aura on the Rey Demonio; the glow reproduces that art direction; also the glows of the Kalost artifact the user ordered adopted in full"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "C:/Users/jsfei/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/ce7996b6-3f57-4cb6-8c30-2a5b154dcd33/94ca7bb3-da01-4859-9203-3cac253067a3/scratch-2026-11-06-667953/kalost/public/index.html"
+        ],
+        "createdAt": "2026-11-09T13:36:05.105Z",
+        "reason": "Claude: the user explicitly ordered the claude.ai Kalost artifact adopted in full (\"TODO SE ADOPTA\"); its gold gradient titles are part of that sanctioned design"
       }
     ]
   }
