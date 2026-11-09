@@ -14,6 +14,8 @@
 <meta name="apple-mobile-web-app-title" content="Kalost">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap">
+<!-- Cifras: Pixelify Sans dibuja casi iguales el 2, 5, 6, 8 y 9. Tiny5, recortada solo a números y signos, toma esos caracteres. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiny5&text=0123456789%3A%2B%25%2F.%2C-&display=swap">
 <style>
 /* Layout: una columna de app tipo móvil, cabecera de personaje arriba, navegación fija abajo, pantallas de monstruo a pantalla completa */
 :root{
@@ -23,7 +25,7 @@
   --menta:#7CF0C8; --salvia:#B3D69B; --oro:#FFD166; --ambar:#FFB45C;
   --lavanda:#D8B4FF; --rey:#6E4BD8; --info:#4BA3FF; --bosque:#3C7A5A;
   --pizarra:#6F67AE;
-  --f-pixel:'Pixelify Sans', 'Courier New', monospace;
+  --f-pixel:'Tiny5', 'Pixelify Sans', 'Courier New', monospace;
   --f-texto:'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme:dark;
 }
@@ -111,10 +113,13 @@ p{margin:0}
 .ring .hg{position:absolute;top:-16px;left:50%;transform:translateX(-50%)}
 .ring .gem{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 0 6px rgba(124,240,200,.6))}
 .reward-card{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
-.reward-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-family:var(--f-pixel);font-size:18px;font-weight:700}
+.reward-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-family:var(--f-texto);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .reward-row span{display:flex;align-items:center;gap:6px}
 .ring .clock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .ring .clock b{font-family:var(--f-pixel);font-size:60px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+#clock-art{display:block;line-height:0;filter:drop-shadow(0 4px 0 var(--sombra))}
+#clock-art svg{max-width:100%;height:auto}
+.ring .clock .sub{margin-top:8px}
 .presets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .chip{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--pizarra);background:transparent;font-weight:600}
 .chip[aria-pressed="true"]{background:var(--menta);border-color:var(--menta);color:var(--obsidiana)}
@@ -682,7 +687,7 @@ function renderEnfoque(){
   h+='<circle cx="60" cy="60" r="44" fill="'+C.obs+'" stroke="'+C.pie+'" stroke-width="5"/>';
   h+='<circle id="ring-arc" cx="60" cy="60" r="44" fill="none" stroke="'+(T.mode==='focus'?C.men:C.sal)+'" stroke-width="5" stroke-linecap="butt" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg>';
   h+='<span class="hg">'+sprite(HOURGLASS,HOURGLASS_PAL,34)+'</span><span class="gem">'+sprite(GEM,GEM_PAL,26)+'</span>';
-  h+='<div class="clock"><b id="clock" role="timer" aria-live="off">'+fmt(T.left)+'</b><span class="sub small">'+(T.mode==='focus'?'minutos de enfoque':'minutos de descanso')+'</span></div></div>';
+  h+='<div class="clock"><b id="clock" class="sr" role="timer" aria-live="off">'+fmt(T.left)+'</b><span id="clock-art" aria-hidden="true">'+clockArt(fmt(T.left))+'</span><span class="sub small">'+(T.mode==='focus'?'minutos de enfoque':'minutos de descanso')+'</span></div></div>';
   if(T.mode==='focus'){
     h+='<div class="presets" role="group" aria-label="Duración">';
     [15,25,45].forEach(function(m){h+='<button type="button" class="chip" data-act="len" data-len="'+m+'" aria-pressed="'+(T.len===m)+'"'+(T.running?' disabled':'')+'>'+m+' min</button>'});
@@ -698,11 +703,30 @@ function renderEnfoque(){
   document.getElementById('view-enfoque').innerHTML='<div style="display:flex;flex-direction:column;gap:16px">'+h+'</div>';
   updateRing();
 }
+/* Cifras pixel gruesas y legibles para el reloj (6x9, trazo de 2), dibujadas con sprite() */
+var DIGITS={
+  '0':['.XXXX.','XX..XX','XX..XX','XX..XX','XX..XX','XX..XX','XX..XX','XX..XX','.XXXX.'],
+  '1':['..XX..','.XXX..','XXXX..','..XX..','..XX..','..XX..','..XX..','..XX..','XXXXXX'],
+  '2':['.XXXX.','XX..XX','....XX','....XX','...XX.','..XX..','.XX...','XX....','XXXXXX'],
+  '3':['.XXXX.','XX..XX','....XX','....XX','..XXX.','....XX','....XX','XX..XX','.XXXX.'],
+  '4':['...XX.','..XXX.','.XXXX.','XX.XX.','XX.XX.','XXXXXX','...XX.','...XX.','...XX.'],
+  '5':['XXXXXX','XX....','XX....','XXXXX.','....XX','....XX','....XX','XX..XX','.XXXX.'],
+  '6':['.XXXX.','XX..XX','XX....','XXXXX.','XX..XX','XX..XX','XX..XX','XX..XX','.XXXX.'],
+  '7':['XXXXXX','....XX','....XX','...XX.','...XX.','..XX..','..XX..','..XX..','..XX..'],
+  '8':['.XXXX.','XX..XX','XX..XX','XX..XX','.XXXX.','XX..XX','XX..XX','XX..XX','.XXXX.'],
+  '9':['.XXXX.','XX..XX','XX..XX','XX..XX','.XXXXX','....XX','....XX','XX..XX','.XXXX.'],
+  ':':['..','..','XX','XX','..','..','XX','XX','..']
+};
+function clockArt(txt){
+  var rows=['','','','','','','','',''];
+  txt.split('').forEach(function(ch,n){var g=DIGITS[ch]; if(!g) return; for(var y=0;y<9;y++) rows[y]+=(n?'.':'')+g[y]});
+  return sprite(rows,{X:C.mar},rows[0].length*5);
+}
 function updateRing(){
   var total=(T.mode==='focus'?T.len:5)*60;
   var arc=document.getElementById('ring-arc'), ck=document.getElementById('clock');
   if(arc) arc.setAttribute('stroke-dashoffset',String(276.5*(1-T.left/total)));
-  if(ck) ck.textContent=fmt(T.left);
+  if(ck&&ck.textContent!==fmt(T.left)){ck.textContent=fmt(T.left); var ca=document.getElementById('clock-art'); if(ca) ca.innerHTML=clockArt(fmt(T.left))}
   if(T.running) document.title=fmt(T.left)+' · Kalost'; else document.title='Kalost';
 }
 function tick(){
