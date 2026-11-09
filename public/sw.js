@@ -1,6 +1,6 @@
 // Service worker de Kalost: permite abrir la app sin conexión.
 // La API y el perfil de iPhone nunca se guardan en caché.
-const CACHE = 'kalost-v2';
+const CACHE = 'kalost-v4';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon.svg', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

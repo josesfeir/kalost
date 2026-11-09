@@ -5,25 +5,31 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
+// El mismo portal que dibuja la app (public/index.html, constante PORTAL).
 const PORTAL = [
-  '.......o.......',
-  '......ooo......',
-  '.......o.......',
-  '....SSSSSSS....',
-  '...SsssssssS...',
-  '..SssmmmmmssS..',
-  '..SsmmmmmmmsS..',
-  '..SsmmmlmmmsS..',
-  '..SsmmlllmmsS..',
-  '..SsmmmlmmmsS..',
-  '..SsmmmmmmmsS..',
-  '..SsmmmmmmmsS..',
-  '.SSsmmmmmmmsSS.',
-  '.sss.ooooo.sss.',
-  'sss.ooooooo.sss'
+  '..........y..........',
+  '.........yyy.........',
+  '..........y..........',
+  '.......LLLLLLL.......',
+  '.....LLSSLLLSSLL.....',
+  '....LSSDkkkkkDSSL....',
+  '...vLSDkkkwkkkDSLv...',
+  '...LSDkkkkkkkkkDSL...',
+  '..vLSDkwkkkkkkkDSLv..',
+  '..LSSDkkkkkMkkkDSSL..',
+  '..LgSDkkkkMMMkkDSgL..',
+  '..LSSDkkkMMmMMkDSSL..',
+  '..LgSDkkMMmmmMMDSgL..',
+  '.vLSSDkMMmmmmmMDSSLv.',
+  '.VLSSDMmmmmmmmmDSSLV.',
+  'vVLSSDDDDDDDDDDDSSLVv',
+  'VvLLL.ggggggggg.LLLvV',
+  '.vVv.LLLLLLLLLLL.vVv.',
+  '....LLLLLLLLLLLLL....'
 ];
-const PAL = { o: '#E7C77B', S: '#CBD5DF', s: '#526D83', m: '#7ECDBB', l: '#F3EFE4' };
-const BG = '#141B29';
+const PAL = { y: '#FFD166', L: '#4B3F8F', S: '#7466C2', D: '#2F2A68', k: '#1B1840', w: '#F1EEFF', M: '#3C9C86', m: '#7CF0C8', g: '#FFD166', v: '#3C7A5A', V: '#7CC47F' };
+const BG = '#14122B';
+const COLS = PORTAL[0].length, ROWS = PORTAL.length;
 const rgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -36,17 +42,16 @@ function chunk(type, data) {
 }
 // scale: fracción del lienzo que ocupa el dibujo (más pequeño para iconos "maskable")
 function png(size, scale) {
-  const cells = PORTAL.length;
-  const px = Math.floor((size * scale) / cells);
-  const off = Math.floor((size - px * cells) / 2);
+  const px = Math.floor((size * scale) / Math.max(COLS, ROWS));
+  const offX = Math.floor((size - px * COLS) / 2), offY = Math.floor((size - px * ROWS) / 2);
   const raw = Buffer.alloc((size * 3 + 1) * size);
   const bg = rgb(BG);
   for (let y = 0; y < size; y++) {
     raw[y * (size * 3 + 1)] = 0;
     for (let x = 0; x < size; x++) {
       let c = bg;
-      const gx = Math.floor((x - off) / px), gy = Math.floor((y - off) / px);
-      if (x >= off && y >= off && gx < cells && gy < cells) {
+      const gx = Math.floor((x - offX) / px), gy = Math.floor((y - offY) / px);
+      if (x >= offX && y >= offY && gx < COLS && gy < ROWS) {
         const ch = PORTAL[gy][gx];
         if (ch !== '.') c = rgb(PAL[ch]);
       }
@@ -70,10 +75,11 @@ function svg() {
       const ch = row[x];
       if (ch === '.') { x++; continue; }
       const s = x; while (x < row.length && row[x] === ch) x++;
-      r += `<rect x="${s + 2}" y="${y + 2}" width="${x - s}" height="1" fill="${PAL[ch]}"/>`;
+      r += `<rect x="${s + 2}" y="${y + 3}" width="${x - s}" height="1" fill="${PAL[ch]}"/>`;
     }
   });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 19" shape-rendering="crispEdges"><rect width="19" height="19" rx="4" fill="${BG}"/>${r}</svg>\n`;
+  const n = COLS + 4;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" rx="5" fill="${BG}"/>${r}</svg>\n`;
 }
 
 const out = path.join(__dirname, '..', 'public', 'icons');
