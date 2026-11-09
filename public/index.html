@@ -294,6 +294,27 @@ img{display:block;max-width:100%}
 .setup{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px}
 .setup code{font-size:15px;color:var(--goldtxt)}
 
+/* Tutorial con Lumen */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#tut{position:fixed;inset:0;z-index:70}
+.tut-block{position:absolute;inset:0;background:transparent;cursor:pointer}
+.tut-block.dim{background:rgba(11,8,28,.84)}
+.tut-hole{position:fixed;border:3px solid var(--teal);border-radius:14px;box-shadow:0 0 0 9999px rgba(11,8,28,.84);pointer-events:none;transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease}
+.tut-box{position:fixed;left:50%;width:min(440px,calc(100% - 24px));background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--gold2);border-radius:12px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 0 0 2px #3a2a1a,0 14px 36px rgba(0,0,0,.6)}
+.tut-head{display:flex;align-items:center;gap:10px}
+.tut-sprite{flex:none;display:block;line-height:0;animation:bob 1.6s ease-in-out infinite}
+.tut-sprite img{width:48px;height:48px}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.tut-name{font-family:var(--f-title);font-size:21px;font-weight:900;color:var(--teal)}
+.tut-step{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tut-skip{margin-left:auto;min-height:44px;padding:0 6px;border:0;background:none;color:var(--muted);font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tut-text{font-size:18px;line-height:1.35;min-height:4.1em;cursor:pointer}
+.tut-actions{display:flex;gap:8px;justify-content:flex-end}
+.tut-actions .btn{min-width:118px;min-height:48px;font-size:18px}
+.tut-ready #tut-next{animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.tut-sprite,.tut-ready #tut-next{animation:none}}
+
 /* Navegación */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:0 max(8px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
 .nav ul{list-style:none;margin:0 auto;padding:4px;max-width:480px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:12px;border:2px solid var(--line2);background:linear-gradient(#2a2258,#1e1841);box-shadow:0 -6px 18px rgba(0,0,0,.5)}
@@ -318,7 +339,7 @@ img{display:block;max-width:100%}
 </head>
 <body>
 <div class="app">
-  <header class="top">
+  <header class="top" id="tut-top">
     <div class="avatar"><img src="img/avatar.webp" alt="Tu héroe"></div>
     <div class="lvbox"><b id="lv">Lv. 1</b><div class="xp" role="progressbar" aria-label="Experiencia" id="xpbar"><i id="xpfill"></i><span id="xptext"></span></div></div>
     <div class="kmpill" id="kmpill"></div>
@@ -328,6 +349,24 @@ img{display:block;max-width:100%}
 </div>
 
 <nav class="nav" aria-label="Secciones"><ul id="navlist"></ul></nav>
+<div id="tut" hidden>
+  <div class="tut-block" id="tut-block"></div>
+  <div class="tut-hole" id="tut-hole" hidden></div>
+  <section class="tut-box" id="tut-box" role="dialog" aria-modal="true" aria-labelledby="tut-name" aria-describedby="tut-sr">
+    <div class="tut-head">
+      <span class="tut-sprite" id="tut-sprite" aria-hidden="true"><img src="/assets/characters/lumen/sprites/lumen-idle.png" width="48" height="48" alt=""></span>
+      <span class="tut-name" id="tut-name">Lumen</span>
+      <span class="tut-step" id="tut-step"></span>
+      <button type="button" class="tut-skip" id="tut-skip" data-act="tut-skip">Saltar</button>
+    </div>
+    <p class="tut-text" id="tut-text" aria-hidden="true"></p>
+    <p class="sr" id="tut-sr" aria-live="polite"></p>
+    <div class="tut-actions">
+      <button type="button" class="btn purple" data-act="tut-back" id="tut-back">Atrás</button>
+      <button type="button" class="btn teal" data-act="tut-next" id="tut-next">Siguiente</button>
+    </div>
+  </section>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -525,10 +564,10 @@ function renderHoy(){
   var day=daysBetween(S.start,today())+1, done=S.quests.filter(function(q){return q.done}).length;
   var maxA=Math.max(10,Math.max.apply(null,ATTRS.map(function(a){return S.attrs[a.id]||0})));
   var h='<div class="banner"><img src="img/hoy.webp" width="852" height="440" alt="Magnar: tu reino, tu evolución"><p class="dayline">Tu reino, tu evolución · Día '+day+'</p></div>';
-  h+='<section class="panel gold" aria-labelledby="h-main" style="margin-top:-24px"><div class="main-row">'+ic('scroll',46)+'<div class="stack" style="gap:8px"><h2 id="h-main" class="ph" style="font-size:22px">Misión principal</h2>';
+  h+='<section class="panel gold" id="tut-main" aria-labelledby="h-main" style="margin-top:-24px"><div class="main-row">'+ic('scroll',46)+'<div class="stack" style="gap:8px"><h2 id="h-main" class="ph" style="font-size:22px">Misión principal</h2>';
   h+='<input class="input" id="main-input" value="'+esc(S.main)+'" maxlength="80" autocomplete="off" aria-label="Misión principal de hoy"></div></div>';
   h+='<button type="button" class="btn gold full" style="margin-top:12px" data-act="go-focus">'+ic('play',20)+'Empezar enfoque de 25 min</button></section>';
-  h+='<div class="duo"><section class="panel" aria-labelledby="h-q"><h2 id="h-q" class="ph">'+ic('flag',26)+'Misiones de hoy<span class="n">'+done+' de '+S.quests.length+'</span></h2><ul class="quests">';
+  h+='<div class="duo"><section class="panel" id="tut-quests" aria-labelledby="h-q"><h2 id="h-q" class="ph">'+ic('flag',26)+'Misiones de hoy<span class="n">'+done+' de '+S.quests.length+'</span></h2><ul class="quests">';
   S.quests.forEach(function(q){
     var a=ATTR[q.attr]||ATTRS[0];
     h+='<li class="quest'+(q.done?' done':'')+'"><button type="button" class="qbtn" data-act="quest" data-id="'+q.id+'" aria-pressed="'+q.done+'"><span class="cb">'+(q.done?ic('check',18):'')+'</span>'+ic(a.icon,22)+'<span class="qname">'+esc(q.name)+'<small>+'+q.xp+' XP</small></span></button>';
@@ -538,13 +577,13 @@ function renderHoy(){
   h+='</ul><form class="addrow" id="add-form"><input class="input" id="add-name" placeholder="Nueva misión…" maxlength="60" autocomplete="off" aria-label="Nueva misión">';
   h+='<select class="sel" id="add-attr" aria-label="Atributo">'+ATTRS.map(function(a){return '<option value="'+a.id+'">'+a.name+'</option>'}).join('')+'</select>';
   h+='<button class="btn teal sm" type="submit">+ Añadir</button></form></section>';
-  h+='<section class="panel" aria-labelledby="h-a"><h2 id="h-a" class="ph">'+ic('star',26)+'Atributos</h2><div class="attrs">';
+  h+='<section class="panel" id="tut-attrs" aria-labelledby="h-a"><h2 id="h-a" class="ph">'+ic('star',26)+'Atributos</h2><div class="attrs">';
   ATTRS.forEach(function(a){var v=S.attrs[a.id]||0;h+='<div class="attr">'+ic(a.icon,30)+'<b>'+a.name+'</b><span class="v">'+v+'</span><span class="minibar"><i style="width:'+Math.round(v/maxA*100)+'%;background:'+a.color+'"></i></span></div>'});
   h+='</div></section></div>';
   var st=4-liesFallen();
   h+='<section class="mons" aria-label="Los dos monstruos">';
-  h+='<button type="button" class="mon peq" data-go="impulso"><span class="t">Pequeño Monstruo</span><span class="d">Tengo un impulso</span><img src="img/peq_card.webp" alt=""></button>';
-  h+='<button type="button" class="mon rey" data-go="rey"><span class="t">Rey Demonio</span><span class="d">'+(st?st+(st===1?' mentira en pie':' mentiras en pie'):'Sin mentiras en pie')+'</span><img src="img/rey_card.webp" alt=""></button></section>';
+  h+='<button type="button" class="mon peq" id="tut-peq" data-go="impulso"><span class="t">Pequeño Monstruo</span><span class="d">Tengo un impulso</span><img src="img/peq_card.webp" alt=""></button>';
+  h+='<button type="button" class="mon rey" id="tut-gran" data-go="rey"><span class="t">Rey Demonio</span><span class="d">'+(st?st+(st===1?' mentira en pie':' mentiras en pie'):'Sin mentiras en pie')+'</span><img src="img/rey_card.webp" alt=""></button></section>';
   h+=renderAvisos();
   return h;
 }
@@ -555,7 +594,7 @@ var RING_C=2*Math.PI*44;
 function renderEnfoque(){
   var focus=T.mode==='focus', total=(focus?T.len:5)*60;
   var h='<div class="laurel-title" style="padding-top:6px">'+laurel()+'<div><h1>'+(focus?'Expedición de enfoque':'Descanso en el campamento')+'</h1><p style="font-size:19px;margin-top:4px">'+(focus?esc(S.main||'Elige tu misión principal en Hoy'):'Levántate y estira las piernas')+'</p></div>'+laurel(true)+'</div>';
-  h+='<div class="stage"><img class="bg" src="img/enfoque.webp" width="852" height="525" alt="">';
+  h+='<div class="stage" id="tut-ring"><img class="bg" src="img/enfoque.webp" width="852" height="525" alt="">';
   h+='<div class="ringwrap"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#2b2258" stroke-width="7"/><circle id="ring-arc" cx="50" cy="50" r="44" fill="none" stroke="'+(focus?'#5fe3c2':'#f3c450')+'" stroke-width="7" stroke-dasharray="'+RING_C.toFixed(2)+'" style="filter:drop-shadow(0 0 3px '+(focus?'#5fe3c2':'#f3c450')+')"/></svg>';
   h+='<div class="clock"><b id="clock" role="timer">'+fmt(T.left)+'</b><span>'+(focus?'minutos de enfoque':'minutos de descanso')+'</span></div></div>';
   h+='<img class="ovl" src="img/hourglass.webp" alt="" style="left:44.95%;top:4.19%;width:9.86%"><img class="ovl" src="img/gem.webp" alt="" style="left:44.37%;top:76.19%;width:11.03%"></div>';
@@ -594,7 +633,7 @@ function renderMagnar(){
   var last=STOPS[STOPS.length-1].km, n=STOPS.length;
   var frac=Math.min(1,S.km/last);
   var h=banner('magnar',852,235,false,'Magnar, camino a la Torre');
-  h+='<div class="mgrid"><ol class="route" aria-label="Paradas del camino" reversed>';
+  h+='<div class="mgrid"><ol class="route" id="tut-route" aria-label="Paradas del camino" reversed>';
   var fillPct=0; // por tramos
   for(var i=0;i<n-1;i++){var a=STOPS[i].km,b=STOPS[i+1].km;fillPct+=Math.max(0,Math.min(1,(S.km-a)/(b-a)))}
   h+='<span class="fill" style="height:calc((100% - 80px) * '+(fillPct/(n-1)).toFixed(3)+')"></span>';
@@ -624,7 +663,7 @@ function renderDiario(){
   var now=new Date(); if(CAL.y===null){CAL.y=now.getFullYear();CAL.m=now.getMonth()}
   var h=banner('diario',852,205,true,'Diario: reto privado y aprendizaje');
   h+='<section class="panel" style="display:flex;align-items:center;gap:14px">'+ic('lockShield',44)+'<div><h2 style="font-size:22px">Reto privado</h2><p style="font-size:17px">Solo se guarda en este navegador.</p></div></section>';
-  h+='<section class="panel teal" style="text-align:center"><div class="laurel-title">'+laurel()+'<p class="big-num">'+free+(free===1?' día libre':' días libres')+'</p>'+laurel(true)+'</div><p style="font-size:18px;margin-top:6px">Se suman. Nunca vuelven a cero.</p></section>';
+  h+='<section class="panel teal" id="tut-diario" style="text-align:center"><div class="laurel-title">'+laurel()+'<p class="big-num">'+free+(free===1?' día libre':' días libres')+'</p>'+laurel(true)+'</div><p style="font-size:18px;margin-top:6px">Se suman. Nunca vuelven a cero.</p></section>';
   h+='<section class="panel calwrap"><div><div class="calhead"><button type="button" class="navbtn" data-act="cal" data-d="-1" aria-label="Mes anterior">'+CHEVL+'</button><b>'+MESES[CAL.m]+' '+CAL.y+'</b><button type="button" class="navbtn" data-act="cal" data-d="1" aria-label="Mes siguiente" style="transform:scaleX(-1)">'+CHEVL+'</button></div><div class="cal">';
   ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].forEach(function(d){h+='<span class="dw">'+d+'</span>'});
   var first=new Date(CAL.y,CAL.m,1), off=(first.getDay()+6)%7, dim=new Date(CAL.y,CAL.m+1,0).getDate();
@@ -716,7 +755,7 @@ function brand(id){var b=BRAND[id]||['#5a48a8',(id[0]||'?').toUpperCase()];retur
 function renderEscudos(){
   var c=E.cfg,s=E.state;
   var h=banner('escudos',852,200,true,'Escudos: bloquea lo que te distrae');
-  h+='<section class="panel" style="display:flex;align-items:center;gap:14px">'+ic('shield',44)+'<div><h2 style="font-size:21px">Bloquean sitios y apps en tus dispositivos.</h2><p style="font-size:17px">Tú decides cuáles se activan.</p></div></section>';
+  h+='<section class="panel" id="tut-escudos" style="display:flex;align-items:center;gap:14px">'+ic('shield',44)+'<div><h2 style="font-size:21px">Bloquean sitios y apps en tus dispositivos.</h2><p style="font-size:17px">Tú decides cuáles se activan.</p></div></section>';
   if(!c){
     h+='<section class="panel">'+(E.err?'<p class="err">'+esc(E.err)+'</p><button type="button" class="btn purple sm" style="margin-top:10px" data-act="sh-retry">'+ic('refresh',20)+'Reintentar</button>':'<p class="muted">Cargando…</p>')+'</section>';
   }else if(!c.configured||!c.pinSet){
@@ -841,6 +880,7 @@ function renderDesliz(){
 /* ---------- Ayuda ---------- */
 function renderAyuda(){
   var h='<div class="laurel-title" style="padding-top:8px">'+laurel()+'<h1>Cómo funciona</h1>'+laurel(true)+'</div>';
+  h+='<button type="button" class="btn teal full" data-act="tutorial"><img src="/assets/characters/lumen/sprites/lumen-idle.png" width="36" height="36" alt="">Ver el tutorial con Lumen'+CHEV+'</button>';
   h+='<section class="panel help-list"><p><b>Hoy:</b> cada misión cumplida suma XP y 1 km. El enfoque de 25 min suma 2 km.</p><p><b>Magnar:</b> los km te llevan por los refugios. Cada refugio libera una mentira del Rey Demonio.</p><p><b>Pequeño Monstruo:</b> ábrelo cuando aparezca el impulso. Quédate 20 minutos y deja que se duerma.</p><p><b>Diario:</b> los días libres se suman y nunca vuelven a cero. Un desliz solo enseña qué lo despertó.</p><p><b>Escudos:</b> activarlos es inmediato; quitarlos tarda 20 minutos.</p><p class="muted">Todo se guarda solo en este navegador.</p></section>';
   h+='<button type="button" class="btn gold full" data-act="back">Volver</button>';
   return h;
@@ -937,6 +977,109 @@ function renderAvisos(){
   return h+'</section>';
 }
 
+/* ---------- Tutorial (Lumen, guía del portal) ---------- */
+var TUT=[
+  {view:'hoy',t:null,text:'¡Bienvenido a Magnar! Acabas de cruzar el portal y aquí empieza tu aventura. Soy Lumen, y en un minuto te enseño cómo funciona este reino.'},
+  {view:'hoy',t:'tut-top',text:'Este es tu nivel. Todo lo que haces te da XP, y cada 100 XP subes un nivel. Aquí nada se pierde: ni la XP ni los kilómetros que camines.'},
+  {view:'hoy',t:'tut-main',text:'La misión principal es lo más importante de tu día. Escríbela aquí y pulsa el botón para empezar a trabajar en ella.'},
+  {view:'hoy',t:'tut-quests',text:'Las misiones de hoy son acciones pequeñas y concretas. Al marcar una ganas su XP y avanzas 1 km. Puedes añadir las tuyas y quitar las que no te sirvan.'},
+  {view:'hoy',t:'tut-attrs',text:'Cada misión sube un atributo: Foco, Calma, Cuerpo o Vínculos. Así ves en qué parte de tu vida estás creciendo.'},
+  {view:'hoy',t:'tut-peq',text:'El Pequeño Monstruo es ese impulso que aparece de golpe. Cuando lo sientas, toca aquí. No tienes que pelear con él: solo no darle de comer durante 20 minutos.'},
+  {view:'hoy',t:'tut-gran',text:'El Rey Demonio vive en la Torre y se alimenta de mentiras. No se vence con fuerza de voluntad, sino dejando de creer lo que te dice.'},
+  {view:'enfoque',t:'tut-ring',text:'Esto es Enfoque. Elige 15, 25 o 45 minutos y dedícalos a tu misión principal. Al terminar ganas XP, Foco y 2 km.'},
+  {view:'magnar',t:'tut-route',text:'Este es el camino de Magnar hasta la Torre, a 80 km. Cada refugio que alcanzas libera una mentira del Rey Demonio para que la desmontes.'},
+  {view:'diario',t:'tut-diario',text:'El Diario es privado. Cuenta tus días libres, que se suman y nunca vuelven a cero. Si un día el monstruo come algo, lo anotas sin culpa y descubres qué lo despertó.'},
+  {view:'escudos',t:'tut-escudos',text:'Los Escudos bloquean sitios y apps en tus dispositivos. Activarlos es inmediato. Quitarlos tarda 20 minutos, por si es el monstruo quien te lo pide.'},
+  {view:'hoy',t:null,final:true,text:''}
+];
+var TU={on:false,i:0,iv:0,done:true,text:''};
+var REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tutText(st){
+  if(!st.final)return st.text;
+  return S.tutorialDone
+    ?'Eso es todo. Puedes volver a verme cuando quieras: botón «?» de arriba › «Ver el tutorial con Lumen».'
+    :'Eso es todo. Tu primera recompensa: +20 XP por llegar a Magnar. Si olvidas algo, el botón «?» de arriba te lleva a «Ver el tutorial con Lumen».';
+}
+function startTutorial(){
+  if(TU.on)return;
+  TU.on=true;TU.i=0;
+  document.getElementById('tut').hidden=false;
+  document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
+  showTutStep();
+}
+function showTutStep(){
+  var st=TUT[TU.i];
+  if(st.view!==VIEW)go(st.view,true);
+  var el=st.t?document.getElementById(st.t):null;
+  if(el){var r=el.getBoundingClientRect();window.scrollTo(0,Math.max(0,window.scrollY+r.top-(window.innerHeight-r.height)/2))}else window.scrollTo(0,0);
+  document.getElementById('tut-step').textContent=(TU.i+1)+' / '+TUT.length;
+  document.getElementById('tut-back').disabled=TU.i===0;
+  document.getElementById('tut-next').textContent=st.final?'¡A jugar!':'Siguiente';
+  document.getElementById('tut-skip').hidden=!!st.final;
+  requestAnimationFrame(placeTut);
+  setTimeout(placeTut,400); // las ilustraciones pueden mover el contenido al terminar de cargar
+  typeTut(tutText(st));
+  setTimeout(function(){document.getElementById('tut-next').focus({preventScroll:true})},30);
+}
+function placeTut(){
+  if(!TU.on)return;
+  var st=TUT[TU.i],el=st.t&&document.getElementById(st.t);
+  var hole=document.getElementById('tut-hole'),box=document.getElementById('tut-box'),block=document.getElementById('tut-block');
+  if(!el){
+    hole.hidden=true;block.classList.add('dim');
+    box.style.top='50%';box.style.bottom='auto';box.style.transform='translate(-50%,-50%)';
+    return;
+  }
+  var r=el.getBoundingClientRect(),p=6;
+  hole.hidden=false;block.classList.remove('dim');
+  hole.style.left=(r.left-p)+'px';hole.style.top=(r.top-p)+'px';
+  hole.style.width=(r.width+p*2)+'px';hole.style.height=(r.height+p*2)+'px';
+  box.style.transform='translateX(-50%)';
+  if(r.top+r.height/2>window.innerHeight*0.5){box.style.top='calc(12px + env(safe-area-inset-top,0px))';box.style.bottom='auto'}
+  else{box.style.bottom='calc(12px + env(safe-area-inset-bottom,0px))';box.style.top='auto'}
+}
+function typeTut(txt){
+  clearInterval(TU.iv);
+  var out=document.getElementById('tut-text'),box=document.getElementById('tut-box');
+  document.getElementById('tut-sr').textContent=txt;
+  TU.text=txt;box.classList.remove('tut-ready');
+  if(REDUCE){out.textContent=txt;TU.done=true;box.classList.add('tut-ready');return}
+  TU.done=false;var n=0;out.textContent='';
+  TU.iv=setInterval(function(){
+    n+=2;out.textContent=txt.slice(0,n);
+    if(n>=txt.length){clearInterval(TU.iv);TU.done=true;box.classList.add('tut-ready')}
+  },24);
+}
+function finishTyping(){clearInterval(TU.iv);document.getElementById('tut-text').textContent=TU.text;TU.done=true;document.getElementById('tut-box').classList.add('tut-ready')}
+function tutNext(){
+  if(!TU.done){finishTyping();return}
+  if(TU.i>=TUT.length-1){endTutorial(true);return}
+  TU.i++;showTutStep();
+}
+function tutBack(){if(TU.i>0){TU.i--;showTutStep()}}
+function endTutorial(completed){
+  clearInterval(TU.iv);TU.on=false;
+  document.getElementById('tut').hidden=true;
+  document.documentElement.style.overflow='';document.body.style.overflow='';
+  var first=!S.tutorialDone;
+  S.tutorialDone=true;S.tutorialV2=true;save();
+  HIST=[];go('hoy',true);
+  if(completed&&first)reward(20,0,null,'Bienvenida a Magnar');
+}
+window.addEventListener('resize',function(){if(TU.on)placeTut()});
+document.addEventListener('keydown',function(e){
+  if(!TU.on)return;
+  if(e.key==='Escape'){e.preventDefault();endTutorial(false)}
+  else if(e.key==='ArrowRight'){e.preventDefault();tutNext()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();tutBack()}
+  else if(e.key==='Tab'){
+    var fb=[].filter.call(document.querySelectorAll('#tut-box button'),function(b){return !b.disabled&&!b.hidden});
+    var i=fb.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){e.preventDefault();fb[fb.length-1].focus()}
+    else if(!e.shiftKey&&i===fb.length-1){e.preventDefault();fb[0].focus()}
+  }
+});
+
 /* ---------- Router ---------- */
 var VIEW='hoy', HIST=[], escIv=0;
 var R={hoy:renderHoy,enfoque:renderEnfoque,magnar:renderMagnar,diario:renderDiario,escudos:renderEscudos,rey:renderRey,cuestionar:renderCuestionar,impulso:renderImpulso,desliz:renderDesliz,ayuda:renderAyuda};
@@ -961,11 +1104,19 @@ function back(){var p=HIST.pop();while(p&&p===VIEW)p=HIST.pop();go(p||'hoy',true
 
 /* ---------- Eventos ---------- */
 document.addEventListener('click',function(e){
+  if(TU.on){
+    if(e.target.closest('#tut-block')||e.target.closest('#tut-text')){tutNext();return}
+    var ta=e.target.closest('[data-act]');if(!ta)return;
+    var tact=ta.getAttribute('data-act');
+    if(tact==='tut-next')tutNext();else if(tact==='tut-back')tutBack();else if(tact==='tut-skip')endTutorial(false);
+    return;
+  }
   var g=e.target.closest('[data-go]');if(g){go(g.getAttribute('data-go'));return}
   var b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   var a=b.getAttribute('data-act'),id=b.getAttribute('data-id');
   switch(a){
     case 'back':back();break;
+    case 'tutorial':startTutorial();break;
     case 'go-focus':if(!T.running){T.mode='focus';T.len=25;T.left=1500}go('enfoque');break;
     case 'quest':
       var q=S.quests.filter(function(x){return x.id===id})[0];if(!q)break;
@@ -1037,6 +1188,7 @@ window.addEventListener('hashchange',function(){var v=location.hash.slice(1);if(
 renderHeader();
 var start=location.hash.slice(1);
 go(R[start]&&start!=='cuestionar'?start:'hoy',true);
+if(!S.tutorialV2)setTimeout(startTutorial,500); // se muestra una vez con el diseño nuevo
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   window.addEventListener('load',function(){
     navigator.serviceWorker.register('/sw.js').catch(function(){});
