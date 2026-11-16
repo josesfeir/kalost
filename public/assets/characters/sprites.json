@@ -1,0 +1,110 @@
+{
+ "kalost-1": {
+  "src": "/assets/characters/kalost/anim/kalost-1.webp",
+  "w": 220,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "walk",
+   "attack",
+   "levelup"
+  ]
+ },
+ "kalost-2": {
+  "src": "/assets/characters/kalost/anim/kalost-2.webp",
+  "w": 215,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "walk",
+   "attack",
+   "levelup"
+  ]
+ },
+ "kalost-3": {
+  "src": "/assets/characters/kalost/anim/kalost-3.webp",
+  "w": 220,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "walk",
+   "attack",
+   "levelup"
+  ]
+ },
+ "kalost-4": {
+  "src": "/assets/characters/kalost/anim/kalost-4.webp",
+  "w": 220,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "walk",
+   "attack",
+   "levelup"
+  ]
+ },
+ "kalost-5": {
+  "src": "/assets/characters/kalost/anim/kalost-5.webp",
+  "w": 220,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "walk",
+   "attack",
+   "levelup"
+  ]
+ },
+ "lumen": {
+  "src": "/assets/characters/lumen/anim/lumen.webp",
+  "w": 249,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "talk",
+   "happy",
+   "point"
+  ]
+ },
+ "brasa": {
+  "src": "/assets/characters/brasa-errante/anim/brasa.webp",
+  "w": 266,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "hungry",
+   "agitated",
+   "calming",
+   "sleep"
+  ]
+ },
+ "yggdrasil": {
+  "src": "/assets/characters/yggdrasil/anim/yggdrasil.webp",
+  "w": 247,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "grow",
+   "sway",
+   "fruits",
+   "runes"
+  ]
+ },
+ "rey": {
+  "src": "/assets/characters/rey-demonio/anim/rey.webp",
+  "w": 223,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "talk",
+   "weak",
+   "defeated"
+  ]
+ }
+}

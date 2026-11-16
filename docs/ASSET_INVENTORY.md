@@ -63,3 +63,21 @@ Se cargan con `<img>` desde `ART` y `art()` en `public/index.html`. No cambian I
 | Mapa | Bosque, Puente, Lago y Torre como miniatura en el nodo. Las paradas no alcanzadas, en gris | 44 px |
 
 Escalado: `image-rendering: pixelated` solo con factores enteros. Las reducciones usan el suavizado normal, porque las láminas no tienen una cuadrícula exacta y reducir con vecino más cercano perdería líneas.
+
+## Fase 3: personajes animados (2026-11-15)
+Hojas de sprites de 4×4 creadas por el usuario con ChatGPT. Los originales están en `design/sprites-src/`.
+- **Recorte.** Se hizo en el navegador (canvas) con una herramienta temporal. Cada original es de 1254×1254 y ya traía fondo transparente; se quitó el halo claro del borde.
+- **Encuadre.** Se calculó el encuadre común de las 16 celdas de cada hoja y se recortó igual en todas, para que el personaje no salte entre fotogramas. Las cinco hojas de Kalost comparten escala.
+- **Salida.** WebP con transparencia, 4×4 fotogramas de unos 220 px de alto, en `public/assets/characters/*/anim/`. Las medidas y los nombres de cada fila están en `public/assets/characters/sprites.json`.
+- **Validador.** Estas hojas no van en `asset-manifest.json`, porque el validador solo lee PNG.
+- **Nitidez.** Son ilustraciones generadas por IA sin cuadrícula exacta. Se reescalaron con suavizado y no por múltiplos enteros, así que no son pixel art estricto.
+
+| Hoja | Filas (4 fotogramas cada una) | Dónde se usa |
+|---|---|---|
+| kalost-1…5 (Viajero, Explorador, Guardián, Caballero de Lumen, Campeón de Magnar) | idle, walk, attack, levelup | Hoy (panel del héroe; al tocarlo, ataca), Yggdrasil, ventana de subida de nivel |
+| lumen | idle, talk, happy, point | Tutorial (habla mientras escribe) |
+| brasa (Pequeño Monstruo) | hungry, agitated, calming, sleep | Impulso (la fila cambia con la fuerza) y pantalla «Se durmió» |
+| rey | idle, talk, weak, defeated | Rey Demonio (según las mentiras caídas) y Cuestionar (talk) |
+| yggdrasil | grow, sway, fruits, runes | Árbol de habilidades (crece con las habilidades; al tocarlo, brillan las runas) |
+
+`design/sprites-src/kalost-evolucion.webp` es la lámina de evolución. Se guarda solo como referencia; la app no la usa.

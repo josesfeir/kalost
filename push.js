@@ -4,6 +4,8 @@
 //
 // Cada dispositivo suscrito elige hasta tres avisos diarios (mañana, tarde y noche) en su zona horaria.
 // Los avisos nunca mencionan el reto privado: se ven en la pantalla de bloqueo.
+// Además, cuando cambia la versión de public/novedades.json, manda un aviso de novedades
+// a quien lo tenga activado (una sola vez por versión).
 
 const fs = require('fs');
 const path = require('path');
@@ -54,8 +56,9 @@ const PHRASES = [
   'Eres el héroe de esta historia, también en los días lentos.'
 ];
 
-function create({ dataDir, subject }) {
+function create({ dataDir, subject, newsFile }) {
   const VAPID_FILE = path.join(dataDir, 'vapid.json');
+  const NEWS_STATE = path.join(dataDir, 'push-news.json');
   const SUBS_FILE = path.join(dataDir, 'push.json');
 
   // ---------- Claves VAPID ----------
@@ -172,6 +175,7 @@ function create({ dataDir, subject }) {
     if (body.prefs !== undefined || !rec.prefs) rec.prefs = cleanPrefs(body.prefs);
     if (body.showMission !== undefined || rec.showMission === undefined) rec.showMission = body.showMission !== false;
     if (body.summary !== undefined) rec.summary = cleanSummary(body.summary);
+    if (body.updates !== undefined || rec.updates === undefined) rec.updates = body.updates !== false;
     saveSubs();
     return { id: rec.id, token };
   }
@@ -249,6 +253,26 @@ function create({ dataDir, subject }) {
   }
   setInterval(tick, 30000).unref();
 
+  // ---------- Novedades: un aviso por versión nueva de public/novedades.json ----------
+  async function announce() {
+    let news;
+    try { news = JSON.parse(fs.readFileSync(newsFile, 'utf8')); } catch { return; }
+    if (!news || !news.version || !news.push) return;
+    let state = {};
+    try { state = JSON.parse(fs.readFileSync(NEWS_STATE, 'utf8')) || {}; } catch { state = {}; }
+    if (state.announced === news.version) return;
+    let sent = 0;
+    for (const rec of subs.slice()) {
+      if (rec.updates === false || !rec.sub) continue;
+      const status = await deliver(rec, { title: String(news.title || 'Kalost se actualizó').slice(0, 60), body: String(news.push).slice(0, 180), tag: 'kalost-news', url: '/#hoy' });
+      if (status >= 200 && status < 300) sent++;
+    }
+    try { fs.writeFileSync(NEWS_STATE, JSON.stringify({ announced: news.version, at: new Date().toISOString(), sent })); } catch (e) { console.error('No se pudo guardar push-news.json:', e.message); }
+    saveSubs();
+    console.log(`Novedades ${news.version}: aviso enviado a ${sent} dispositivo(s).`);
+  }
+  if (newsFile) setTimeout(() => { announce().catch(e => console.error('Fallo al anunciar novedades:', e.message)); }, 45000).unref();
+
   async function test(id, token) {
     const rec = find(id, token);
     if (!rec) throw Object.assign(new Error('Este dispositivo no está suscrito.'), { status: 404 });
@@ -258,7 +282,7 @@ function create({ dataDir, subject }) {
     return { ok: true };
   }
 
-  return { publicKey, sync, remove, test, tick, _compose: compose };
+  return { publicKey, sync, remove, test, tick, announce, _compose: compose };
 }
 
 module.exports = { create, PHRASES };

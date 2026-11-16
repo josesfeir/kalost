@@ -49,7 +49,7 @@ const configured = () => Boolean(API_KEY && PROFILE);
 
 // ---------- Recordatorios (Web Push) ----------
 try { fs.mkdirSync(DATA_DIR, { recursive: true }); } catch {}
-const reminders = require('./push').create({ dataDir: DATA_DIR, subject: process.env.VAPID_SUBJECT || 'mailto:avisos@kalost.app' });
+const reminders = require('./push').create({ dataDir: DATA_DIR, subject: process.env.VAPID_SUBJECT || 'mailto:avisos@kalost.app', newsFile: path.join(__dirname, 'public', 'novedades.json') });
 
 // ---------- Desactivaciones pendientes (regla de los 20 minutos) ----------
 let pending = [];
