@@ -78,3 +78,9 @@ node scripts/validate-assets.js
 ```
 
 El resultado queda en `public/assets/` con `asset-manifest.json`. El inventario, el método y los límites están en `docs/ASSET_INVENTORY.md`, y la vista previa en `docs/asset-contact-sheet.png`.
+
+## Avisos de novedades
+Para avisar de una actualización, cambia `version`, `title`, `push` e `items` en `public/novedades.json` y despliega.
+- **En el teléfono.** Unos 45 segundos después de arrancar, el servidor manda un aviso push con el texto de `push`. Lo reciben solo los dispositivos que tienen activado «Novedades de Kalost» en Recordatorios.
+- **Una vez por versión.** El servidor guarda la última versión anunciada en `data/push-news.json`. Si `version` no cambia, no vuelve a avisar.
+- **En la app.** Al abrir Hoy aparece un panel con `items` hasta que la persona toca «Entendido».
