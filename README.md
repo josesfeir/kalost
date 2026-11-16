@@ -33,7 +33,7 @@ gh repo create kalost --private --source . --push
    - `KALOST_PIN`: obligatorio. Sin él la API de escudos no se abre.
    - `UNLOCK_DELAY_MINUTES`: minutos que tarda en quitarse un escudo (por defecto 20).
    - `VAPID_SUBJECT`: `mailto:` con un correo tuyo. Los servicios de avisos (sobre todo el de Apple) lo usan como contacto.
-5. **Mounts:** añade un volumen en `/app/data` para que las desactivaciones pendientes, las suscripciones a avisos y las claves de envío sobrevivan a un reinicio. Si se pierden las claves, cada dispositivo tiene que volver a activar los recordatorios.
+5. **Mounts:** añade un volumen en `/app/data` para que las desactivaciones pendientes, las suscripciones a avisos y las claves de envío sobrevivan a un reinicio. Si se pierden las claves, la app lo detecta al abrirse y vuelve a suscribir el dispositivo; mientras tanto no llegan avisos.
 6. **Domains:** asigna tu dominio con HTTPS, puerto interno `3000`. HTTPS es necesario para instalarla como app.
 7. Deploy.
 

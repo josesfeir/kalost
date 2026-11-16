@@ -956,9 +956,14 @@ function pushSummary(){return {day:S.day,main:S.main,total:S.quests.length,done:
 function userTz(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){return 'UTC'}}
 function getSub(){
   return navigator.serviceWorker.register('/sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(reg){
-    return reg.pushManager.getSubscription().then(function(sub){
-      if(sub)return sub;
-      return pushApi('/api/push/key').then(function(k){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(k.publicKey)})});
+    // Si el servidor cambió sus claves (por ejemplo, al volver a desplegar sin guardar /app/data),
+    // la suscripción vieja ya no sirve: se anula y se crea otra con la clave actual.
+    return Promise.all([reg.pushManager.getSubscription(),pushApi('/api/push/key')]).then(function(r){
+      var sub=r[0],key=r[1].publicKey;
+      if(sub&&S.notif.key===key)return sub;
+      return (sub?sub.unsubscribe().catch(function(){}):Promise.resolve()).then(function(){
+        return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(key)});
+      }).then(function(nsub){S.notif.key=key;return nsub});
     });
   });
 }

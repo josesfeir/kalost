@@ -116,6 +116,10 @@ function create({ dataDir, subject, newsFile }) {
       },
       body: encrypt(sub, JSON.stringify(message))
     });
+    if (res.status >= 400) {
+      const why = (await res.text().catch(() => '')).slice(0, 200).replace(/s+/g, ' ');
+      console.error('Servicio de push', new URL(sub.endpoint).host, 'respondió', res.status, why);
+    }
     return res.status;
   }
 
@@ -223,7 +227,6 @@ function create({ dataDir, subject, newsFile }) {
     try {
       const status = await sendPush(rec.sub, msg);
       if (status === 404 || status === 410) { subs = subs.filter(s => s !== rec); console.log('Suscripción caducada, eliminada.'); }
-      else if (status >= 400) console.error('El servicio de push respondió', status);
       return status;
     } catch (e) { console.error('Fallo al enviar un aviso:', e.message); return 0; }
   }
@@ -278,7 +281,14 @@ function create({ dataDir, subject, newsFile }) {
     if (!rec) throw Object.assign(new Error('Este dispositivo no está suscrito.'), { status: 404 });
     const status = await deliver(rec, { title: 'Lumen te saluda', body: 'Así se verán tus recordatorios. ' + nextPhrase(rec), tag: 'kalost-test', url: '/#hoy' });
     saveSubs();
-    if (!(status >= 200 && status < 300)) throw Object.assign(new Error('El servicio de avisos rechazó el envío (' + status + ').'), { status: 502 });
+    if (!(status >= 200 && status < 300)) {
+      const msg = status === 401 || status === 403
+        ? 'El servicio de avisos no reconoció la firma de este servidor (' + status + '). Desactiva y vuelve a activar los recordatorios.'
+        : status === 404 || status === 410
+          ? 'La suscripción de este dispositivo caducó. Desactiva y vuelve a activar los recordatorios.'
+          : status === 0 ? 'No se pudo conectar con el servicio de avisos.' : 'El servicio de avisos rechazó el envío (' + status + ').';
+      throw Object.assign(new Error(msg), { status: 502 });
+    }
     return { ok: true };
   }
 
