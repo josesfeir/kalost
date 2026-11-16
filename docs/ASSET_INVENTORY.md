@@ -81,3 +81,16 @@ Hojas de sprites de 4×4 creadas por el usuario con ChatGPT. Los originales est�
 | yggdrasil | grow, sway, fruits, runes | Árbol de habilidades (crece con las habilidades; al tocarlo, brillan las runas) |
 
 `design/sprites-src/kalost-evolucion.webp` es la lámina de evolución. Se guarda solo como referencia; la app no la usa.
+
+### Lugares de Magnar (2026-11-16)
+Las hojas originales están en `design/sprites-src/lugar-*.png` y `campamento.png`, y los recortes en `public/assets/environments/magnar/anim/`.
+- **Fondo.** El Claro y el Lago traían una bruma blanca semitransparente de fondo. Se quitó con un relleno desde los píxeles transparentes que avanza por los píxeles blanquecinos.
+- **Escala.** Los seis lugares comparten la misma escala, con celdas de unos 150 px.
+
+| Hoja | Filas | Dónde se usa |
+|---|---|---|
+| claro, aldea, bosque, puente, lago | ambient, locked, unlock, here | Ruta de Magnar: niebla si no se ha llegado, desbloqueo al alcanzarlo y brillo en «Estás aquí». También el lugar actual en grande, sobre los km |
+| torre | ambient, locked, unlock, freed | Igual que los demás; pasa a `freed` cuando ya cayeron las 4 mentiras |
+| campamento | fire, night, fade, relight | Panel «Descanso en el campamento» de Enfoque: `fire`, o `night` durante el descanso |
+
+Las imágenes `img/iso_*.webp` se siguen usando, sin animar, en las mentiras bloqueadas de la vista del Rey Demonio.

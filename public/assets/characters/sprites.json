@@ -106,5 +106,89 @@
    "weak",
    "defeated"
   ]
+ },
+ "lugar-claro": {
+  "src": "/assets/environments/magnar/anim/claro.webp",
+  "w": 153,
+  "h": 131,
+  "cols": 4,
+  "rows": [
+   "ambient",
+   "locked",
+   "unlock",
+   "here"
+  ]
+ },
+ "lugar-aldea": {
+  "src": "/assets/environments/magnar/anim/aldea.webp",
+  "w": 155,
+  "h": 150,
+  "cols": 4,
+  "rows": [
+   "ambient",
+   "locked",
+   "unlock",
+   "here"
+  ]
+ },
+ "lugar-bosque": {
+  "src": "/assets/environments/magnar/anim/bosque.webp",
+  "w": 155,
+  "h": 149,
+  "cols": 4,
+  "rows": [
+   "ambient",
+   "locked",
+   "unlock",
+   "here"
+  ]
+ },
+ "lugar-puente": {
+  "src": "/assets/environments/magnar/anim/puente.webp",
+  "w": 149,
+  "h": 136,
+  "cols": 4,
+  "rows": [
+   "ambient",
+   "locked",
+   "unlock",
+   "here"
+  ]
+ },
+ "lugar-lago": {
+  "src": "/assets/environments/magnar/anim/lago.webp",
+  "w": 156,
+  "h": 148,
+  "cols": 4,
+  "rows": [
+   "ambient",
+   "locked",
+   "unlock",
+   "here"
+  ]
+ },
+ "lugar-torre": {
+  "src": "/assets/environments/magnar/anim/torre.webp",
+  "w": 145,
+  "h": 160,
+  "cols": 4,
+  "rows": [
+   "ambient",
+   "locked",
+   "unlock",
+   "freed"
+  ]
+ },
+ "campamento": {
+  "src": "/assets/environments/magnar/anim/campamento.webp",
+  "w": 254,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "fire",
+   "night",
+   "fade",
+   "relight"
+  ]
  }
 }

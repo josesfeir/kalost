@@ -1,11 +1,11 @@
 {
-  "version": "2026.11.15",
-  "title": "Kalost cobra vida",
-  "push": "Kalost ya se mueve, gana habilidades al subir de nivel y Yggdrasil crece contigo.",
+  "version": "2026.11.16",
+  "title": "Magnar se mueve",
+  "push": "Los lugares de Magnar cobran vida: niebla donde aún no llegas y luz cuando alcanzas un refugio.",
   "items": [
-    "Kalost se mueve y evoluciona en los niveles 5, 10, 20 y 35.",
-    "Cada nivel acerca una habilidad nueva: míralas en Yggdrasil, el árbol de habilidades.",
-    "Lumen, el Pequeño Monstruo y el Rey Demonio ahora están animados.",
-    "Puedes recibir un aviso cuando Kalost tenga novedades."
+    "Los refugios del camino a la Torre están animados.",
+    "Los que aún no alcanzas están cubiertos de niebla; al llegar, la niebla se disipa.",
+    "La Torre cambia cuando ya no le queda ninguna mentira al Rey Demonio.",
+    "El campamento de Enfoque tiene su fogata encendida, y de noche durante el descanso."
   ]
 }

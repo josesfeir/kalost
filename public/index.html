@@ -156,6 +156,9 @@ img{display:block;max-width:100%}
 .stop.ok .slabel{border-color:var(--teal2)}
 .stop.here .slabel{border-color:var(--teal);box-shadow:0 0 12px rgba(95,227,194,.35)}
 .slabel img{width:38px;height:auto;flex:none;mix-blend-mode:lighten}
+.slabel .spr{margin:-6px -2px -6px -4px}
+.rest .camp{display:flex;justify-content:center;align-items:center;padding:8px 0 8px 8px}
+.kmbig-place{display:flex;justify-content:center;margin:-4px 0 2px}
 .slabel b{display:block;font-size:15px;line-height:1.1}
 .slabel small{font-size:14px;color:var(--muted)}
 .here-tag{position:absolute;right:6px;bottom:-6px;z-index:2;padding:2px 10px;border-radius:10px;background:var(--teal);color:#0e2b26;font-size:13px;font-weight:700}
@@ -642,7 +645,7 @@ function renderEnfoque(){
   h+='<div class="ctrls"><button type="button" class="btn '+(focus?'teal':'gold')+'" data-act="toggle">'+ic(T.running?'pause':'play',22)+(T.running?'Pausar':(T.left<total?'Seguir':'Empezar'))+'</button><button type="button" class="btn purple" data-act="reset">'+ic('refresh',22)+(focus?'Reiniciar':'Saltar')+'</button></div>';
   h+='<section class="panel gold"><h2 class="ph">'+ic('chest',30)+'Recompensa de la sesión</h2><div class="trio"><div>'+ic('coin',30)+'+'+focusXp()+' XP</div><div>'+ic('castle',28)+'+'+focusKm()+' km</div><div>'+ic('spark',26)+'+'+(has('mente')?2:1)+' Foco</div></div></section>';
   h+='<section class="panel stats4" aria-label="Tus estadísticas"><div><svg class="ico" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V14h4v7zM10 21V9h4v12zM17 21V4h4v17z" fill="#b6a8f0"/></svg>Tus estadísticas</div><div>'+ic('boot',24)+'<small>Expediciones</small><b>'+S.sessions+'</b></div><div>'+ic('hourglass',24)+'<small>Minutos</small><b>'+S.focusMin+'</b></div><div>'+ic('star',24)+'<small>Foco</small><b>'+(S.attrs.foco||0)+'</b></div></section>';
-  h+='<section class="panel rest"><img src="img/camp.webp" width="335" height="225" alt=""><div class="tx"><h2 style="font-size:20px">Descanso en el campamento</h2><b class="big">05:00</b><p style="font-size:16px">Cinco minutos sin pantalla te ayudan más que el móvil.</p></div></section>';
+  h+='<section class="panel rest"><div class="camp">'+spr('campamento',T.mode==='break'?'night':'fire',118,{fps:5,label:'Campamento con fogata'})+'</div><div class="tx"><h2 style="font-size:20px">Descanso en el campamento</h2><b class="big">05:00</b><p style="font-size:16px">Cinco minutos sin pantalla te ayudan más que el móvil.</p></div></section>';
   return h;
 }
 function updateRing(){
@@ -679,13 +682,19 @@ function renderMagnar(){
   h+='<span class="fill" style="height:calc((100% - 80px) * '+(fillPct/(n-1)).toFixed(3)+')"></span>';
   for(var j=n-1;j>=0;j--){
     var s=STOPS[j], ok=S.km>=s.km, here=j===cur;
-    h+='<li class="stop'+(ok?' ok':'')+(here?' here':'')+'"><span class="dot">'+(ok?ic('checkCircle',30):ic('lock',26))+'</span><span class="slabel"><img src="img/'+s.img+'.webp" alt=""><span><b>'+s.name+'</b><small>'+s.km+' km</small></span></span>'+(here?'<span class="here-tag">Estás aquí</span>':'')+'</li>';
+    h+='<li class="stop'+(ok?' ok':'')+(here?' here':'')+'"><span class="dot">'+(ok?ic('checkCircle',30):ic('lock',26))+'</span><span class="slabel">'+spr('lugar-'+STOP_SPR[j],placeRow(j,ok,here),50,{id:'place-'+j,fps:4})+'<span><b>'+s.name+'</b><small>'+s.km+' km</small></span></span>'+(here?'<span class="here-tag">Estás aquí</span>':'')+'</li>';
   }
   h+='</ol><div class="stack" style="gap:10px">';
-  h+='<section class="panel gold" style="text-align:center"><p class="kmbig" style="white-space:nowrap">Km '+S.km+'</p><p style="font-size:17px;margin-top:6px">Nada de lo que caminaste se borra.</p></section>';
+  h+='<section class="panel gold" style="text-align:center"><div class="kmbig-place">'+spr('lugar-'+STOP_SPR[cur],placeRow(cur,true,true),112,{fps:4,label:STOPS[cur].name})+'</div><p class="kmbig" style="white-space:nowrap">Km '+S.km+'</p><p style="font-size:17px;margin-top:6px">Nada de lo que caminaste se borra.</p></section>';
   h+='<section class="panel"><h2 class="ph" style="font-size:18px">'+ic('book',30)+'Progreso de la expedición</h2><ul class="plist">';
   STOPS.forEach(function(s,i){var ok=S.km>=s.km;h+='<li'+(i===cur?' class="now"':'')+'><span class="pc'+(i===cur?' now':(ok?' ok':''))+'">'+(ok&&i!==cur?ic('checkd',16):'')+'</span>'+s.name+'</li>'});
   h+='</ul></section>';
+  if(S.stopsSeen===undefined){S.stopsSeen=cur;save()}
+  else if(cur>S.stopsSeen){
+    var fresh=[];for(var u=S.stopsSeen+1;u<=cur;u++)fresh.push(u);
+    S.stopsSeen=cur;save();
+    setTimeout(function(){fresh.forEach(function(u){var el=document.getElementById('place-'+u);if(el)playOnce(el,'unlock')})},400);
+  }
   var unl=[0,1,2,3].filter(lieUnlocked).length;
   h+='<section class="panel"><h2 class="ph" style="font-size:18px">'+ic('spark',26)+'Refugios de Magnar</h2><p style="font-size:16px;margin:8px 0;text-align:center">Cada refugio te ayuda a desmontar una mentira del Rey Demonio.</p><p style="font-size:15px;display:flex;justify-content:space-between"><span>Mentiras liberadas</span><b>'+unl+' de 4</b></p><div class="segs lav" style="grid-template-columns:repeat(4,1fr);margin-top:6px">'+[0,1,2,3].map(function(i){return '<i class="'+(i<unl?'on':'')+'"></i>'}).join('')+'</div></section>';
   h+='<button type="button" class="btn gold full" data-go="rey">'+ic('crown',30)+'<span style="text-align:left;line-height:1.1">Ir con el Rey Demonio</span>'+CHEV+'</button>';
@@ -1130,7 +1139,7 @@ document.addEventListener('keydown',function(e){
 
 /* ---------- Sprites animados ---------- */
 // Hojas de 4×4 creadas con ChatGPT (design/sprites-src) y recortadas a public/assets/characters/*/anim.
-var SPRITES={"kalost-1":{"src":"/assets/characters/kalost/anim/kalost-1.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-2":{"src":"/assets/characters/kalost/anim/kalost-2.webp","w":215,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-3":{"src":"/assets/characters/kalost/anim/kalost-3.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-4":{"src":"/assets/characters/kalost/anim/kalost-4.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-5":{"src":"/assets/characters/kalost/anim/kalost-5.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"lumen":{"src":"/assets/characters/lumen/anim/lumen.webp","w":249,"h":220,"cols":4,"rows":["idle","talk","happy","point"]},"brasa":{"src":"/assets/characters/brasa-errante/anim/brasa.webp","w":266,"h":220,"cols":4,"rows":["hungry","agitated","calming","sleep"]},"yggdrasil":{"src":"/assets/characters/yggdrasil/anim/yggdrasil.webp","w":247,"h":220,"cols":4,"rows":["grow","sway","fruits","runes"]},"rey":{"src":"/assets/characters/rey-demonio/anim/rey.webp","w":223,"h":220,"cols":4,"rows":["idle","talk","weak","defeated"]}};
+var SPRITES={"kalost-1":{"src":"/assets/characters/kalost/anim/kalost-1.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-2":{"src":"/assets/characters/kalost/anim/kalost-2.webp","w":215,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-3":{"src":"/assets/characters/kalost/anim/kalost-3.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-4":{"src":"/assets/characters/kalost/anim/kalost-4.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-5":{"src":"/assets/characters/kalost/anim/kalost-5.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"lumen":{"src":"/assets/characters/lumen/anim/lumen.webp","w":249,"h":220,"cols":4,"rows":["idle","talk","happy","point"]},"brasa":{"src":"/assets/characters/brasa-errante/anim/brasa.webp","w":266,"h":220,"cols":4,"rows":["hungry","agitated","calming","sleep"]},"yggdrasil":{"src":"/assets/characters/yggdrasil/anim/yggdrasil.webp","w":247,"h":220,"cols":4,"rows":["grow","sway","fruits","runes"]},"rey":{"src":"/assets/characters/rey-demonio/anim/rey.webp","w":223,"h":220,"cols":4,"rows":["idle","talk","weak","defeated"]},"lugar-claro":{"src":"/assets/environments/magnar/anim/claro.webp","w":153,"h":131,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-aldea":{"src":"/assets/environments/magnar/anim/aldea.webp","w":155,"h":150,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-bosque":{"src":"/assets/environments/magnar/anim/bosque.webp","w":155,"h":149,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-puente":{"src":"/assets/environments/magnar/anim/puente.webp","w":149,"h":136,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-lago":{"src":"/assets/environments/magnar/anim/lago.webp","w":156,"h":148,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-torre":{"src":"/assets/environments/magnar/anim/torre.webp","w":145,"h":160,"cols":4,"rows":["ambient","locked","unlock","freed"]},"campamento":{"src":"/assets/environments/magnar/anim/campamento.webp","w":254,"h":220,"cols":4,"rows":["fire","night","fade","relight"]}};
 var SPR_T=0,SPR_HZ=12;
 function spr(id,row,h,o){
   o=o||{};var m=SPRITES[id],ri=Math.max(0,m.rows.indexOf(row)),w=Math.round(h*m.w/m.h),fr=o.frame!=null?o.frame:0;
@@ -1157,6 +1166,12 @@ setInterval(function(){
     sprPos(el,Math.floor(SPR_T*fps/SPR_HZ)%4,+el.getAttribute('data-row'));
   });
 },1000/SPR_HZ);
+var STOP_SPR=['claro','aldea','bosque','puente','lago','torre'];
+function placeRow(j,ok,here){
+  if(!ok)return 'locked';
+  if(j===STOP_SPR.length-1)return liesFallen()>=4?'freed':'ambient';
+  return here?'here':'ambient';
+}
 function brasaRow(str){return str>66?'agitated':(str>33?'hungry':'calming')}
 
 /* ---------- Evoluciones y habilidades de Kalost ---------- */
