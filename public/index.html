@@ -77,6 +77,15 @@ img{display:block;max-width:100%}
 .banner img{width:100%;height:auto}
 .banner::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--bg) 0,rgba(21,17,43,0) 14%,rgba(21,17,43,0) 82%,var(--bg) 100%)}
 .hit{position:absolute;z-index:2;border:0;background:transparent;border-radius:12px}
+/* Banner de Hoy animado: 4 fotogramas que se funden (hoja de 2×2) */
+.bn-anim{position:absolute;inset:0;z-index:1;pointer-events:none}
+.bn-anim i{position:absolute;inset:0;background:url(img/hoy-anim.webp) no-repeat;background-size:200% 200%}
+.bn-anim i:nth-child(2),.bn-anim i:nth-child(3),.bn-anim i:nth-child(4){opacity:0;animation:bnf 2.8s linear infinite}
+.bn-anim i:nth-child(2){background-position:100% 0}
+.bn-anim i:nth-child(3){background-position:0 100%;animation-delay:.7s}
+.bn-anim i:nth-child(4){background-position:100% 100%;animation-delay:1.4s}
+@keyframes bnf{0%{opacity:0}9%{opacity:1}34%{opacity:1}43%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bn-anim i:not(:first-child){display:none}}
 .dayline{position:absolute;z-index:2;left:50%;top:48%;transform:translateX(-50%);padding:4px 16px;border-radius:14px;background:rgba(30,22,62,.92);box-shadow:0 0 18px 10px rgba(30,22,62,.85);font-size:18px;font-weight:600;white-space:nowrap}
 .laurel-title{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
 .laurel-title h1{font-family:var(--f-title);font-weight:900;font-size:26px;line-height:1.05;background:linear-gradient(#fff3cf,#f3c450 60%,#c88d33);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -604,7 +613,7 @@ function banner(img,w,h,back,label){
 function renderHoy(){
   var day=daysBetween(S.start,today())+1, done=S.quests.filter(function(q){return q.done}).length;
   var maxA=Math.max(10,Math.max.apply(null,ATTRS.map(function(a){return S.attrs[a.id]||0})));
-  var h='<div class="banner"><img src="img/hoy.webp" width="852" height="440" alt="Magnar: tu reino, tu evolución"><p class="dayline">Tu reino, tu evolución · Día '+day+'</p></div>';
+  var h='<div class="banner"><img src="img/hoy.webp" width="852" height="440" alt="Magnar: tu reino, tu evolución"><div class="bn-anim" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="dayline">Tu reino, tu evolución · Día '+day+'</p></div>';
   h+='<section class="panel gold" id="tut-main" aria-labelledby="h-main" style="margin-top:-24px"><div class="main-row">'+ic('scroll',46)+'<div class="stack" style="gap:8px"><h2 id="h-main" class="ph" style="font-size:22px">Misión principal</h2>';
   h+='<input class="input" id="main-input" value="'+esc(S.main)+'" maxlength="80" autocomplete="off" aria-label="Misión principal de hoy"></div></div>';
   h+='<button type="button" class="btn gold full" style="margin-top:12px" data-act="go-focus">'+ic('play',20)+'Empezar enfoque de 25 min</button></section>';
