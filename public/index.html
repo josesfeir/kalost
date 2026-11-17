@@ -338,7 +338,7 @@ img{display:block;max-width:100%}
 .news{position:relative}
 .news ul{margin:6px 0 10px 20px;font-size:16px;display:grid;gap:4px}
 .ygg-stage{display:flex;justify-content:center;align-items:flex-end;gap:4px;padding:8px 0 0;background:radial-gradient(ellipse at 50% 90%,rgba(124,240,200,.16),transparent 70%)}
-.evos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;margin-top:8px}
+.evos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;text-align:center;margin-top:8px}
 .evos div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;line-height:1.15}
 .evos div.locked .spr{filter:brightness(.25) saturate(0)}
 .evos div.now b{color:var(--gold)}
@@ -943,7 +943,7 @@ function renderDesliz(){
 function renderAyuda(){
   var h='<div class="laurel-title" style="padding-top:8px">'+laurel()+'<h1>Cómo funciona</h1>'+laurel(true)+'</div>';
   h+='<button type="button" class="btn teal full" data-act="tutorial"><img src="/assets/characters/lumen/sprites/lumen-idle.png" width="36" height="36" alt="">Ver el tutorial con Lumen'+CHEV+'</button>';
-  h+='<section class="panel help-list"><p><b>Hoy:</b> cada misión cumplida suma XP y 1 km. El enfoque de 25 min suma 2 km.</p><p><b>Magnar:</b> los km te llevan por los refugios. Cada refugio libera una mentira del Rey Demonio.</p><p><b>Pequeño Monstruo:</b> ábrelo cuando aparezca el impulso. Quédate 20 minutos y deja que se duerma.</p><p><b>Diario:</b> los días libres se suman y nunca vuelven a cero. Un desliz solo enseña qué lo despertó.</p><p><b>Escudos:</b> activarlos es inmediato; quitarlos tarda 20 minutos.</p><p><b>Kalost y Yggdrasil:</b> cada nivel acerca una habilidad nueva. Kalost cambia de equipo en los niveles 5, 10, 20 y 35. Tócalo en Hoy para verlo atacar.</p><p class="muted">Todo se guarda solo en este navegador.</p></section>';
+  h+='<section class="panel help-list"><p><b>Hoy:</b> cada misión cumplida suma XP y 1 km. El enfoque de 25 min suma 2 km.</p><p><b>Magnar:</b> los km te llevan por los refugios. Cada refugio libera una mentira del Rey Demonio.</p><p><b>Pequeño Monstruo:</b> ábrelo cuando aparezca el impulso. Quédate 20 minutos y deja que se duerma.</p><p><b>Diario:</b> los días libres se suman y nunca vuelven a cero. Un desliz solo enseña qué lo despertó.</p><p><b>Escudos:</b> activarlos es inmediato; quitarlos tarda 20 minutos.</p><p><b>Kalost y Yggdrasil:</b> cada nivel acerca una habilidad nueva. Kalost cambia de equipo en los niveles 5, 10, 20, 35 y 50. Tócalo en Hoy para verlo atacar.</p><p class="muted">Todo se guarda solo en este navegador.</p></section>';
   h+='<button type="button" class="btn gold full" data-act="back">Volver</button>';
   return h;
 }
@@ -1049,7 +1049,7 @@ function renderAvisos(){
 var TUT=[
   {view:'hoy',t:null,text:'¡Bienvenido a Magnar! Acabas de cruzar el portal y aquí empieza tu aventura. Soy Lumen, y en un minuto te enseño cómo funciona este reino.'},
   {view:'hoy',t:'tut-top',text:'Este es tu nivel. Todo lo que haces te da XP, y cada 100 XP subes un nivel. Aquí nada se pierde: ni la XP ni los kilómetros que camines.'},
-  {view:'hoy',t:'hero',text:'Este es Kalost, tu héroe. Sube de nivel contigo, cambia de equipo en los niveles 5, 10, 20 y 35 y aprende habilidades en Yggdrasil, el árbol de habilidades.'},
+  {view:'hoy',t:'hero',text:'Este es Kalost, tu héroe. Sube de nivel contigo, cambia de equipo en los niveles 5, 10, 20, 35 y 50 y aprende habilidades en Yggdrasil, el árbol de habilidades.'},
   {view:'hoy',t:'tut-main',text:'La misión principal es lo más importante de tu día. Escríbela aquí y pulsa el botón para empezar a trabajar en ella.'},
   {view:'hoy',t:'tut-quests',text:'Las misiones de hoy son acciones pequeñas y concretas. Al marcar una ganas su XP y avanzas 1 km. Puedes añadir las tuyas y quitar las que no te sirvan.'},
   {view:'hoy',t:'tut-attrs',text:'Cada misión sube un atributo: Foco, Calma, Cuerpo o Vínculos. Así ves en qué parte de tu vida estás creciendo.'},
@@ -1153,7 +1153,7 @@ document.addEventListener('keydown',function(e){
 
 /* ---------- Sprites animados ---------- */
 // Hojas de 4×4 creadas con ChatGPT (design/sprites-src) y recortadas a public/assets/characters/*/anim.
-var SPRITES={"kalost-1":{"src":"/assets/characters/kalost/anim/kalost-1.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-2":{"src":"/assets/characters/kalost/anim/kalost-2.webp","w":215,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-3":{"src":"/assets/characters/kalost/anim/kalost-3.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-4":{"src":"/assets/characters/kalost/anim/kalost-4.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-5":{"src":"/assets/characters/kalost/anim/kalost-5.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"lumen":{"src":"/assets/characters/lumen/anim/lumen.webp","w":249,"h":220,"cols":4,"rows":["idle","talk","happy","point"]},"brasa":{"src":"/assets/characters/brasa-errante/anim/brasa.webp","w":266,"h":220,"cols":4,"rows":["hungry","agitated","calming","sleep"]},"yggdrasil":{"src":"/assets/characters/yggdrasil/anim/yggdrasil.webp","w":247,"h":220,"cols":4,"rows":["grow","sway","fruits","runes"]},"rey":{"src":"/assets/characters/rey-demonio/anim/rey.webp","w":223,"h":220,"cols":4,"rows":["idle","talk","weak","defeated"]},"lugar-claro":{"src":"/assets/environments/magnar/anim/claro.webp","w":153,"h":131,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-aldea":{"src":"/assets/environments/magnar/anim/aldea.webp","w":155,"h":150,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-bosque":{"src":"/assets/environments/magnar/anim/bosque.webp","w":155,"h":149,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-puente":{"src":"/assets/environments/magnar/anim/puente.webp","w":149,"h":136,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-lago":{"src":"/assets/environments/magnar/anim/lago.webp","w":156,"h":148,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-torre":{"src":"/assets/environments/magnar/anim/torre.webp","w":145,"h":160,"cols":4,"rows":["ambient","locked","unlock","freed"]},"campamento":{"src":"/assets/environments/magnar/anim/campamento.webp","w":254,"h":220,"cols":4,"rows":["fire","night","fade","relight"]}};
+var SPRITES={"kalost-1":{"src":"/assets/characters/kalost/anim/kalost-1.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-2":{"src":"/assets/characters/kalost/anim/kalost-2.webp","w":215,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-3":{"src":"/assets/characters/kalost/anim/kalost-3.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-4":{"src":"/assets/characters/kalost/anim/kalost-4.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-5":{"src":"/assets/characters/kalost/anim/kalost-5.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"lumen":{"src":"/assets/characters/lumen/anim/lumen.webp","w":249,"h":220,"cols":4,"rows":["idle","talk","happy","point"]},"brasa":{"src":"/assets/characters/brasa-errante/anim/brasa.webp","w":266,"h":220,"cols":4,"rows":["hungry","agitated","calming","sleep"]},"yggdrasil":{"src":"/assets/characters/yggdrasil/anim/yggdrasil-v2.webp","w":212,"h":220,"cols":4,"rows":["grow","sway","fruits","runes"]},"rey":{"src":"/assets/characters/rey-demonio/anim/rey.webp","w":223,"h":220,"cols":4,"rows":["idle","talk","weak","defeated"]},"lugar-claro":{"src":"/assets/environments/magnar/anim/claro.webp","w":153,"h":131,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-aldea":{"src":"/assets/environments/magnar/anim/aldea.webp","w":155,"h":150,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-bosque":{"src":"/assets/environments/magnar/anim/bosque.webp","w":155,"h":149,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-puente":{"src":"/assets/environments/magnar/anim/puente.webp","w":149,"h":136,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-lago":{"src":"/assets/environments/magnar/anim/lago.webp","w":156,"h":148,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-torre":{"src":"/assets/environments/magnar/anim/torre.webp","w":145,"h":160,"cols":4,"rows":["ambient","locked","unlock","freed"]},"campamento":{"src":"/assets/environments/magnar/anim/campamento.webp","w":254,"h":220,"cols":4,"rows":["fire","night","fade","relight"]},"kalost-6":{"src":"/assets/characters/kalost/anim/kalost-6.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]}};
 var SPR_T=0,SPR_HZ=12;
 function spr(id,row,h,o){
   o=o||{};var m=SPRITES[id],ri=Math.max(0,m.rows.indexOf(row)),w=Math.round(h*m.w/m.h),fr=o.frame!=null?o.frame:0;
@@ -1189,7 +1189,7 @@ function placeRow(j,ok,here){
 function brasaRow(str){return str>66?'agitated':(str>33?'hungry':'calming')}
 
 /* ---------- Evoluciones y habilidades de Kalost ---------- */
-var EVOS=[{lv:1,name:'Viajero'},{lv:5,name:'Explorador'},{lv:10,name:'Guardián'},{lv:20,name:'Caballero de Lumen'},{lv:35,name:'Campeón de Magnar'}];
+var EVOS=[{lv:1,name:'Viajero'},{lv:5,name:'Explorador'},{lv:10,name:'Guardián'},{lv:20,name:'Caballero de Lumen'},{lv:35,name:'Campeón de Magnar'},{lv:50,name:'Rey de Magnar'}];
 var SKILLS=[
   {id:'paso',lv:2,name:'Paso firme',d:'Cada misión cumplida da +2 XP.'},
   {id:'resp',lv:3,name:'Respiración de Lumen',d:'Cuando el Pequeño Monstruo se duerme, ganas 10 XP más.'},
@@ -1198,7 +1198,8 @@ var SKILLS=[
   {id:'dia',lv:10,name:'Juramento del Guardián',d:'Cumplir todas las misiones del día da +20 XP.'},
   {id:'verdad',lv:15,name:'Voz de la verdad',d:'Cada mentira que cae da 25 XP más.'},
   {id:'luz',lv:20,name:'Espada de Lumen',d:'Las expediciones de enfoque dan un 50 % más de XP.'},
-  {id:'corazon',lv:35,name:'Corazón de Magnar',d:'Todas tus recompensas dan un 10 % más de XP.'}
+  {id:'corazon',lv:35,name:'Corazón de Magnar',d:'Todas tus recompensas dan un 10 % más de XP.'},
+  {id:'rey',lv:50,name:'Juramento del Rey',d:'Cada misión cumplida te lleva 1 km más lejos.'}
 ];
 function evoIndex(lv){var i=0;EVOS.forEach(function(e,k){if(lv>=e.lv)i=k});return i}
 function has(id){var sk=SKILLS.filter(function(x){return x.id===id})[0];return !!sk&&level()>=sk.lv}
@@ -1218,12 +1219,12 @@ function renderHero(){
   h+='<button type="button" class="btn teal sm" data-go="arbol">'+ic('star',20)+'Habilidades '+skillsOn()+' / '+SKILLS.length+'</button></div></section>';
   return h;
 }
-function yggFrame(){var n=skillsOn();return n<2?0:(n<4?1:(n<6?2:3))}
+function yggFrame(){var n=skillsOn();return n<2?0:(n<4?1:2)} // el 4.º fotograma ya lleva la cruz: se reserva para el árbol completo
 function renderArbol(){
   var lv=level(),ei=evoIndex(lv),n=skillsOn(),full=n>=7;
   var h='<div class="laurel-title" style="padding-top:8px">'+laurel()+'<div><h1>Yggdrasil</h1><p style="font-size:18px;margin-top:4px">El árbol de habilidades de Kalost</p></div>'+laurel(true)+'</div>';
   h+='<section class="panel teal"><button type="button" class="ygg-stage" data-act="ygg" aria-label="Tocar el árbol" style="width:100%;border:0;cursor:pointer">'+spr('yggdrasil',full?'sway':'grow',210,full?{id:'ygg-spr',fps:4,label:'Yggdrasil'}:{id:'ygg-spr',frame:yggFrame(),label:'Yggdrasil crece'})+spr('kalost-'+(ei+1),'idle',96,{fps:5})+'</button>';
-  h+='<p style="font-size:17px;text-align:center;margin-top:6px">'+(full?'Yggdrasil está completo.':'Crece con cada habilidad que aprende Kalost.')+' Nivel '+lv+' · '+n+' de '+SKILLS.length+' habilidades.</p></section>';
+  h+='<p style="font-size:17px;text-align:center;margin-top:6px">'+(full?'<b style="color:var(--gold)">Cristo es la respuesta.</b>':'Crece con cada habilidad que aprende Kalost.')+' Nivel '+lv+' · '+n+' de '+SKILLS.length+' habilidades.</p></section>';
   h+='<section class="panel"><h2 class="ph">'+ic('crown',28)+'Evoluciones</h2><div class="evos">';
   EVOS.forEach(function(e,i){var ok=lv>=e.lv;h+='<div class="'+(ok?'':'locked')+(i===ei?' now':'')+'">'+spr('kalost-'+(i+1),'idle',64,{frame:0})+'<b>'+e.name+'</b><small>Nivel '+e.lv+'</small></div>'});
   h+='</div></section>';
@@ -1307,8 +1308,8 @@ document.addEventListener('click',function(e){
     case 'quest':
       var q=S.quests.filter(function(x){return x.id===id})[0];if(!q)break;
       q.done=!q.done;
-      if(q.done){q.got=reward(q.xp+(has('paso')?2:0),1,q.attr,'Misión cumplida');dayBonus()}
-      else{S.xp=Math.max(0,S.xp-(q.got||q.xp));S.km=Math.max(0,S.km-1);S.attrs[q.attr]=Math.max(0,(S.attrs[q.attr]||0)-1);save();renderHeader()}
+      if(q.done){q.gotKm=1+(has('rey')?1:0);q.got=reward(q.xp+(has('paso')?2:0),q.gotKm,q.attr,'Misión cumplida');dayBonus()}
+      else{S.xp=Math.max(0,S.xp-(q.got||q.xp));S.km=Math.max(0,S.km-(q.gotKm||1));S.attrs[q.attr]=Math.max(0,(S.attrs[q.attr]||0)-1);save();renderHeader()}
       render();break;
     case 'del':S.quests=S.quests.filter(function(x){return x.id!==id});save();render();break;
     case 'len':T.len=+b.getAttribute('data-len');T.left=T.len*60;render();break;

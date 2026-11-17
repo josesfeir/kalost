@@ -74,11 +74,11 @@ Hojas de sprites de 4×4 creadas por el usuario con ChatGPT. Los originales est�
 
 | Hoja | Filas (4 fotogramas cada una) | Dónde se usa |
 |---|---|---|
-| kalost-1…5 (Viajero, Explorador, Guardián, Caballero de Lumen, Campeón de Magnar) | idle, walk, attack, levelup | Hoy (panel del héroe; al tocarlo, ataca), Yggdrasil, ventana de subida de nivel |
+| kalost-1…6 (Viajero, Explorador, Guardián, Caballero de Lumen, Campeón de Magnar, Rey de Magnar) | idle, walk, attack, levelup | Hoy (panel del héroe; al tocarlo, ataca), Yggdrasil, ventana de subida de nivel |
 | lumen | idle, talk, happy, point | Tutorial (habla mientras escribe) |
 | brasa (Pequeño Monstruo) | hungry, agitated, calming, sleep | Impulso (la fila cambia con la fuerza) y pantalla «Se durmió» |
 | rey | idle, talk, weak, defeated | Rey Demonio (según las mentiras caídas) y Cuestionar (talk) |
-| yggdrasil | grow, sway, fruits, runes | Árbol de habilidades (crece con las habilidades; al tocarlo, brillan las runas) |
+| yggdrasil (v2, con la cruz al estar completo; la v1 queda en `design/sprites-src/yggdrasil-v1.png`) | grow, sway, fruits, runes | Árbol de habilidades (crece con las habilidades; al tocarlo, brillan las runas) |
 
 `design/sprites-src/kalost-evolucion.webp` es la lámina de evolución. Se guarda solo como referencia; la app no la usa.
 

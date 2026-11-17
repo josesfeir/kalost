@@ -1,11 +1,10 @@
 {
-  "version": "2026.11.16",
-  "title": "Magnar se mueve",
-  "push": "Los lugares de Magnar cobran vida: niebla donde aún no llegas y luz cuando alcanzas un refugio.",
+  "version": "2026.11.17",
+  "title": "El Rey de Magnar",
+  "push": "Kalost tiene una nueva forma final: Rey de Magnar, en el nivel 50. Y Yggdrasil completo lleva ahora la cruz.",
   "items": [
-    "Los refugios del camino a la Torre están animados.",
-    "Los que aún no alcanzas están cubiertos de niebla; al llegar, la niebla se disipa.",
-    "La Torre cambia cuando ya no le queda ninguna mentira al Rey Demonio.",
-    "El campamento de Enfoque tiene su fogata encendida, y de noche durante el descanso."
+    "Nueva evolución en el nivel 50: Kalost se convierte en el Rey de Magnar.",
+    "Nueva habilidad en el nivel 50, Juramento del Rey: cada misión te lleva 1 km más lejos.",
+    "Yggdrasil completo luce ahora una cruz de luz: Cristo es la respuesta."
   ]
 }

@@ -84,8 +84,8 @@
   ]
  },
  "yggdrasil": {
-  "src": "/assets/characters/yggdrasil/anim/yggdrasil.webp",
-  "w": 247,
+  "src": "/assets/characters/yggdrasil/anim/yggdrasil-v2.webp",
+  "w": 212,
   "h": 220,
   "cols": 4,
   "rows": [
@@ -189,6 +189,18 @@
    "night",
    "fade",
    "relight"
+  ]
+ },
+ "kalost-6": {
+  "src": "/assets/characters/kalost/anim/kalost-6.webp",
+  "w": 220,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "walk",
+   "attack",
+   "levelup"
   ]
  }
 }

@@ -1,7 +1,7 @@
 // Service worker de Kalost: permite abrir la app sin conexión y muestra los recordatorios.
 // La API y el perfil de iPhone nunca se guardan en caché.
 // v8: lugares de Magnar y campamento animados.
-const CACHE = 'kalost-v11';
+const CACHE = 'kalost-v12';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-64.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
