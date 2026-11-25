@@ -202,5 +202,77 @@
    "attack",
    "levelup"
   ]
+ },
+ "blason-camino": {
+  "src": "/assets/objects/blasones/camino.webp",
+  "w": 185,
+  "h": 212,
+  "cols": 4,
+  "rows": [
+   "aldea",
+   "bosque",
+   "puente",
+   "lago"
+  ]
+ },
+ "blason-verdades": {
+  "src": "/assets/objects/blasones/verdades.webp",
+  "w": 185,
+  "h": 212,
+  "cols": 4,
+  "rows": [
+   "rato",
+   "foco",
+   "descanso",
+   "suma"
+  ]
+ },
+ "blason-enfoque": {
+  "src": "/assets/objects/blasones/enfoque.webp",
+  "w": 185,
+  "h": 212,
+  "cols": 4,
+  "rows": [
+   "primera",
+   "constante",
+   "tiempo",
+   "maestro"
+  ]
+ },
+ "blason-calma": {
+  "src": "/assets/objects/blasones/calma.webp",
+  "w": 185,
+  "h": 212,
+  "cols": 4,
+  "rows": [
+   "primera",
+   "sereno",
+   "paz",
+   "senor"
+  ]
+ },
+ "blason-atributos": {
+  "src": "/assets/objects/blasones/atributos.webp",
+  "w": 185,
+  "h": 212,
+  "cols": 4,
+  "rows": [
+   "foco",
+   "calma",
+   "cuerpo",
+   "vinculos"
+  ]
+ },
+ "blason-leyendas": {
+  "src": "/assets/objects/blasones/leyendas.webp",
+  "w": 185,
+  "h": 212,
+  "cols": 4,
+  "rows": [
+   "torre",
+   "rey",
+   "ygg",
+   "magnar"
+  ]
  }
 }

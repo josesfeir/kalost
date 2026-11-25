@@ -94,3 +94,11 @@ Las hojas originales están en `design/sprites-src/lugar-*.png` y `campamento.pn
 | campamento | fire, night, fade, relight | Panel «Descanso en el campamento» de Enfoque: `fire`, o `night` durante el descanso |
 
 Las imágenes `img/iso_*.webp` se siguen usando, sin animar, en las mentiras bloqueadas de la vista del Rey Demonio.
+
+## Blasones (escudos de logros)
+
+- **Origen.** Seis hojas 4×4 de 1254×1254 creadas con ChatGPT, guardadas sin cambios en `design/sprites-src/escudo-1-camino.png` … `escudo-6-leyendas.png`.
+- **Estructura.** Un blasón por fila y un estado por columna: bloqueado, rompiéndose, ganado y brillando. En la app, `data-frame` 0 a 3.
+- **Recorte.** Las 16 celdas de cada hoja se alinean por la punta inferior del escudo (ventana de 264×303 px), para que no salten al animarse, y se reducen al 70 % (185×212 px por celda). Como el resto de hojas, la reducción es suavizada.
+- **Salida.** `public/assets/objects/blasones/{camino,verdades,enfoque,calma,atributos,leyendas}.webp`; medidas en `public/assets/characters/sprites.json` (`blason-*`).
+- **Datos.** `S.blasones` (id → fecha) se añade a `kalost.v1` sin tocar lo anterior; si falta, se crea al abrir la app. Un blasón ganado no se pierde aunque se deshaga la misión.

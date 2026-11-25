@@ -1,10 +1,10 @@
 {
-  "version": "2026.11.17",
-  "title": "El Rey de Magnar",
-  "push": "Kalost tiene una nueva forma final: Rey de Magnar, en el nivel 50. Y Yggdrasil completo lleva ahora la cruz.",
+  "version": "2026.11.25",
+  "title": "Los blasones de Magnar",
+  "push": "Kalost ya puede ganar 24 blasones, uno por cada logro. Entra a ver cuáles son tuyos.",
   "items": [
-    "Nueva evolución en el nivel 50: Kalost se convierte en el Rey de Magnar.",
-    "Nueva habilidad en el nivel 50, Juramento del Rey: cada misión te lleva 1 km más lejos.",
-    "Yggdrasil completo luce ahora una cruz de luz: Cristo es la respuesta."
+    "24 blasones nuevos que premian tus logros: el camino, las verdades, el enfoque, la calma, los atributos y las leyendas.",
+    "Los que ya te habías ganado se entregan al abrir la app.",
+    "Un blasón ganado nunca se pierde. Míralos todos en Hoy › Blasones."
   ]
 }

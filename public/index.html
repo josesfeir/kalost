@@ -350,6 +350,22 @@ img{display:block;max-width:100%}
 .skill b{display:block;font-size:17px}
 .skill span{font-size:15px}
 .skill .lv{font-family:var(--f-px);font-size:22px;color:var(--gold);white-space:nowrap}
+.blg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;margin-top:8px}
+.blg button,.blnow button:not(.btn){display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;border:0;padding:4px 0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:10px}
+.blg b{font-size:14px;line-height:1.1;font-weight:700}
+.blg small{font-size:13px;color:var(--muted);line-height:1.1}
+.blg .locked b{color:var(--muted)}
+.blnow{display:flex;align-items:center;gap:8px;margin-top:6px}
+.blnow button.next:not(.btn){flex:1;flex-direction:row;text-align:left;gap:8px}
+.blnow .next>span:last-child{min-width:0;flex:1;font-size:15px;line-height:1.2}
+.blnow .next b{display:block;font-size:16px}
+.blnow .minibar,#lvup .minibar{display:block;margin-top:6px;width:100%}
+.blpop{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:4px 0 8px;max-height:52vh;overflow:auto}
+.blpop div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;line-height:1.1;width:88px}
+.blpop.one div{width:auto}
+.blpop .pop{animation:blpop .45s ease-out}
+@keyframes blpop{0%{transform:scale(.9)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.blpop .pop{animation:none}}
 #lvup{position:fixed;inset:0;z-index:72;display:grid;place-items:center;background:rgba(11,8,28,.86);padding:16px}
 #lvup[hidden]{display:none}
 #lvup .box{width:min(400px,100%);text-align:center;background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--gold2);border-radius:14px;padding:16px;box-shadow:inset 0 0 0 2px #3a2a1a,0 14px 36px rgba(0,0,0,.6)}
@@ -584,6 +600,7 @@ function reward(xp,km,attr,msg){
   else if(reached.length)t='Llegaste a '+reached[reached.length-1].name+' · '+t;
   toast(t);renderHeader();
   if(level()>before)showLevelUp(before,level());
+  checkBl();
   return xp;
 }
 
@@ -597,7 +614,7 @@ function renderHeader(){
   document.getElementById('kmpill').innerHTML=ic('castle',26)+'<span>'+S.km+' km</span>';
 }
 var TABS=[{id:'hoy',label:'Hoy',icon:'home'},{id:'enfoque',label:'Enfoque',icon:'target'},{id:'magnar',label:'Magnar',icon:'castle'},{id:'diario',label:'Diario',icon:'booknav'},{id:'escudos',label:'Escudos',icon:'shield'}];
-var PARENT={rey:'magnar',cuestionar:'magnar',impulso:'hoy',desliz:'diario',ayuda:null,arbol:'hoy'};
+var PARENT={rey:'magnar',cuestionar:'magnar',impulso:'hoy',desliz:'diario',ayuda:null,arbol:'hoy',blasones:'hoy'};
 function renderNav(){
   var cur=PARENT.hasOwnProperty(VIEW)?PARENT[VIEW]:VIEW;
   document.getElementById('navlist').innerHTML=TABS.map(function(t){
@@ -619,6 +636,7 @@ function renderHoy(){
   h+='<button type="button" class="btn gold full" style="margin-top:12px" data-act="go-focus">'+ic('play',20)+'Empezar enfoque de 25 min</button></section>';
   h+=renderNews();
   h+=renderHero();
+  h+=renderBlNow();
   h+='<div class="duo"><section class="panel" id="tut-quests" aria-labelledby="h-q"><h2 id="h-q" class="ph">'+ic('flag',26)+'Misiones de hoy<span class="n">'+done+' de '+S.quests.length+'</span></h2><ul class="quests">';
   S.quests.forEach(function(q){
     var a=ATTR[q.attr]||ATTRS[0];
@@ -666,6 +684,9 @@ function updateRing(){
 function tick(){T.left=(T.endAt-Date.now())/1000;if(T.left<=0){T.left=0;finishTimer();return}updateRing()}
 var audioCtx=null;
 function chime(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();[0,.18,.36].forEach(function(d,i){var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='square';o.frequency.value=[660,880,990][i];g.gain.setValueAtTime(.06,audioCtx.currentTime+d);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+d+.16);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+d);o.stop(audioCtx.currentTime+d+.17)})}catch(e){}}
+function notes(l,type){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();l.forEach(function(n){var o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+n[1];o.type=type;o.frequency.value=n[0];g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+n[2]);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+n[2]+.01)})}catch(e){}}
+function crack(){notes([[140,0,.08],[95,.07,.12]],'sawtooth')}
+function fanfare(){notes([[523,0,.12],[659,.12,.12],[784,.24,.12],[1047,.36,.45],[784,.36,.45]],'square')}
 function finishTimer(){
   clearInterval(T.iv);T.running=false;chime();
   if(T.mode==='focus'){S.sessions+=1;S.focusMin+=T.len;save();if(has('mente'))S.attrs.foco=(S.attrs.foco||0)+1;reward(focusXp(),focusKm(),'foco','Expedición completada');T.mode='break';T.left=300}
@@ -1135,6 +1156,7 @@ function endTutorial(completed){
   S.tutorialDone=true;S.tutorialV2=true;save();
   HIST=[];go('hoy',true);
   if(completed&&first)reward(20,0,null,'Bienvenida a Magnar');
+  setTimeout(flushBl,600);
 }
 window.addEventListener('resize',function(){if(TU.on)placeTut()});
 document.addEventListener('keydown',function(e){
@@ -1153,7 +1175,7 @@ document.addEventListener('keydown',function(e){
 
 /* ---------- Sprites animados ---------- */
 // Hojas de 4×4 creadas con ChatGPT (design/sprites-src) y recortadas a public/assets/characters/*/anim.
-var SPRITES={"kalost-1":{"src":"/assets/characters/kalost/anim/kalost-1.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-2":{"src":"/assets/characters/kalost/anim/kalost-2.webp","w":215,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-3":{"src":"/assets/characters/kalost/anim/kalost-3.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-4":{"src":"/assets/characters/kalost/anim/kalost-4.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-5":{"src":"/assets/characters/kalost/anim/kalost-5.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"lumen":{"src":"/assets/characters/lumen/anim/lumen.webp","w":249,"h":220,"cols":4,"rows":["idle","talk","happy","point"]},"brasa":{"src":"/assets/characters/brasa-errante/anim/brasa.webp","w":266,"h":220,"cols":4,"rows":["hungry","agitated","calming","sleep"]},"yggdrasil":{"src":"/assets/characters/yggdrasil/anim/yggdrasil-v2.webp","w":212,"h":220,"cols":4,"rows":["grow","sway","fruits","runes"]},"rey":{"src":"/assets/characters/rey-demonio/anim/rey.webp","w":223,"h":220,"cols":4,"rows":["idle","talk","weak","defeated"]},"lugar-claro":{"src":"/assets/environments/magnar/anim/claro.webp","w":153,"h":131,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-aldea":{"src":"/assets/environments/magnar/anim/aldea.webp","w":155,"h":150,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-bosque":{"src":"/assets/environments/magnar/anim/bosque.webp","w":155,"h":149,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-puente":{"src":"/assets/environments/magnar/anim/puente.webp","w":149,"h":136,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-lago":{"src":"/assets/environments/magnar/anim/lago.webp","w":156,"h":148,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-torre":{"src":"/assets/environments/magnar/anim/torre.webp","w":145,"h":160,"cols":4,"rows":["ambient","locked","unlock","freed"]},"campamento":{"src":"/assets/environments/magnar/anim/campamento.webp","w":254,"h":220,"cols":4,"rows":["fire","night","fade","relight"]},"kalost-6":{"src":"/assets/characters/kalost/anim/kalost-6.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]}};
+var SPRITES={"kalost-1":{"src":"/assets/characters/kalost/anim/kalost-1.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-2":{"src":"/assets/characters/kalost/anim/kalost-2.webp","w":215,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-3":{"src":"/assets/characters/kalost/anim/kalost-3.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-4":{"src":"/assets/characters/kalost/anim/kalost-4.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"kalost-5":{"src":"/assets/characters/kalost/anim/kalost-5.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"lumen":{"src":"/assets/characters/lumen/anim/lumen.webp","w":249,"h":220,"cols":4,"rows":["idle","talk","happy","point"]},"brasa":{"src":"/assets/characters/brasa-errante/anim/brasa.webp","w":266,"h":220,"cols":4,"rows":["hungry","agitated","calming","sleep"]},"yggdrasil":{"src":"/assets/characters/yggdrasil/anim/yggdrasil-v2.webp","w":212,"h":220,"cols":4,"rows":["grow","sway","fruits","runes"]},"rey":{"src":"/assets/characters/rey-demonio/anim/rey.webp","w":223,"h":220,"cols":4,"rows":["idle","talk","weak","defeated"]},"lugar-claro":{"src":"/assets/environments/magnar/anim/claro.webp","w":153,"h":131,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-aldea":{"src":"/assets/environments/magnar/anim/aldea.webp","w":155,"h":150,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-bosque":{"src":"/assets/environments/magnar/anim/bosque.webp","w":155,"h":149,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-puente":{"src":"/assets/environments/magnar/anim/puente.webp","w":149,"h":136,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-lago":{"src":"/assets/environments/magnar/anim/lago.webp","w":156,"h":148,"cols":4,"rows":["ambient","locked","unlock","here"]},"lugar-torre":{"src":"/assets/environments/magnar/anim/torre.webp","w":145,"h":160,"cols":4,"rows":["ambient","locked","unlock","freed"]},"campamento":{"src":"/assets/environments/magnar/anim/campamento.webp","w":254,"h":220,"cols":4,"rows":["fire","night","fade","relight"]},"kalost-6":{"src":"/assets/characters/kalost/anim/kalost-6.webp","w":220,"h":220,"cols":4,"rows":["idle","walk","attack","levelup"]},"blason-camino":{"src":"/assets/objects/blasones/camino.webp","w":185,"h":212,"cols":4,"rows":["aldea","bosque","puente","lago"]},"blason-verdades":{"src":"/assets/objects/blasones/verdades.webp","w":185,"h":212,"cols":4,"rows":["rato","foco","descanso","suma"]},"blason-enfoque":{"src":"/assets/objects/blasones/enfoque.webp","w":185,"h":212,"cols":4,"rows":["primera","constante","tiempo","maestro"]},"blason-calma":{"src":"/assets/objects/blasones/calma.webp","w":185,"h":212,"cols":4,"rows":["primera","sereno","paz","senor"]},"blason-atributos":{"src":"/assets/objects/blasones/atributos.webp","w":185,"h":212,"cols":4,"rows":["foco","calma","cuerpo","vinculos"]},"blason-leyendas":{"src":"/assets/objects/blasones/leyendas.webp","w":185,"h":212,"cols":4,"rows":["torre","rey","ygg","magnar"]}};
 var SPR_T=0,SPR_HZ=12;
 function spr(id,row,h,o){
   o=o||{};var m=SPRITES[id],ri=Math.max(0,m.rows.indexOf(row)),w=Math.round(h*m.w/m.h),fr=o.frame!=null?o.frame:0;
@@ -1250,10 +1272,115 @@ function showLevelUp(from,to){
 }
 function closeLevelUp(){
   document.getElementById('lvup').hidden=true;
-  if(VIEW==='hoy'||VIEW==='arbol')rerenderAny();
+  clearTimeout(BL_T);
+  if(BLQ.length){flushBl();return}
+  if(!BL_DETAIL&&(VIEW==='hoy'||VIEW==='arbol'||VIEW==='blasones'))rerenderAny();
+  BL_DETAIL=false;
   if(LVUP_PREV&&LVUP_PREV.focus&&document.contains(LVUP_PREV))LVUP_PREV.focus({preventScroll:true});
 }
 function rerenderAny(){var y=window.scrollY;render();window.scrollTo(0,y)}
+
+/* ---------- Blasones (escudos de logros) ---------- */
+// Cada hoja tiene un blasón por fila y cuatro estados por columna: bloqueado, rompiéndose, ganado y brillando.
+// Se ganan con datos que la app ya guarda y nunca se pierden (S.blasones: id → fecha).
+function attrBl(a,name,verb){return {r:a,name:name,how:verb+' hasta 25 puntos.',goal:25,unit:'puntos',v:function(){return S.attrs[a]||0}}}
+function kmBl(r,i){return {r:r,name:STOPS[i].name,how:'Llega a '+STOPS[i].name+' (km '+STOPS[i].km+').',goal:STOPS[i].km,unit:'km',v:function(){return S.km}}}
+function lieBl(r,i,name){return {r:r,name:name,how:'Derrota la mentira del Rey Demonio en '+lieStop(i).name+'.',goal:1,v:function(){return S.lies[i]?1:0}}}
+function calmBl(r,n,name){return {r:r,name:name,how:n===1?'Haz que el Pequeño Monstruo se duerma una vez.':'Haz que el Pequeño Monstruo se duerma '+n+' veces.',goal:n,unit:'veces',v:function(){return S.slept||0}}}
+var BLS=[
+  {s:'camino',t:'El camino',l:[kmBl('aldea',1),kmBl('bosque',2),kmBl('puente',3),kmBl('lago',4)]},
+  {s:'verdades',t:'Las verdades',l:[lieBl('rato',0,'Nunca es solo un rato'),lieBl('foco',1,'Mi foco es mío'),lieBl('descanso',2,'Mi recompensa es el descanso'),lieBl('suma',3,'Cada día suma')]},
+  {s:'enfoque',t:'El enfoque',l:[
+    {r:'primera',name:'Primera expedición',how:'Completa tu primera expedición de enfoque.',goal:1,v:function(){return S.sessions}},
+    {r:'constante',name:'Explorador constante',how:'Completa 10 expediciones de enfoque.',goal:10,unit:'expediciones',v:function(){return S.sessions}},
+    {r:'tiempo',name:'Guardián del tiempo',how:'Acumula 10 horas de enfoque.',goal:600,unit:'min',v:function(){return S.focusMin}},
+    {r:'maestro',name:'Maestro del foco',how:'Acumula 50 horas de enfoque.',goal:3000,unit:'min',v:function(){return S.focusMin}}]},
+  {s:'calma',t:'La calma',l:[calmBl('primera',1,'Primera calma'),calmBl('sereno',5,'Aire sereno'),calmBl('paz',15,'Corazón en paz'),calmBl('senor',40,'Señor de la calma')]},
+  {s:'atributos',t:'Los atributos',l:[attrBl('foco','Foco','Sube tu Foco'),attrBl('calma','Calma','Sube tu Calma'),attrBl('cuerpo','Cuerpo','Sube tu Cuerpo'),attrBl('vinculos','Vínculos','Sube tus Vínculos')]},
+  {s:'leyendas',t:'Las leyendas',l:[
+    {r:'torre',name:'La Torre',how:'Llega a La Torre (km 80).',goal:80,unit:'km',v:function(){return S.km}},
+    {r:'rey',name:'El Rey Demonio caído',how:'Derrota las 4 mentiras del Rey Demonio.',goal:4,unit:'mentiras',v:liesFallen},
+    {r:'ygg',name:'Yggdrasil completo',how:'Haz crecer Yggdrasil por completo (nivel 20).',goal:20,unit:'niveles',v:level},
+    {r:'magnar',name:'Rey de Magnar',how:'Alcanza el nivel 50.',goal:50,unit:'niveles',v:level}]}
+];
+var BL=[];BLS.forEach(function(g){g.l.forEach(function(b){b.s=g.s;b.id=g.s+'-'+b.r;BL.push(b)})});
+var BLQ=[],BL_T=0,BL_DETAIL=false;
+function blWon(b){return !!(S.blasones&&S.blasones[b.id])}
+function blCount(){return BL.filter(blWon).length}
+// frame: solo para la ventana de premio, que arranca bloqueada y se anima aparte
+function blSpr(b,h,frame){var won=blWon(b);return spr('blason-'+b.s,b.r,h,{frame:frame!=null?frame:(won?2:0),cls:won&&frame==null?'won':''})}
+function blProg(b){return Math.min(b.v(),b.goal)+' / '+b.goal+(b.unit?' '+b.unit:'')}
+function blBar(b){return '<span class="minibar"><i style="width:'+Math.round(Math.min(1,b.v()/b.goal)*100)+'%;background:var(--gold)"></i></span>'}
+function checkBl(){
+  var first=!S.blasones||typeof S.blasones!=='object';if(first)S.blasones={};
+  var n=BL.filter(function(b){return !S.blasones[b.id]&&b.v()>=b.goal});
+  n.forEach(function(b){S.blasones[b.id]=today();BLQ.push(b)});
+  if(n.length||first)save();
+  flushBl();
+}
+// Muestra los blasones pendientes cuando no hay tutorial ni otra ventana delante.
+function flushBl(){
+  if(!BLQ.length||TU.on||!document.getElementById('lvup').hidden)return;
+  var l=BLQ;BLQ=[];BL_DETAIL=false;
+  var one=l.length===1,h='<h2 id="lvup-t">'+(one?'¡Nuevo blasón!':'¡'+l.length+' blasones nuevos!')+'</h2>';
+  h+='<div class="blpop'+(one?' one':'')+'">'+l.map(function(b){return '<div>'+blSpr(b,one?180:84,REDUCE?2:0)+(one?'':'<b>'+b.name+'</b>')+'</div>'}).join('')+'</div>';
+  h+=one?'<p class="evoname">'+l[0].name+'</p><p style="font-size:16px;margin:6px 0 14px">'+blDone(l[0])+'</p>':'<p style="font-size:16px;margin:0 0 14px">Kalost los lleva consigo. Nunca se pierden.</p>';
+  h+='<button type="button" class="btn gold full" data-act="lvup-ok">¡Seguir!</button>';
+  openBox(h);
+  if(REDUCE){fanfare();return}
+  var fr=[[500,1],[1100,2],[1650,3],[2150,2]],k=0,t0=0;
+  (function step(){
+    if(k>=fr.length)return;
+    BL_T=setTimeout(function(){
+      document.querySelectorAll('#lvup .blpop .spr').forEach(function(el){el.setAttribute('data-frame',fr[k][1]);if(k===1)el.classList.add('pop');if(k===3)el.classList.add('won')});
+      if(k===0)crack();if(k===1)fanfare();
+      t0=fr[k][0];k++;step();
+    },fr[k][0]-t0);
+  })();
+}
+function blDone(b){return 'Reto cumplido: '+b.how.charAt(0).toLowerCase()+b.how.slice(1)}
+function openBox(h){
+  document.getElementById('lvup-body').innerHTML=h;
+  LVUP_PREV=document.activeElement;
+  document.getElementById('lvup').hidden=false;
+  setTimeout(function(){var b=document.querySelector('#lvup [data-act="lvup-ok"]');if(b)b.focus({preventScroll:true})},30);
+}
+function showBl(id){
+  var b=BL.filter(function(x){return x.id===id})[0];if(!b)return;
+  var won=blWon(b);BL_DETAIL=true;
+  openBox('<div class="blpop one"><div>'+blSpr(b,180)+'</div></div><h2 id="lvup-t">'+b.name+'</h2><p style="font-size:17px;margin:6px 0 4px">'+b.how+'</p>'
+    +(won?'<p class="evoname" style="margin-bottom:14px">Ganado el '+S.blasones[b.id].split('-').reverse().join('/')+'</p>':(b.goal>1?blBar(b)+'<p class="muted" style="font-size:16px;margin:6px 0 14px">'+blProg(b)+'</p>':'<p class="muted" style="font-size:16px;margin:6px 0 14px">Aún por ganar.</p>'))
+    +'<button type="button" class="btn gold full" data-act="lvup-ok">Cerrar</button>');
+}
+function blNext(){
+  var l=BL.filter(function(b){return !blWon(b)}),best=l[0];
+  l.forEach(function(b){if(b.v()/b.goal>best.v()/best.goal)best=b});
+  return best;
+}
+function renderBlNow(){
+  var won=BL.filter(blWon).sort(function(a,b){return S.blasones[a.id]<S.blasones[b.id]?1:(S.blasones[a.id]>S.blasones[b.id]?-1:0)}).slice(0,2),nx=blNext();
+  var h='<section class="panel" aria-labelledby="h-bl"><h2 id="h-bl" class="ph">'+ic('crown',26)+'Blasones<span class="n">'+blCount()+' de '+BL.length+'</span></h2><div class="blnow">';
+  won.forEach(function(b){h+='<button type="button" data-act="blason" data-id="'+b.id+'" aria-label="'+esc(b.name)+', ganado">'+blSpr(b,64)+'</button>'});
+  if(nx)h+='<button type="button" class="next" data-act="blason" data-id="'+nx.id+'">'+blSpr(nx,64)+'<span>Siguiente<b>'+nx.name+'</b>'+(nx.goal>1?blProg(nx)+blBar(nx):'')+'</span></button>';
+  else h+='<p style="font-size:16px">Kalost los tiene todos.</p>';
+  return h+'</div><button type="button" class="btn teal sm" style="margin-top:10px" data-go="blasones">Ver todos</button></section>';
+}
+function renderBlasones(){
+  var h='<div class="laurel-title" style="padding-top:8px">'+laurel()+'<div><h1>Blasones</h1><p style="font-size:18px;margin-top:4px">Los logros de Kalost · '+blCount()+' de '+BL.length+'</p></div>'+laurel(true)+'</div>';
+  BLS.forEach(function(g){
+    h+='<section class="panel"><h2 class="ph">'+g.t+'<span class="n">'+g.l.filter(blWon).length+' de '+g.l.length+'</span></h2><div class="blg">';
+    g.l.forEach(function(b){var w=blWon(b);h+='<button type="button" class="'+(w?'':'locked')+'" data-act="blason" data-id="'+b.id+'" aria-label="'+esc(b.name)+(w?', ganado':', por ganar')+'">'+blSpr(b,76)+'<b>'+b.name+'</b>'+(!w&&b.goal>1?'<small>'+blProg(b)+'</small>':'')+'</button>'});
+    h+='</div></section>';
+  });
+  return h+'<button type="button" class="btn gold full" data-act="back">Volver</button>';
+}
+// Destello suelto en un blasón ganado.
+setInterval(function(){
+  if(REDUCE||document.hidden)return;
+  var l=document.querySelectorAll('.spr.won');if(!l.length)return;
+  var el=l[Math.floor(Math.random()*l.length)];
+  el.setAttribute('data-frame','3');setTimeout(function(){el.setAttribute('data-frame','2')},450);
+},1800);
 
 /* ---------- Novedades ---------- */
 var NEWS=null;
@@ -1269,7 +1396,7 @@ function renderNews(){
 
 /* ---------- Router ---------- */
 var VIEW='hoy', HIST=[], escIv=0;
-var R={hoy:renderHoy,enfoque:renderEnfoque,magnar:renderMagnar,diario:renderDiario,escudos:renderEscudos,rey:renderRey,cuestionar:renderCuestionar,impulso:renderImpulso,desliz:renderDesliz,ayuda:renderAyuda,arbol:renderArbol};
+var R={hoy:renderHoy,enfoque:renderEnfoque,magnar:renderMagnar,diario:renderDiario,escudos:renderEscudos,rey:renderRey,cuestionar:renderCuestionar,impulso:renderImpulso,desliz:renderDesliz,ayuda:renderAyuda,arbol:renderArbol,blasones:renderBlasones};
 function render(){
   document.getElementById('view').innerHTML=R[VIEW]();
   if(VIEW==='enfoque')updateRing();
@@ -1338,6 +1465,7 @@ document.addEventListener('click',function(e){
     case 'hero':var hs=document.getElementById('hero-spr');if(hs)playOnce(hs,'attack');break;
     case 'ygg':var ys=document.getElementById('ygg-spr');if(ys&&!ys.hasAttribute('data-frame'))playOnce(ys,'runes');break;
     case 'lvup-ok':closeLevelUp();break;
+    case 'blason':showBl(id);break;
     case 'news-ok':if(NEWS){S.seenNews=NEWS.version;save()}rerender();break;
     case 'pick':G={i:+b.getAttribute('data-i'),sel:null,fb:false};go('cuestionar');break;
     case 'opt':G.sel=b.getAttribute('data-v');G.fb=false;render();break;
@@ -1382,6 +1510,7 @@ renderHeader();
 var start=location.hash.slice(1);
 go(R[start]&&start!=='cuestionar'?start:'hoy',true);
 document.getElementById('tut-sprite').innerHTML=spr('lumen','idle',60,{fps:6});
+setTimeout(checkBl,1200);
 if(!S.tutorialV2)setTimeout(startTutorial,500); // se muestra una vez con el diseño nuevo
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   window.addEventListener('load',function(){
