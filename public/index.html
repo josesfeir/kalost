@@ -366,6 +366,58 @@ img{display:block;max-width:100%}
 .blpop .pop{animation:blpop .45s ease-out}
 @keyframes blpop{0%{transform:scale(.9)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.blpop .pop{animation:none}}
+.bossfb{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 22%,transparent),transparent);border:2px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.bossfb svg{width:70%;height:70%}
+.bossfb.gone{filter:saturate(.2) brightness(.7)}
+.ctrs{display:grid;gap:8px;margin-top:8px}
+.ctr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ctr b{display:block;font-size:17px;line-height:1.15}
+.ctr small{display:block;font-size:14px;color:var(--muted);line-height:1.2}
+.ctr.oculto{opacity:.55;cursor:default}
+.ctr.cumplido{border-color:var(--gold2);background:#2a2140}
+.ctr.vencido{border-color:var(--teal2)}
+.stchip{font-size:13px;font-weight:700;padding:3px 8px;border-radius:20px;background:#2b2357;color:var(--muted);white-space:nowrap}
+.stchip.desafio{background:#3a2a6a;color:var(--lav)}
+.stchip.cumplido{background:var(--gold);color:#2a1a08}
+.stchip.vencido{background:rgba(95,227,194,.18);color:var(--teal)}
+.stchip.visto{background:#4a2140;color:var(--pink)}
+.ecos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.ecos i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b98cff,#4a2a7a);border:2px solid #6a4aa8;box-shadow:0 0 8px rgba(185,140,255,.5)}
+.ecos i.off{background:none;border:2px dashed var(--teal2);box-shadow:none;opacity:.7}
+.rpgscene{display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:6px 0 2px}
+.truthq{font-size:20px;font-weight:700;color:var(--teal);line-height:1.3;margin:6px 0}
+.rpgline{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--line2);background:var(--panel);color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.rpgline.gold{border-color:var(--gold2);background:#2a2140}
+.rpgline b{color:var(--gold)}
+.gtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:4px 0 2px}
+.gtabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer;position:relative}
+.gtabs button[aria-pressed="true"]{border-color:var(--gold2);color:var(--gold);background:#2a2140}
+.npc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.npc .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-title);font-weight:900;font-size:22px;color:#1c1638;background:var(--c)}
+.npc p{font-size:17px}
+.npc small{display:block;color:var(--muted);font-size:14px;font-weight:700}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.wk:last-child{border-bottom:0}
+.wk span{font-size:16px}
+.wk .minibar{width:100%;grid-column:1/-1;margin:0}
+.rk{display:inline-grid;place-items:center;width:var(--s,56px);height:var(--s,56px);border-radius:50%;font-family:var(--f-title);font-weight:900;font-size:calc(var(--s,56px)*.45);color:#2a1a08;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c8913f);border:3px solid #7a5420;flex:none}
+.rk.off{background:#2b2357;color:var(--muted);border-color:var(--line)}
+.ranks{display:flex;justify-content:space-between;gap:4px;margin-top:8px}
+.rankbadge{display:inline-block;margin-left:6px;font-family:var(--f-ui);font-size:14px;font-weight:700;color:#2a1a08;background:var(--gold);border-radius:20px;padding:1px 8px;vertical-align:middle}
+.navdot{position:absolute;top:6px;right:calc(50% - 22px);width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px var(--gold)}
+.nav button{position:relative}
+.cx{border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.cx.vencido{border-color:var(--teal2)}
+.cx h3{font-size:18px}
+.cx small{color:var(--muted);font-size:14px}
+.blfb{display:inline-grid;place-items:center;flex:none}
+.blfb svg{width:100%;height:100%}
+.regcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.regcards button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:inherit;font:inherit;cursor:pointer}
+.regcards b{font-size:15px;line-height:1.1;text-align:center}
+.regcards small{font-size:13px;color:var(--muted)}
+.regcards button.locked{opacity:.55}
+.gcard{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit}
 #lvup{position:fixed;inset:0;z-index:72;display:grid;place-items:center;background:rgba(11,8,28,.86);padding:16px}
 #lvup[hidden]{display:none}
 #lvup .box{width:min(400px,100%);text-align:center;background:linear-gradient(180deg,var(--panel2),var(--panel));border:3px solid var(--gold2);border-radius:14px;padding:16px;box-shadow:inset 0 0 0 2px #3a2a1a,0 14px 36px rgba(0,0,0,.6)}
@@ -432,6 +484,8 @@ img{display:block;max-width:100%}
 <div id="lvup" hidden><section class="box" role="dialog" aria-modal="true" aria-labelledby="lvup-t"><div id="lvup-body"></div></section></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+<script src="rpg-data.js?v=1"></script>
+<script src="rpg.js?v=1"></script>
 <script>
 (function(){
 'use strict';
@@ -577,6 +631,11 @@ if(!S||typeof S!=='object') S=fresh();
 S.quests=(S.quests||[]).map(function(q){if(!q.xp)q.xp=10;return q});
 S.slips=(S.slips||[]).map(function(s){if(!s.causes)s.causes=s.cause?[s.cause]:[];return s});
 S.shields=S.shields||{};
+var RPG=window.KalostRPG,RD=RPG.D;
+RPG.ensure(S,today());
+var RPG_BACK=RPG.returnCheck(S,today()); // días fuera si fueron 3 o más
+RPG.refresh(S,today());
+try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} queuePush()}
 function rollDay(){var t=today();if(S.day!==t){S.day=t;S.quests.forEach(function(q){q.done=false});save()}}
 rollDay();
@@ -601,6 +660,7 @@ function reward(xp,km,attr,msg){
   toast(t);renderHeader();
   if(level()>before)showLevelUp(before,level());
   checkBl();
+  rpgAfter();
   return xp;
 }
 
@@ -614,11 +674,13 @@ function renderHeader(){
   document.getElementById('kmpill').innerHTML=ic('castle',26)+'<span>'+S.km+' km</span>';
 }
 var TABS=[{id:'hoy',label:'Hoy',icon:'home'},{id:'enfoque',label:'Enfoque',icon:'target'},{id:'magnar',label:'Magnar',icon:'castle'},{id:'diario',label:'Diario',icon:'booknav'},{id:'escudos',label:'Escudos',icon:'shield'}];
-var PARENT={rey:'magnar',cuestionar:'magnar',impulso:'hoy',desliz:'diario',ayuda:null,arbol:'hoy',blasones:'hoy'};
+var PARENT={rey:'magnar',cuestionar:'magnar',impulso:'hoy',desliz:'diario',ayuda:null,arbol:'hoy',blasones:'gremio',gremio:'magnar',region:'gremio',mazmorra:'gremio',codice:'gremio'};
 function renderNav(){
   var cur=PARENT.hasOwnProperty(VIEW)?PARENT[VIEW]:VIEW;
   document.getElementById('navlist').innerHTML=TABS.map(function(t){
-    return '<li><button type="button" data-go="'+t.id+'"'+(cur===t.id?' aria-current="page"':'')+'>'+ic(t.icon,30)+t.label+'</button></li>';
+    if(cur==='gremio'||PARENT[cur]==='gremio')cur='magnar';
+    var dot=t.id==='magnar'&&S.rpg.claim.length?'<i class="navdot" aria-hidden="true"></i>':'';
+    return '<li><button type="button" data-go="'+t.id+'"'+(cur===t.id?' aria-current="page"':'')+(dot?' aria-label="'+t.label+', recompensa por cobrar"':'')+'>'+ic(t.icon,30)+t.label+dot+'</button></li>';
   }).join('');
 }
 function banner(img,w,h,back,label){
@@ -636,6 +698,7 @@ function renderHoy(){
   h+='<button type="button" class="btn gold full" style="margin-top:12px" data-act="go-focus">'+ic('play',20)+'Empezar enfoque de 25 min</button></section>';
   h+=renderNews();
   h+=renderHero();
+  h+=renderRpgNow();
   h+=renderBlNow();
   h+='<div class="duo"><section class="panel" id="tut-quests" aria-labelledby="h-q"><h2 id="h-q" class="ph">'+ic('flag',26)+'Misiones de hoy<span class="n">'+done+' de '+S.quests.length+'</span></h2><ul class="quests">';
   S.quests.forEach(function(q){
@@ -650,10 +713,10 @@ function renderHoy(){
   h+='<section class="panel" id="tut-attrs" aria-labelledby="h-a"><h2 id="h-a" class="ph">'+ic('star',26)+'Atributos</h2><div class="attrs">';
   ATTRS.forEach(function(a){var v=S.attrs[a.id]||0;h+='<div class="attr">'+ic(a.icon,30)+'<b>'+a.name+'</b><span class="v">'+v+'</span><span class="minibar"><i style="width:'+Math.round(v/maxA*100)+'%;background:'+a.color+'"></i></span></div>'});
   h+='</div></section></div>';
-  var st=4-liesFallen();
+  var st=RD.BOSSES.length-RPG.wonCount(S);
   h+='<section class="mons" aria-label="Los dos monstruos">';
   h+='<button type="button" class="mon peq" id="tut-peq" data-go="impulso"><span class="t">Pequeño Monstruo</span><span class="d">Tengo un impulso</span><img src="img/peq_card.webp" alt=""></button>';
-  h+='<button type="button" class="mon rey" id="tut-gran" data-go="rey"><span class="t">Rey Demonio</span><span class="d">'+(st?st+(st===1?' mentira en pie':' mentiras en pie'):'Sin mentiras en pie')+'</span><img src="img/rey_card.webp" alt=""></button></section>';
+  h+='<button type="button" class="mon rey" id="tut-gran" data-go="rey"><span class="t">Rey Demonio</span><span class="d">'+(st?st+(st===1?' general en pie':' generales en pie'):'Sin generales en pie')+'</span><img src="img/rey_card.webp" alt=""></button></section>';
   h+=renderAvisos();
   return h;
 }
@@ -689,8 +752,8 @@ function crack(){notes([[140,0,.08],[95,.07,.12]],'sawtooth')}
 function fanfare(){notes([[523,0,.12],[659,.12,.12],[784,.24,.12],[1047,.36,.45],[784,.36,.45]],'square')}
 function finishTimer(){
   clearInterval(T.iv);T.running=false;chime();
-  if(T.mode==='focus'){S.sessions+=1;S.focusMin+=T.len;save();if(has('mente'))S.attrs.foco=(S.attrs.foco||0)+1;reward(focusXp(),focusKm(),'foco','Expedición completada');T.mode='break';T.left=300}
-  else{toast('Descanso terminado. Cuando quieras, otra expedición.');T.mode='focus';T.left=T.len*60}
+  if(T.mode==='focus'){S.sessions+=1;S.focusMin+=T.len;RPG.ev(S,'session',{len:T.len,late:new Date().getHours()>=18},today());save();if(has('mente'))S.attrs.foco=(S.attrs.foco||0)+1;reward(focusXp(),focusKm(),'foco','Expedición completada');T.mode='break';T.left=300}
+  else{RPG.ev(S,'rest',{},today());save();rpgAfter();toast('Descanso terminado. Cuando quieras, otra expedición.');T.mode='focus';T.left=T.len*60}
   if(VIEW==='enfoque')render();
 }
 function toggleTimer(){
@@ -706,6 +769,7 @@ function renderMagnar(){
   var last=STOPS[STOPS.length-1].km, n=STOPS.length;
   var frac=Math.min(1,S.km/last);
   var h=banner('magnar',852,235,false,'Magnar, camino a la Torre');
+  h+=renderGremioCard();
   h+='<div class="mgrid"><ol class="route" id="tut-route" aria-label="Paradas del camino" reversed>';
   var fillPct=0; // por tramos
   for(var i=0;i<n-1;i++){var a=STOPS[i].km,b=STOPS[i+1].km;fillPct+=Math.max(0,Math.min(1,(S.km-a)/(b-a)))}
@@ -871,33 +935,34 @@ function renderEscudos(){
 
 /* ---------- Rey Demonio ---------- */
 function renderRey(){
-  var f=liesFallen(), next=[0,1,2,3].filter(function(i){return !S.lies[i]&&lieUnlocked(i)})[0];
+  var f=RPG.wonCount(S), reyWon=RPG.isWon(S,'rey');
   var h=banner('rey',852,475,true,'El Rey Demonio en su trono');
-  var reyRow=f>=4?'defeated':(f>=2?'weak':'idle'), reyO={id:'rey-spr',label:'El Rey Demonio',fps:4};
-  if(f>=4&&!G.fell)reyO.frame=3;
-  h+='<section class="panel gold" style="display:flex;align-items:center;gap:14px">'+spr('rey',reyRow,96,reyO)+'<div><h2 style="font-size:23px">El Rey Demonio</h2><p style="font-size:18px">Gobierna desde su torre con mentiras que nublan tu mente.</p></div></section>';
-  h+='<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center"><b style="font-size:21px">Mentiras desmontadas '+f+' / 4</b><div class="segs" style="grid-template-columns:repeat(4,1fr)">'+[0,1,2,3].map(function(i){return '<i class="'+(i<f?'on':'')+'"></i>'}).join('')+'</div></div>';
-  if(next!==undefined)h+='<button type="button" class="btn gold full" data-act="pick" data-i="'+next+'">'+ic('book',36)+'Cuestionar una mentira'+CHEV+'</button>';
-  else if(f===4)h+='<section class="panel teal" style="text-align:center"><h2 style="font-size:21px">Ya no le queda ninguna mentira.</h2><p style="font-size:17px">No hubo pelea. Solo dejaste de creerle.</p></section>';
-  else h+='<button type="button" class="btn gold full" disabled>'+ic('lock',28)+'Camina hasta el próximo refugio</button>';
-  h+='<h2 class="secline" style="justify-content:flex-start">'+ic('scroll',34)+'Sus mentiras</h2>';
-  LIES.forEach(function(l,i){
-    var s=lieStop(i);
-    if(S.lies[i])h+='<div class="lie fallen">'+ic('checkCircle',36)+'<div><q>'+l.say+'</q><div class="tag" style="color:var(--teal);font-weight:700">Cayó</div></div>'+ic('booknav',34)+'</div>';
-    else if(lieUnlocked(i))h+='<div class="lie" style="border-color:var(--line2)">'+ic('bubbleQ',36)+'<q>'+l.say+'</q><button type="button" class="btn gold sm" data-act="pick" data-i="'+i+'">Responder'+CHEV+'</button></div>';
-    else h+='<div class="lie locked">'+ic('lock',32)+'<q>'+l.say+'</q><span class="unlock"><img src="img/'+s.img+'.webp" alt="" width="30" style="mix-blend-mode:lighten">Se libera en '+s.name+' · Km '+s.km+'</span></div>';
-  });
+  var reyRow=f>=12?'defeated':(f>=6?'weak':'idle'), reyO={id:'rey-spr',label:'El Rey Demonio',fps:4};
+  if(f>=12)reyO.frame=3;
+  h+='<section class="panel gold" style="display:flex;align-items:center;gap:14px">'+spr('rey',reyRow,96,reyO)+'<div><h2 style="font-size:23px">El Rey Demonio</h2><p style="font-size:18px">'+reyLine(f,reyWon)+'</p></div></section>';
+  h+='<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center"><b style="font-size:21px">Generales vencidos '+f+' / 12</b><div class="segs" style="grid-template-columns:repeat(12,1fr)">'+RD.BOSSES.map(function(b,i){return '<i class="'+(i<f?'on':'')+'"></i>'}).join('')+'</div></div>';
+  h+='<button type="button" class="btn gold full" data-go="gremio">'+ic('scroll',32)+'Ver los contratos en el gremio'+CHEV+'</button>';
+  h+='<h2 class="secline" style="justify-content:flex-start">'+ic('crown',30)+'Sus generales</h2><div class="ctrs">'+RD.BOSSES.slice().sort(function(a,b){return a.n-b.n}).map(ctrRow).join('')+ctrRow(RD.REY)+'</div>';
+  h+='<button type="button" class="btn purple full" style="margin-top:12px" data-go="codice">'+ic('book',28)+'Códice de las Verdades</button>';
   return h;
 }
-var G={i:0,sel:null,fb:false};
+function reyLine(f,won){
+  if(won)return 'El velo se disipó. Magnar es libre.';
+  if(f>=12)return '«Has silenciado a mis doce. Ven a la Fortaleza del Velo, si te atreves.»';
+  if(f>=9)return '«¿Crees que sin ellos me debilitas? Yo soy la voz que te dice que no puedes.»';
+  if(f>=6)return '«Seis de mis generales han caído. Pero aún te quedan dudas, viajero.»';
+  if(f>=4)return 'Perdió a sus 4 primeros generales y huyó de la Torre. Sus otros generales esperan en las regiones.';
+  return 'Gobierna desde su torre con doce generales: cada uno, una mentira que nubla tu mente.';
+}
+var G={id:'susurrador',sel:null,fb:false};
 function renderCuestionar(){
-  var L=LIES[G.i], flip=G.i%2===1;
-  var h=banner('cuestionar',852,500,true,'El Rey Demonio te susurra');
-  h+='<section class="panel gold whisper" style="margin-top:8px">'+spr('rey','talk',72,{fps:4})+'<span class="lbl">Te susurra:</span><q>'+L.say+'</q></section>';
+  var b=RPG.BY[G.id]||RD.BOSSES[0], flip=b.n%2===0;
+  var h=banner('cuestionar',852,500,true,'Un general del Rey Demonio te susurra');
+  h+='<section class="panel gold whisper" style="margin-top:8px">'+(SPRITES['jefe-'+b.id]?spr('jefe-'+b.id,'ataque',72,{fps:4}):spr('rey','talk',72,{fps:4}))+'<span class="lbl">'+esc(b.name)+' te susurra:</span><q>'+b.say+'</q></section>';
   h+='<div style="text-align:center"><h2 style="font-size:24px;display:flex;align-items:center;justify-content:center;gap:10px">'+ic('scales',34)+'¿Qué es más verdadero?</h2><p style="font-size:18px">Elige la respuesta que te acerque a la realidad.</p></div>';
-  var a='<button type="button" class="opt" role="radio" aria-checked="'+(G.sel==='truth')+'" data-act="opt" data-v="truth">'+ic('compass',40)+'<span><b>La verdad</b><span>'+L.truth+'</span></span><span class="radio"></span></button>';
-  var b='<button type="button" class="opt" role="radio" aria-checked="'+(G.sel==='trap')+'" data-act="opt" data-v="trap">'+ic('sword',40)+'<span><b>La trampa</b><span>'+L.trap+'</span></span><span class="radio"></span></button>';
-  h+='<div class="stack" role="radiogroup" aria-label="Respuestas" style="gap:10px">'+(flip?b+a:a+b)+'</div>';
+  var a='<button type="button" class="opt" role="radio" aria-checked="'+(G.sel==='truth')+'" data-act="opt" data-v="truth">'+ic('compass',40)+'<span><b>La verdad</b><span>'+b.truth+'</span></span><span class="radio"></span></button>';
+  var t='<button type="button" class="opt" role="radio" aria-checked="'+(G.sel==='trap')+'" data-act="opt" data-v="trap">'+ic('sword',40)+'<span><b>La trampa</b><span>'+b.trap+'</span></span><span class="radio"></span></button>';
+  h+='<div class="stack" role="radiogroup" aria-label="Respuestas" style="gap:10px">'+(flip?t+a:a+t)+'</div>';
   if(G.fb)h+='<section class="panel info" aria-live="polite">'+ic('info',36)+'<p>Todavía suena creíble, y está bien. No pierdes nada. Puedes volver a pensarlo más adelante.</p></section>';
   h+='<button type="button" class="btn gold full" data-act="confirm"'+(G.sel?'':' disabled')+'>Confirmar respuesta'+CHEV+'</button>';
   return h;
@@ -1075,9 +1140,9 @@ var TUT=[
   {view:'hoy',t:'tut-quests',text:'Las misiones de hoy son acciones pequeñas y concretas. Al marcar una ganas su XP y avanzas 1 km. Puedes añadir las tuyas y quitar las que no te sirvan.'},
   {view:'hoy',t:'tut-attrs',text:'Cada misión sube un atributo: Foco, Calma, Cuerpo o Vínculos. Así ves en qué parte de tu vida estás creciendo.'},
   {view:'hoy',t:'tut-peq',text:'El Pequeño Monstruo es ese impulso que aparece de golpe. Cuando lo sientas, toca aquí. No tienes que pelear con él: solo no darle de comer durante 20 minutos.'},
-  {view:'hoy',t:'tut-gran',text:'El Rey Demonio vive en la Torre y se alimenta de mentiras. No se vence con fuerza de voluntad, sino dejando de creer lo que te dice.'},
+  {view:'hoy',t:'tut-gran',text:'El Rey Demonio vive en la Torre y manda a doce generales, cada uno una mentira. No se vencen con fuerza de voluntad: los reconoces y los derrotas con acciones reales.'},
   {view:'enfoque',t:'tut-ring',text:'Esto es Enfoque. Elige 15, 25 o 45 minutos y dedícalos a tu misión principal. Al terminar ganas XP, Foco y 2 km.'},
-  {view:'magnar',t:'tut-route',text:'Este es el camino de Magnar hasta la Torre, a 80 km. Cada refugio que alcanzas libera una mentira del Rey Demonio para que la desmontes.'},
+  {view:'magnar',t:'tut-route',text:'Este es el camino de Magnar hasta la Torre, a 80 km. En el Gremio de Aventureros recibes contratos contra los generales del Rey Demonio, y cada refugio que alcanzas revela uno nuevo.'},
   {view:'diario',t:'tut-diario',text:'El Diario es privado. Cuenta tus días libres, que se suman y nunca vuelven a cero. Si un día el monstruo come algo, lo anotas sin culpa y descubres qué lo despertó.'},
   {view:'escudos',t:'tut-escudos',text:'Los Escudos bloquean sitios y apps en tus dispositivos. Activarlos es inmediato. Quitarlos tarda 20 minutos, por si es el monstruo quien te lo pide.'},
   {view:'hoy',t:null,final:true,text:''}
@@ -1156,7 +1221,7 @@ function endTutorial(completed){
   S.tutorialDone=true;S.tutorialV2=true;save();
   HIST=[];go('hoy',true);
   if(completed&&first)reward(20,0,null,'Bienvenida a Magnar');
-  setTimeout(flushBl,600);
+  setTimeout(flushBox,600);
 }
 window.addEventListener('resize',function(){if(TU.on)placeTut()});
 document.addEventListener('keydown',function(e){
@@ -1235,7 +1300,7 @@ function dayBonus(){
 function renderHero(){
   var lv=level(),ei=evoIndex(lv),nx=EVOS[ei+1],ns=SKILLS.filter(function(x){return x.lv>lv})[0];
   var h='<section class="panel hero" id="hero" aria-labelledby="h-hero"><button type="button" class="herobtn" data-act="hero" aria-label="Kalost ataca">'+spr('kalost-'+(ei+1),'idle',132,{id:'hero-spr',fps:5})+'</button>';
-  h+='<div class="stack" style="gap:2px;min-width:0"><h2 id="h-hero" class="evo">Kalost · '+EVOS[ei].name+'</h2>';
+  h+='<div class="stack" style="gap:2px;min-width:0"><h2 id="h-hero" class="evo">Kalost · '+EVOS[ei].name+'<span class="rankbadge" title="Rango de aventurero">Rango '+RPG.rank(S).id+'</span></h2>';
   h+='<p>'+(nx?'Evoluciona a '+nx.name+' en el nivel '+nx.lv+'.':'Alcanzó su forma final.')+'</p>';
   h+='<p class="muted" style="font-size:15px">'+(ns?'Próxima habilidad: '+ns.name+' (nivel '+ns.lv+').':'Domina todas las habilidades.')+'</p>';
   h+='<button type="button" class="btn teal sm" data-go="arbol">'+ic('star',20)+'Habilidades '+skillsOn()+' / '+SKILLS.length+'</button></div></section>';
@@ -1256,8 +1321,11 @@ function renderArbol(){
   h+='<button type="button" class="btn gold full" data-act="back">Volver</button>';
   return h;
 }
-var LVUP_PREV=null;
+var LVUP_PREV=null,BOXQ=[],HOLD=false;
+function boxBusy(){return HOLD||!document.getElementById('lvup').hidden}
+function flushBox(){if(boxBusy()||TU.on)return;if(BOXQ.length){BOXQ.shift()();return}flushBl()}
 function showLevelUp(from,to){
+  if(boxBusy()){BOXQ.push(function(){showLevelUp(from,to)});return}
   var e0=evoIndex(from),e1=evoIndex(to),news=SKILLS.filter(function(x){return x.lv>from&&x.lv<=to});
   var h=spr('kalost-'+(e1+1),'levelup',170,{id:'lvup-spr',fps:6})+'<h2 id="lvup-t">¡Nivel '+to+'!</h2>';
   if(e1>e0)h+='<p class="evoname">Kalost evoluciona: '+EVOS[e1].name+'</p>';
@@ -1273,7 +1341,7 @@ function showLevelUp(from,to){
 function closeLevelUp(){
   document.getElementById('lvup').hidden=true;
   clearTimeout(BL_T);
-  if(BLQ.length){flushBl();return}
+  if(BOXQ.length||BLQ.length){flushBox();return}
   if(!BL_DETAIL&&(VIEW==='hoy'||VIEW==='arbol'||VIEW==='blasones'))rerenderAny();
   BL_DETAIL=false;
   if(LVUP_PREV&&LVUP_PREV.focus&&document.contains(LVUP_PREV))LVUP_PREV.focus({preventScroll:true});
@@ -1299,16 +1367,28 @@ var BLS=[
   {s:'atributos',t:'Los atributos',l:[attrBl('foco','Foco','Sube tu Foco'),attrBl('calma','Calma','Sube tu Calma'),attrBl('cuerpo','Cuerpo','Sube tu Cuerpo'),attrBl('vinculos','Vínculos','Sube tus Vínculos')]},
   {s:'leyendas',t:'Las leyendas',l:[
     {r:'torre',name:'La Torre',how:'Llega a La Torre (km 80).',goal:80,unit:'km',v:function(){return S.km}},
-    {r:'rey',name:'El Rey Demonio caído',how:'Derrota las 4 mentiras del Rey Demonio.',goal:4,unit:'mentiras',v:liesFallen},
+    {r:'rey',name:'El Rey retrocede',how:'Vence a los 4 primeros generales del Rey Demonio.',goal:4,unit:'generales',v:liesFallen},
     {r:'ygg',name:'Yggdrasil completo',how:'Haz crecer Yggdrasil por completo (nivel 20).',goal:20,unit:'niveles',v:level},
-    {r:'magnar',name:'Rey de Magnar',how:'Alcanza el nivel 50.',goal:50,unit:'niveles',v:level}]}
+    {r:'magnar',name:'Rey de Magnar',how:'Alcanza el nivel 50.',goal:50,unit:'niveles',v:level}]},
+  {s:'generales',t:'Los generales',l:[genBl('a','manana','Ahora'),genBl('a','perfeccionista','Hecho'),genBl('a','espectro','Aún queda luz'),genBl('a','hidra','Un paso a la vez'),
+    genBl('b','carcelero','Quince minutos'),genBl('b','titan','En marcha'),genBl('b','cuervo','Mi propio camino'),genBl('b','espejo','Quien elijo ser')]},
+  {s:'regiones',t:'Las regiones',l:RD.REGIONS.map(function(g){return {r:g.id,name:g.name+' liberado',how:'Vence a los 3 generales de '+g.name+'.',goal:3,unit:'generales',color:g.color,v:function(){return RPG.regionBosses(g.id).filter(function(b){return RPG.isWon(S,b)}).length}}})},
+  {s:'epilogo',t:'El epílogo',l:[
+    {r:'magnar',name:'Magnar liberado',how:'Vence al Rey Demonio en la Fortaleza del Velo.',goal:1,v:function(){return RPG.isWon(S,'rey')?1:0}},
+    {r:'codice',name:'Códice completo',how:'Vence a los 12 generales y completa su página del Códice.',goal:12,unit:'generales',v:function(){return RPG.wonCount(S)}},
+    {r:'regreso',name:'El regreso',how:'Vuelve a Kalost después de 3 días o más sin abrirla.',goal:1,v:function(){return S.rpg.cnt.returns||0}},
+    {r:'peregrino',name:'Peregrino',how:'Entrena 3 veces en mazmorras ya vencidas.',goal:3,unit:'entrenamientos',v:function(){return RPG.reps(S)}}]}
 ];
+function genBl(sheet,id,name){var b=RPG.BY[id];return {r:id,sheet:'generales-'+sheet,name:name,how:'Vence a '+b.name.charAt(0).toLowerCase()+b.name.slice(1)+'.',goal:1,color:RD.REGIONS.filter(function(g){return g.id===b.region})[0].color,v:function(){return RPG.isWon(S,id)?1:0}}}
 var BL=[];BLS.forEach(function(g){g.l.forEach(function(b){b.s=g.s;b.id=g.s+'-'+b.r;BL.push(b)})});
 var BLQ=[],BL_T=0,BL_DETAIL=false;
 function blWon(b){return !!(S.blasones&&S.blasones[b.id])}
 function blCount(){return BL.filter(blWon).length}
 // frame: solo para la ventana de premio, que arranca bloqueada y se anima aparte
-function blSpr(b,h,frame){var won=blWon(b);return spr('blason-'+b.s,b.r,h,{frame:frame!=null?frame:(won?2:0),cls:won&&frame==null?'won':''})}
+function blSpr(b,h,frame){var won=blWon(b),key='blason-'+(b.sheet||b.s);if(!SPRITES[key])return blFallback(b,h,frame!=null?frame>=2:won);return spr(key,b.r,h,{frame:frame!=null?frame:(won?2:0),cls:won&&frame==null?'won':''})}
+// Mientras no llegue su hoja: escudo dibujado con el color de su región.
+function blFallback(b,h,on){var c=on?(b.color||'#f3c450'):'#5a5080',w=Math.round(h*185/212);
+  return '<span class="blfb" style="width:'+w+'px;height:'+h+'px" role="img" aria-label="'+esc(b.name)+'"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1l10 3v9c0 7-5 11.5-10 14C7 24.5 2 20 2 13V4z" fill="#231c46" stroke="'+c+'" stroke-width="1.8"/><path d="M12 5l7 2v6c0 5-3.4 8.3-7 10-3.6-1.7-7-5-7-10V7z" fill="'+(on?c:'#2b2357')+'" opacity="'+(on?'.35':'1')+'"/><path d="M12 9l1.5 3.2 3.5.4-2.6 2.3.8 3.4L12 16.6 8.8 18.3l.8-3.4L7 12.6l3.5-.4z" fill="'+c+'"/></svg></span>'}
 function blProg(b){return Math.min(b.v(),b.goal)+' / '+b.goal+(b.unit?' '+b.unit:'')}
 function blBar(b){return '<span class="minibar"><i style="width:'+Math.round(Math.min(1,b.v()/b.goal)*100)+'%;background:var(--gold)"></i></span>'}
 function checkBl(){
@@ -1320,7 +1400,7 @@ function checkBl(){
 }
 // Muestra los blasones pendientes cuando no hay tutorial ni otra ventana delante.
 function flushBl(){
-  if(!BLQ.length||TU.on||!document.getElementById('lvup').hidden)return;
+  if(!BLQ.length||TU.on||boxBusy())return;
   var l=BLQ;BLQ=[];BL_DETAIL=false;
   var one=l.length===1,h='<h2 id="lvup-t">'+(one?'¡Nuevo blasón!':'¡'+l.length+' blasones nuevos!')+'</h2>';
   h+='<div class="blpop'+(one?' one':'')+'">'+l.map(function(b){return '<div>'+blSpr(b,one?180:84,REDUCE?2:0)+(one?'':'<b>'+b.name+'</b>')+'</div>'}).join('')+'</div>';
@@ -1382,6 +1462,226 @@ setInterval(function(){
   el.setAttribute('data-frame','3');setTimeout(function(){el.setAttribute('data-frame','2')},450);
 },1800);
 
+/* ---------- Expansión RPG: generales, mazmorras y Gremio de Aventureros ---------- */
+// Datos en rpg-data.js, lógica en rpg.js (probada con scripts/test-rpg.js). Diseño en docs/expansion/.
+var M={id:'susurrador'},GR={tab:'recepcion',region:'foco'};
+var ST_NAME={oculto:'Sin avistar',visto:'Avistado',reconocido:'Reconocido',desafio:'En desafío',cumplido:'Por cobrar',vencido:'Vencido'};
+var EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-5 7-7.5 10-7.5S19 7 22 12c-3 5-7 7.5-10 7.5S5 17 2 12z" fill="#1c1638" stroke="var(--c)" stroke-width="1.6"/><circle cx="12" cy="12" r="3.8" fill="var(--c)"/><circle cx="12" cy="12" r="1.6" fill="#15112b"/></svg>';
+function fdate(k){return k&&k!=='migrado'?k.split('-').reverse().join('/'):''}
+function regionOf(b){return RD.REGIONS.filter(function(g){return g.id===b.region})[0]}
+function bossColor(b){return b.region?regionOf(b).color:'#ff6fd2'}
+// Retrato del general: su hoja si ya existe; si no, el sello del ojo con el color de su región.
+function rpgArt(b,h,row,o){
+  if(SPRITES['jefe-'+b.id])return spr('jefe-'+b.id,row||'idle',h,o||{fps:5,label:b.name});
+  if(b.id==='rey'&&!SPRITES['rey-final'])return spr('rey',row==='derrota'?'defeated':'idle',h,Object.assign({fps:4,label:b.name},row==='derrota'?{frame:3}:{}));
+  return '<span class="bossfb'+(row==='derrota'?' gone':'')+'" style="--c:'+bossColor(b)+';width:'+h+'px;height:'+h+'px" role="img" aria-label="'+esc(b.name)+'">'+EYE+'</span>';
+}
+// Escenario de la mazmorra: su hoja si existe; si no, el lugar de Magnar de su región.
+function sceneArt(b,h){
+  var st=RPG.stateOf(S,b),id='mazmorra-'+b.id;
+  if(SPRITES[id])return spr(id,st==='oculto'?'sellada':(st==='vencido'?'liberada':(st==='desafio'?'presencia':'abierta')),h,{fps:4});
+  var key=b.id==='rey'?(SPRITES.fortaleza?'fortaleza':'lugar-torre'):regionOf(b).spr;
+  return spr(key,st==='oculto'?'locked':(st==='vencido'?(key==='lugar-torre'?'freed':'here'):'ambient'),h,{fps:4});
+}
+function stChip(st,b){
+  var t=ST_NAME[st];
+  if(st==='desafio'||(st==='vencido'&&S.rpg.b[b.id]&&S.rpg.b[b.id].train)){var p=RPG.progress(S,b.id,today());t=(st==='vencido'?'Entrenando ':'')+p.have+' / '+p.need}
+  return '<span class="stchip '+st+'">'+t+'</span>';
+}
+function ctrRow(b){
+  var st=RPG.stateOf(S,b);
+  if(st==='oculto')return '<div class="ctr oculto">'+rpgArt({id:'?',region:b.region,name:'Sin avistar'},48)+'<span><b>???</b><small>'+hideHint(b)+'</small></span><span class="stchip">Sin avistar</span></div>';
+  return '<button type="button" class="ctr '+st+'" data-act="rpg-open" data-id="'+b.id+'">'+rpgArt(b,48,st==='vencido'?'derrota':'idle',{frame:st==='vencido'?3:0})+'<span><b>'+esc(b.name)+'</b><small>'+esc(b.dungeon)+'</small></span>'+stChip(st,b)+'</button>';
+}
+function hideHint(b){
+  if(b.act===1)return 'Aparece al llegar a '+lieStop(b.lie).name+' (km '+b.km+').';
+  if(b.act===3)return 'Aparece al vencer a los 12 generales.';
+  if(!RPG.act1Done(S))return 'Aparece al vencer a los 4 generales del Camino.';
+  return 'Aparece al vencer al otro general de su región.';
+}
+function npc(k,text){var n=RD.NPC[k];return '<div class="npc"><span class="av" style="--c:'+n.color+'" aria-hidden="true">'+n.name.charAt(0)+'</span><div><small>'+n.name+' · '+n.role+'</small><p>'+text+'</p></div></div>'}
+
+// Una misión cumplida por primera vez hoy alimenta el registro diario (no se cuenta dos veces al desmarcar y volver a marcar).
+function rpgQuest(q){
+  var t=today();if(q.cnt===t)return;q.cnt=t;
+  RPG.ev(S,'quest',{attr:q.attr,fresh:q.c===t,late:new Date().getHours()>=18},t);
+  if(S.quests.length<=3&&S.quests.every(function(x){return x.done}))RPG.ev(S,'calmday',{},t);
+}
+// Tras cualquier progreso: revisa el desafío activo, avista generales y sube de rango.
+function rpgAfter(){
+  var t=today(),done=RPG.tick(S,t),seen=RPG.refresh(S,t),ranks=RPG.checkRank(S);
+  if(done||seen.length||ranks.length)save();
+  if(done){var db=RPG.BY[done.id];setTimeout(function(){toast(done.train?'Entrenamiento completado en '+esc(db.dungeon)+'.':'¡Contrato cumplido! Cobra tu recompensa en el gremio.')},3000)}
+  if(ranks.length){ranks.forEach(function(r){BOXQ.push(function(){showRank(r)})});reward(100*ranks.length,0,null,'Nuevo rango de aventurero');flushBox()}
+  renderNav();
+}
+function rpgClaim(id){
+  var b=RPG.claim(S,id,today());if(!b)return;save();
+  var xp=(b.reward?b.reward.xp:RD.BOSS_XP)+(has('verdad')?25:0);
+  HOLD=true;var got=reward(xp,b.reward?b.reward.km:RD.BOSS_KM,b.region?regionOf(b).attr:null,b.name+' ha caído');HOLD=false;
+  showVictory(b,got);rerender();renderNav();
+}
+function showVictory(b,got){
+  if(boxBusy()){BOXQ.push(function(){showVictory(b,got)});return}
+  var h='<div class="blpop one"><div>'+rpgArt(b,150,'derrota',{id:'win-spr',fps:5,label:b.name})+'</div></div><h2 id="lvup-t">¡'+esc(b.name)+' ha caído!</h2>';
+  h+='<p style="font-size:16px;margin:4px 0">Nueva página en el Códice de las Verdades:</p><p class="truthq">'+esc(b.truth)+'</p>';
+  h+='<p style="font-size:16px;margin:6px 0 14px">+'+got+' XP · +'+(b.reward?b.reward.km:RD.BOSS_KM)+' km'+(b.region?' · +1 '+ATTR[regionOf(b).attr].name:'')+'</p>';
+  h+='<button type="button" class="btn gold full" data-act="lvup-ok">¡Seguir!</button>';
+  openBox(h);var el=document.getElementById('win-spr');if(el)playOnce(el,'derrota',true);fanfare();
+}
+function rankEmblem(id,size,off){return '<span class="rk'+(off?' off':'')+'" style="--s:'+(size||56)+'px" role="img" aria-label="Rango '+id+'">'+id+'</span>'}
+function showRank(r){
+  if(boxBusy()){BOXQ.push(function(){showRank(r)});return}
+  var nx=RPG.nextRank(S);
+  var h='<div class="blpop one"><div>'+rankEmblem(r.id,120)+'</div></div><h2 id="lvup-t">Rango '+r.id+': '+r.name+'</h2>';
+  h+='<div style="text-align:left;margin:8px 0 14px">'+npc('aldara','El gremio reconoce tu camino. Desde hoy eres '+r.name+'. '+(nx?'Tu próxima meta es el rango '+nx.id+'.':'No hay rango más alto.'))+'</div>';
+  h+='<button type="button" class="btn gold full" data-act="lvup-ok">¡Seguir!</button>';
+  openBox(h);fanfare();
+}
+
+/* ---------- Hoy: una línea, nunca un panel grande ---------- */
+function renderRpgNow(){
+  var h='',n=S.rpg.inbox[0];
+  if(n&&n.t==='visto'&&RPG.BY[n.id])h+='<section class="panel teal" aria-labelledby="h-rpgnew"><h2 id="h-rpgnew" class="ph" style="font-size:19px">'+ic('scroll',26)+'El gremio avistó una amenaza</h2><div style="display:flex;align-items:center;gap:10px;margin-top:6px">'+rpgArt(RPG.BY[n.id],52)+'<p style="font-size:16px"><b>'+esc(RPG.BY[n.id].name)+'</b><br>'+RPG.BY[n.id].say+'</p></div><div class="duo2" style="margin-top:8px"><button type="button" class="btn teal sm" data-act="rpg-news" data-i="0">Ver el contrato</button><button type="button" class="btn purple sm" data-act="rpg-dismiss" data-i="0">Más tarde</button></div></section>';
+  else if(n&&n.t==='regreso')h+='<section class="panel teal"><p style="font-size:17px"><b>¡Volviste!</b> Nada se perdió: tus km, tu nivel y tus blasones siguen aquí.</p><button type="button" class="btn teal sm" style="margin-top:8px" data-act="rpg-dismiss" data-i="0">Seguir</button></section>';
+  if(S.rpg.claim.length)h+='<button type="button" class="rpgline gold" data-go="gremio">'+ic('chest',28)+'<span><b>Contrato cumplido.</b> Cobra la recompensa en el gremio.</span>'+CHEV+'</button>';
+  var a=S.rpg.active&&RPG.BY[S.rpg.active];
+  if(a){var p=RPG.progress(S,a.id,today());h+='<button type="button" class="rpgline" data-act="rpg-open" data-id="'+a.id+'">'+ic('sword',26)+'<span>'+(S.rpg.b[a.id].train?'Entrenando':'Desafío')+': <b>'+esc(a.name)+'</b> · '+p.have+' / '+p.need+'</span>'+CHEV+'</button>'}
+  return h;
+}
+
+/* ---------- Magnar: tarjeta del gremio ---------- */
+function renderGremioCard(){
+  var c=S.rpg.claim.length,nv=RPG.ALL.filter(function(b){return RPG.stateOf(S,b)==='visto'}).length,r=RPG.rank(S);
+  var line=c?(c===1?'1 recompensa por cobrar':c+' recompensas por cobrar'):(nv?(nv===1?'1 contrato nuevo':nv+' contratos nuevos'):'Rango '+r.id+' · '+r.name);
+  return '<section class="panel gold"><button type="button" class="gcard" data-go="gremio" style="border:0;background:none;padding:0">'+spr(SPRITES.gremio?'gremio':'lugar-claro',c?(SPRITES.gremio?'cobrar':'here'):'ambient',72,{fps:4})+'<span style="flex:1;min-width:0"><b style="font-family:var(--f-title);font-size:21px;color:var(--gold)">Gremio de Aventureros</b><br><span style="font-size:16px">'+line+'</span></span>'+(c?'<span class="stchip cumplido">¡Cobrar!</span>':'')+CHEV+'</button></section>';
+}
+
+/* ---------- Gremio ---------- */
+var GTABS=[{id:'recepcion',label:'Recepción',icon:'bubbleQ'},{id:'tablero',label:'Tablero',icon:'scroll'},{id:'registro',label:'Registro',icon:'clipboard'},{id:'archivo',label:'Archivo',icon:'book'},{id:'sala',label:'Trofeos',icon:'crown'}];
+function renderGremio(){
+  var r=RPG.rank(S);
+  var h='<div class="laurel-title" style="padding-top:8px">'+laurel()+'<div><h1>Gremio de Aventureros</h1><p style="font-size:18px;margin-top:4px">Claro del Despertar · Rango '+r.id+' · '+r.name+'</p></div>'+laurel(true)+'</div>';
+  h+='<div class="gtabs" role="group" aria-label="Salas del gremio">'+GTABS.map(function(t){var dot=t.id==='recepcion'&&S.rpg.claim.length?'<i class="navdot" style="right:6px;top:4px" aria-hidden="true"></i>':'';return '<button type="button" data-act="rpg-tab" data-id="'+t.id+'" aria-pressed="'+(GR.tab===t.id)+'">'+ic(t.icon,24)+t.label+dot+'</button>'}).join('')+'</div>';
+  h+=({recepcion:gRecepcion,tablero:gTablero,registro:gRegistro,archivo:gArchivo,sala:gSala}[GR.tab]||gRecepcion)();
+  return h+'<button type="button" class="btn gold full" data-act="back">Volver</button>';
+}
+function gRecepcion(){
+  var c=S.rpg.claim,inb=S.rpg.inbox,a=S.rpg.active&&RPG.BY[S.rpg.active],msg;
+  if(c.length)msg='¡Bienvenido de vuelta! Tienes '+(c.length===1?'un contrato cumplido':c.length+' contratos cumplidos')+'. Aquí está tu recompensa.';
+  else if(inb[0]&&inb[0].t==='regreso')msg='¡Qué bien verte de nuevo! Te guardamos tu sitio. Aquí nada se pierde.';
+  else if(inb[0]&&inb[0].t==='visto'&&RPG.BY[inb[0].id])msg='El gremio avistó una amenaza: '+RPG.BY[inb[0].id].name+'. Garrick tiene el contrato en el tablero.';
+  else if(a)msg='Sigues tras '+a.name+'. Tómate tu tiempo: el contrato no caduca.';
+  else msg='¡Bienvenido al Gremio de Aventureros de Magnar! Aquí recibes contratos contra los generales del Rey Demonio, encargos semanales y tu rango.';
+  var h='<section class="panel">'+npc('pip',msg)+'</section>';
+  c.forEach(function(id){var b=RPG.BY[id];h+='<section class="panel gold" style="display:flex;align-items:center;gap:12px">'+rpgArt(b,64)+'<div style="flex:1;min-width:0"><h2 style="font-size:19px">Contrato cumplido</h2><p style="font-size:16px">'+esc(b.name)+' · '+esc(b.dungeon)+'</p><button type="button" class="btn gold sm" style="margin-top:8px" data-act="rpg-claim" data-id="'+id+'">'+ic('chest',24)+'Cobrar recompensa</button></div></section>'});
+  inb.forEach(function(n,i){
+    if(n.t==='visto'&&RPG.BY[n.id])h+='<div class="rpgline" style="margin-top:8px">'+ic('scroll',24)+'<span style="flex:1">Amenaza avistada: <b>'+esc(RPG.BY[n.id].name)+'</b></span><button type="button" class="btn teal sm" data-act="rpg-news" data-i="'+i+'">Ver</button></div>';
+  });
+  return h;
+}
+function gTablero(){
+  var t=today(),dn=S.quests.filter(function(q){return q.done}).length;
+  var h='<section class="panel">'+npc('garrick','Aquí no se apunta nada dos veces: todo lo que haces en Hoy y en Enfoque ya cuenta para el tablero.')+'</section>';
+  h+='<section class="panel"><h2 class="ph">'+ic('flag',26)+'Misiones de hoy<span class="n">'+dn+' de '+S.quests.length+'</span></h2><p style="font-size:16px;margin-top:4px">Se marcan en Hoy y ya dan su XP allí.</p><button type="button" class="btn teal sm" style="margin-top:8px" data-go="hoy">Ir a Hoy</button></section>';
+  var w=RPG.weekly(S,t);
+  h+='<section class="panel"><h2 class="ph">'+ic('watch',26)+'Encargos de la semana</h2><p class="muted" style="font-size:15px">+'+RD.WEEKLY_XP+' XP cada uno, +'+RD.WEEKLY_BONUS+' XP por los tres. Si no llegas, el lunes cambian y no pasa nada.</p>';
+  w.items.forEach(function(it){h+='<div class="wk"><span>'+it.text+' · <b>'+it.have+' / '+it.need+'</b></span>'+(it.paid?'<span class="stchip vencido">Cobrado</span>':(it.done?'<button type="button" class="btn gold sm" data-act="rpg-weekly" data-id="'+it.id+'">Cobrar</button>':'<span></span>'))+'<span class="minibar"><i style="width:'+Math.round(it.have/it.need*100)+'%;background:var(--gold)"></i></span></div>'});
+  h+='</section>';
+  h+='<section class="panel"><h2 class="ph">'+ic('star',26)+'Encargos especiales</h2><p class="muted" style="font-size:15px">Metas largas por atributo, sin plazo. +'+RD.SPECIAL_XP+' XP por tramo.</p>';
+  RPG.specials(S).forEach(function(sp){var a=ATTR[sp.attr];h+='<div class="wk"><span>'+ic(a.icon,20)+' Encargo de '+a.name+(sp.done?' · completo':' · tramo '+['I','II','III','IV','V'][sp.tier]+': <b>'+sp.have+' / '+sp.goal+'</b> puntos')+'</span>'+(sp.ready?'<button type="button" class="btn gold sm" data-act="rpg-special" data-id="'+sp.attr+'">Cobrar</button>':'<span></span>')+(sp.done?'':'<span class="minibar"><i style="width:'+Math.round(sp.have/sp.goal*100)+'%;background:'+a.color+'"></i></span>')+'</div>'});
+  h+='</section>';
+  h+='<section class="panel"><h2 class="ph">'+ic('sword',26)+'Contratos: El Camino</h2><div class="ctrs">'+RD.BOSSES.filter(function(b){return b.act===1}).map(ctrRow).join('')+'</div></section>';
+  h+='<section class="panel"><h2 class="ph">'+ic('castle',26)+'Contratos: las regiones</h2>'+(RPG.act1Done(S)?'':'<p style="font-size:16px;margin-top:4px">Se abren al vencer a los 4 generales del Camino.</p>')+'<div class="regcards">';
+  RD.REGIONS.forEach(function(g){var won=RPG.regionBosses(g.id).filter(function(b){return RPG.isWon(S,b)}).length,open=RPG.act1Done(S);h+='<button type="button" class="'+(open?'':'locked')+'" data-act="rpg-region" data-id="'+g.id+'">'+spr(SPRITES['region-'+g.id]?'region-'+g.id:g.spr,open?(won===3?'here':'ambient'):'locked',64,{fps:4})+'<b>'+g.name+'</b><small>'+won+' de 3 generales</small></button>'});
+  h+='</div></section>';
+  h+='<section class="panel"><h2 class="ph">'+ic('crown',26)+'La Fortaleza del Velo</h2><div class="ctrs">'+ctrRow(RD.REY)+'</div></section>';
+  return h;
+}
+function gRegistro(){
+  var r=RPG.rank(S),nx=RPG.nextRank(S);
+  var h='<section class="panel gold" style="display:flex;align-items:center;gap:14px">'+rankEmblem(r.id,72)+'<div><h2 style="font-size:22px">Kalost · '+r.name+'</h2><p style="font-size:16px">Nivel '+level()+' · '+S.xp+' XP · '+S.km+' km</p><p style="font-size:16px">Generales vencidos '+RPG.wonCount(S)+' / 12 · Blasones '+blCount()+' / '+BL.length+'</p></div></section>';
+  if(nx){h+='<section class="panel"><h2 class="ph">'+ic('flag',26)+'Hacia el rango '+nx.id+': '+nx.name+'</h2><p class="muted" style="font-size:15px">El rango nunca baja ni depende de rachas.</p>';
+    RPG.rankReqs(S,nx).forEach(function(q){h+='<div class="wk"><span>'+q.text+' · <b>'+q.have+' / '+q.need+'</b></span><span>'+(q.have>=q.need?ic('checkCircle',22):'')+'</span><span class="minibar"><i style="width:'+Math.round(q.have/q.need*100)+'%;background:var(--teal)"></i></span></div>'});
+    h+='</section>'}
+  h+='<section class="panel"><h2 class="ph">'+ic('star',26)+'Atributos</h2><div class="attrs">'+ATTRS.map(function(a){return '<div class="attr">'+ic(a.icon,30)+'<b>'+a.name+'</b><span class="v">'+(S.attrs[a.id]||0)+'</span></div>'}).join('')+'</div></section>';
+  h+='<button type="button" class="btn teal full" data-go="arbol">'+ic('star',24)+'Yggdrasil: habilidades de Kalost</button>';
+  return h;
+}
+function gArchivo(){
+  var h='<section class="panel">'+npc('vell','Aquí guardo todo lo que has vivido en Magnar. Solo lo bueno: lo que no hiciste no se apunta.')+'</section>';
+  h+='<button type="button" class="btn purple full" data-go="codice">'+ic('book',28)+'Códice de las Verdades · '+(RPG.wonCount(S)+(RPG.isWon(S,'rey')?1:0))+' / 13</button>';
+  var rows=RPG.ALL.filter(function(b){return RPG.stateOf(S,b)!=='oculto'}).map(function(b){var x=S.rpg.b[b.id]||{at:{}},at=x.at||{};
+    return '<div class="wk"><span><b>'+esc(b.dungeon)+'</b><br><small class="muted">'+[at.visto?'Avistado '+fdate(at.visto):'',at.vencido?(at.vencido==='migrado'?'Vencido antes del gremio':'Vencido '+fdate(at.vencido)):'',x.rep?'Entrenamientos: '+x.rep:''].filter(Boolean).join(' · ')+'</small></span>'+stChip(RPG.stateOf(S,b),b)+'</div>'});
+  h+='<section class="panel"><h2 class="ph">'+ic('castle',26)+'Expediciones a mazmorras</h2>'+(rows.length?rows.join(''):'<p style="font-size:16px;margin-top:4px">Todavía no hay mazmorras en el archivo.</p>')+'</section>';
+  var weeks={};Object.keys(S.rpg.log).forEach(function(k){var w=RPG.weekStart(k),L=S.rpg.log[k],o=weeks[w]||(weeks[w]={q:0,s:0,m:0,d:0});o.q+=L.q;o.s+=L.s;o.m+=L.m;if(L.q)o.d++});
+  var wl=Object.keys(weeks).sort().reverse().slice(0,4).filter(function(w){return weeks[w].q||weeks[w].s});
+  h+='<section class="panel"><h2 class="ph">'+ic('book',26)+'Resumen de las semanas</h2>'+(wl.length?wl.map(function(w){var o=weeks[w];return '<div class="wk"><span>Semana del '+fdate(w)+': '+[o.q?o.q+(o.q===1?' misión':' misiones'):'',o.d?o.d+(o.d===1?' día':' días')+' con misiones':'',o.s?o.s+(o.s===1?' expedición':' expediciones')+' ('+o.m+' min)':''].filter(Boolean).join(' · ')+'</span><span></span></div>'}).join(''):'<p style="font-size:16px;margin-top:4px">Aparecerá aquí desde tu primera misión.</p>')+'</section>';
+  return h;
+}
+function gSala(){
+  var cur=RD.RANKS.map(function(r){return r.id}).indexOf(RPG.rank(S).id);
+  var h='<section class="panel"><h2 class="ph">'+ic('crown',26)+'Emblemas de rango</h2><div class="ranks">'+RD.RANKS.map(function(r,i){return rankEmblem(r.id,46,i>cur)}).join('')+'</div></section>';
+  var won=BL.filter(blWon).sort(function(a,b){return S.blasones[a.id]<S.blasones[b.id]?1:-1}).slice(0,4);
+  h+='<section class="panel"><h2 class="ph">'+ic('shieldGold',26)+'Blasones<span class="n">'+blCount()+' de '+BL.length+'</span></h2><div class="blnow">'+(won.length?won.map(function(b){return '<button type="button" data-act="blason" data-id="'+b.id+'" aria-label="'+esc(b.name)+'">'+blSpr(b,64)+'</button>'}).join(''):'<p style="font-size:16px">Aún no hay blasones en la vitrina.</p>')+'</div><button type="button" class="btn teal sm" style="margin-top:10px" data-go="blasones">Ver todos</button></section>';
+  return h;
+}
+
+/* ---------- Región ---------- */
+function renderRegion(){
+  var g=RD.REGIONS.filter(function(x){return x.id===GR.region})[0]||RD.REGIONS[0],open=RPG.act1Done(S);
+  var h='<div class="laurel-title" style="padding-top:8px">'+laurel()+'<div><h1>'+g.name+'</h1><p style="font-size:18px;margin-top:4px">'+g.desc+'</p></div>'+laurel(true)+'</div>';
+  h+='<section class="panel" style="text-align:center">'+spr(SPRITES['region-'+g.id]?'region-'+g.id:g.spr,!open?'locked':(RPG.regionDone(S,g.id)?'here':'ambient'),120,{fps:4,label:g.name})+'</section>';
+  h+='<section class="panel">'+'<div class="npc"><span class="av" style="--c:'+g.color+'" aria-hidden="true">'+g.guardian.charAt(0)+'</span><div><small>'+g.guardian+' · Guardián</small><p>'+(open?(RPG.regionDone(S,g.id)?'Gracias, viajero. Esta región vuelve a ser libre.':'Tres generales del Rey Demonio se esconden en estas tierras. Te esperaba.'):'La niebla del Rey cubre esta región. Vuelve cuando hayas vencido a los 4 generales del Camino.')+'</p></div></div></section>';
+  h+='<div class="ctrs">'+RPG.regionBosses(g.id).map(ctrRow).join('')+'</div>';
+  return h+'<button type="button" class="btn gold full" style="margin-top:12px" data-act="back">Volver</button>';
+}
+
+/* ---------- Mazmorra: entrada, reconocimiento, desafío y victoria ---------- */
+function renderMazmorra(){
+  var b=RPG.BY[M.id]||RD.BOSSES[0],st=RPG.stateOf(S,b),x=S.rpg.b[b.id]||{},train=st==='vencido'&&x.train;
+  var h='<div class="laurel-title" style="padding-top:8px">'+laurel()+'<div><h1>'+esc(b.dungeon)+'</h1><p style="font-size:18px;margin-top:4px">'+(b.region?regionOf(b).name:'Acto final')+' · '+ST_NAME[st]+'</p></div>'+laurel(true)+'</div>';
+  h+='<section class="panel"><div class="rpgscene">'+sceneArt(b,112)+rpgArt(b,104,st==='vencido'?'derrota':'idle',st==='vencido'?{frame:3,label:b.name}:{fps:5,label:b.name,id:'boss-spr'})+'</div><h2 style="font-size:22px;text-align:center;margin-top:4px">'+esc(b.name)+'</h2></section>';
+  if(st==='oculto'){h+='<section class="panel"><p style="font-size:17px">El gremio aún no tiene noticias de esta amenaza. '+hideHint(b)+'</p></section>';}
+  else if(st==='visto'){
+    h+='<section class="panel"><p style="font-size:17px">'+esc(b.story)+'</p><p style="font-size:16px;margin-top:8px" class="muted">Su mentira:</p><p style="font-size:19px;font-weight:700">'+b.say+'</p></section>';
+    h+='<button type="button" class="btn gold full" data-act="rpg-know">'+ic('scales',30)+'Reconocer la mentira'+CHEV+'</button>';
+  } else if(st==='reconocido'||st==='desafio'||train){
+    var p=RPG.progress(S,b.id,today()),act=st==='desafio'||train;
+    h+='<section class="panel gold"><h2 class="ph">'+ic('sword',28)+(train?'Entrenamiento':'La prueba')+'</h2><p style="font-size:17px;margin-top:6px">'+b.trial.text+'</p>';
+    h+='<div class="ecos" aria-label="'+(act?p.have+' de '+p.need:'Pasos de la prueba: '+p.need)+'">'+Array.apply(null,Array(p.need)).map(function(_,i){return '<i class="'+(act&&i<p.have?'off':'')+'"></i>'}).join('')+'</div>';
+    h+='<p class="muted" style="font-size:15px;text-align:center">'+(act?'Cada paso disuelve uno de sus '+esc(b.ecos).toLowerCase()+'. '+p.have+' de '+p.need+'.':'Sus '+esc(b.ecos).toLowerCase()+' custodian la mazmorra.')+' Se cumple con lo que ya haces en la app. Sin plazo.</p></section>';
+    if(!act){
+      var other=S.rpg.active&&S.rpg.active!==b.id?RPG.BY[S.rpg.active]:null;
+      h+=other?'<section class="panel info">'+ic('info',32)+'<p>Ya tienes un desafío en curso: <b>'+esc(other.name)+'</b>. Uno a la vez: así ninguno pesa.</p></section><button type="button" class="btn purple full" data-act="rpg-open" data-id="'+other.id+'">Ir a ese desafío</button>'
+        :'<button type="button" class="btn gold full" data-act="rpg-accept">'+ic('sword',28)+'Aceptar el desafío'+CHEV+'</button>';
+      h+='<section class="panel teal"><p class="muted" style="font-size:15px">La verdad que ya reconociste:</p><p class="truthq">'+esc(b.truth)+'</p></section>';
+    } else {
+      var go=b.trial.go,lbl={hoy:'Ir a Hoy',enfoque:'Ir a Enfoque',impulso:'Tengo un impulso'}[go];
+      h+='<div class="duo2"><button type="button" class="btn teal" data-go="'+go+'">'+lbl+'</button><button type="button" class="btn purple" data-act="rpg-pause">Dejarlo para otro momento</button></div>';
+    }
+  } else if(st==='cumplido'){
+    h+='<section class="panel gold" style="text-align:center"><h2 style="font-size:22px">¡Contrato cumplido!</h2><p style="font-size:17px;margin-top:4px">Vuelve al gremio para cobrar tu recompensa.</p></section><button type="button" class="btn gold full" data-act="rpg-claim" data-id="'+b.id+'">'+ic('chest',28)+'Cobrar en el gremio'+CHEV+'</button>';
+  } else {
+    h+='<section class="panel teal"><p class="muted" style="font-size:15px">La verdad que lo venció:</p><p class="truthq">'+esc(b.truth)+'</p><p style="font-size:16px;margin-top:6px">'+esc(b.story)+'</p>'+(x.at&&x.at.vencido&&x.at.vencido!=='migrado'?'<p class="muted" style="font-size:15px;margin-top:6px">Vencido el '+fdate(x.at.vencido)+(x.rep?' · '+x.rep+(x.rep===1?' entrenamiento':' entrenamientos'):'')+'</p>':'')+'</section>';
+    h+='<section class="panel"><p style="font-size:16px">El patrón puede volver algún día, y está bien. Si quieres, entrena aquí otra vez: no da XP, pero refuerza la verdad.</p></section>';
+    h+='<div class="duo2"><button type="button" class="btn purple" data-go="codice">'+ic('book',24)+'Códice</button><button type="button" class="btn teal" data-act="rpg-accept">Entrenar de nuevo</button></div>';
+  }
+  return h+'<button type="button" class="btn gold full" style="margin-top:12px" data-act="back">Volver</button>';
+}
+
+/* ---------- Códice de las Verdades ---------- */
+function renderCodice(){
+  var n=RPG.wonCount(S)+(RPG.isWon(S,'rey')?1:0);
+  var h='<div class="laurel-title" style="padding-top:8px">'+laurel()+'<div><h1>Códice de las Verdades</h1><p style="font-size:18px;margin-top:4px">'+n+' de 13 páginas · Para releer en un mal momento</p></div>'+laurel(true)+'</div><div class="stack" style="gap:8px">';
+  RD.BOSSES.slice().sort(function(a,b){return a.n-b.n}).concat([RD.REY]).forEach(function(b){
+    var st=RPG.stateOf(S,b);
+    if(st==='oculto'){h+='<div class="cx"><h3>Página '+b.n+' · ???</h3><small>'+hideHint(b)+'</small></div>';return}
+    h+='<div class="cx '+st+'"><h3>'+b.n+'. '+esc(b.name)+'</h3><small>'+(b.region?regionOf(b).name:'Fortaleza del Velo')+' · '+esc(b.dungeon)+'</small><p style="font-size:16px;margin-top:6px">La mentira: '+b.say+'</p>'+(st==='vencido'?'<p class="truthq">'+esc(b.truth)+'</p>':'<p class="muted" style="font-size:15px;margin-top:4px">La verdad aparece al vencerlo.</p>')+'</div>';
+  });
+  return h+'</div><button type="button" class="btn gold full" style="margin-top:12px" data-act="back">Volver</button>';
+}
+
 /* ---------- Novedades ---------- */
 var NEWS=null;
 fetch('/novedades.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(n){
@@ -1396,7 +1696,7 @@ function renderNews(){
 
 /* ---------- Router ---------- */
 var VIEW='hoy', HIST=[], escIv=0;
-var R={hoy:renderHoy,enfoque:renderEnfoque,magnar:renderMagnar,diario:renderDiario,escudos:renderEscudos,rey:renderRey,cuestionar:renderCuestionar,impulso:renderImpulso,desliz:renderDesliz,ayuda:renderAyuda,arbol:renderArbol,blasones:renderBlasones};
+var R={hoy:renderHoy,enfoque:renderEnfoque,magnar:renderMagnar,diario:renderDiario,escudos:renderEscudos,rey:renderRey,cuestionar:renderCuestionar,impulso:renderImpulso,desliz:renderDesliz,ayuda:renderAyuda,arbol:renderArbol,blasones:renderBlasones,gremio:renderGremio,region:renderRegion,mazmorra:renderMazmorra,codice:renderCodice};
 function render(){
   document.getElementById('view').innerHTML=R[VIEW]();
   if(VIEW==='enfoque')updateRing();
@@ -1435,7 +1735,7 @@ document.addEventListener('click',function(e){
     case 'quest':
       var q=S.quests.filter(function(x){return x.id===id})[0];if(!q)break;
       q.done=!q.done;
-      if(q.done){q.gotKm=1+(has('rey')?1:0);q.got=reward(q.xp+(has('paso')?2:0),q.gotKm,q.attr,'Misión cumplida');dayBonus()}
+      if(q.done){rpgQuest(q);q.gotKm=1+(has('rey')?1:0);q.got=reward(q.xp+(has('paso')?2:0),q.gotKm,q.attr,'Misión cumplida');dayBonus()}
       else{S.xp=Math.max(0,S.xp-(q.got||q.xp));S.km=Math.max(0,S.km-(q.gotKm||1));S.attrs[q.attr]=Math.max(0,(S.attrs[q.attr]||0)-1);save();renderHeader()}
       render();break;
     case 'del':S.quests=S.quests.filter(function(x){return x.id!==id});save();render();break;
@@ -1467,11 +1767,25 @@ document.addEventListener('click',function(e){
     case 'lvup-ok':closeLevelUp();break;
     case 'blason':showBl(id);break;
     case 'news-ok':if(NEWS){S.seenNews=NEWS.version;save()}rerender();break;
-    case 'pick':G={i:+b.getAttribute('data-i'),sel:null,fb:false};go('cuestionar');break;
+    case 'pick':var pb=RD.BOSSES.filter(function(x){return x.lie===+b.getAttribute('data-i')})[0];if(pb){M.id=pb.id;go('mazmorra')}break;
+    case 'rpg-open':M.id=id;go('mazmorra');break;
+    case 'rpg-news':var nw=S.rpg.inbox[+b.getAttribute('data-i')];S.rpg.inbox.splice(+b.getAttribute('data-i'),1);save();if(nw&&nw.id){M.id=nw.id;go('mazmorra')}else rerender();break;
+    case 'rpg-dismiss':S.rpg.inbox.splice(+b.getAttribute('data-i'),1);save();rerender();break;
+    case 'rpg-know':G={id:M.id,sel:null,fb:false};go('cuestionar');break;
+    case 'rpg-accept':
+      var ra=RPG.accept(S,M.id,today());
+      if(ra.ok){save();toast(ra.train?'Entrenamiento en marcha. No da XP: es para practicar.':'Desafío aceptado. Se cumple con lo que ya haces en la app.');rpgAfter();render()}
+      else if(ra.reason==='active')toast('Ya tienes un desafío en curso: '+esc(RPG.BY[ra.active].name)+'.');
+      break;
+    case 'rpg-pause':if(RPG.pause(S,M.id)){save();toast('Lo dejas para otro momento. No pierdes nada.');render()}break;
+    case 'rpg-claim':rpgClaim(id);break;
+    case 'rpg-tab':GR.tab=id;render();window.scrollTo(0,0);break;
+    case 'rpg-region':GR.region=id;go('region');break;
+    case 'rpg-weekly':var wx=RPG.payWeekly(S,id,today());if(wx){save();reward(wx,0,null,'Encargo semanal cumplido')}render();break;
+    case 'rpg-special':var sx=RPG.paySpecial(S,id);if(sx){save();reward(sx,0,null,'Encargo de '+ATTR[id].name+' cumplido')}render();break;
     case 'opt':G.sel=b.getAttribute('data-v');G.fb=false;render();break;
     case 'confirm':
-      if(G.sel==='truth'){S.lies[G.i]=true;save();G.fell=true;reward(50+(has('verdad')?25:0),0,'calma','Esa mentira cayó');HIST=HIST.filter(function(x){return x!=='cuestionar'});go('rey',true);
-        setTimeout(function(){var rs=document.getElementById('rey-spr'),all=liesFallen()>=4;if(rs)playOnce(rs,all?'defeated':'weak',all);G.fell=false},300)}
+      if(G.sel==='truth'){RPG.recognize(S,G.id,today());save();M.id=G.id;HIST=HIST.filter(function(x){return x!=='cuestionar'});go('mazmorra',true);toast('Reconociste la mentira. Ahora queda el desafío.')}
       else{G.fb=true;render()}
       break;
     case 'voice':I.voice++;render();break;
@@ -1495,7 +1809,7 @@ document.addEventListener('submit',function(e){
   if(e.target.id!=='add-form')return;e.preventDefault();
   var n=document.getElementById('add-name'),at=document.getElementById('add-attr'),name=(n.value||'').trim();
   if(!name){n.focus();return}
-  S.quests.push({id:uid(),name:name,attr:at.value,xp:10,done:false});save();render();
+  S.quests.push({id:uid(),name:name,attr:at.value,xp:10,done:false,c:today()});save();render();
   var nn=document.getElementById('add-name');if(nn)nn.focus();
 });
 document.addEventListener('input',function(e){if(e.target.id==='main-input'){S.main=e.target.value;save()}});
@@ -1511,6 +1825,8 @@ var start=location.hash.slice(1);
 go(R[start]&&start!=='cuestionar'?start:'hoy',true);
 document.getElementById('tut-sprite').innerHTML=spr('lumen','idle',60,{fps:6});
 setTimeout(checkBl,1200);
+if(RPG_BACK)setTimeout(function(){reward(20,0,null,'¡Volviste! Nada se perdió')},1600);
+setTimeout(function(){var rk=RPG.checkRank(S);if(rk.length){save();rk.forEach(function(r){BOXQ.push(function(){showRank(r)})});reward(100*rk.length,0,null,'Nuevo rango de aventurero');flushBox()}},1400);
 if(!S.tutorialV2)setTimeout(startTutorial,500); // se muestra una vez con el diseño nuevo
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   window.addEventListener('load',function(){
