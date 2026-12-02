@@ -137,7 +137,7 @@ Las 20 hojas son 4×4 de 1254×1254 en WebP con transparencia y están en `desig
 | 4 regiones | `region-<id>.webp` | `environments/regions/region-<id>.webp` | ~148×150 | locked, ambient, unlock, here |
 | Fortaleza del Velo | `fortaleza.webp` | `environments/regions/fortaleza.webp`, registrada como `mazmorra-rey` | 159×160 | sellada, abierta, presencia, liberada |
 | Rey Demonio final | `rey-final.webp` | `characters/rey-demonio/anim/rey-final.webp`, registrado como `jefe-rey` | 214×220 | idle, ataque, golpe, derrota |
-| 11 ecos (falta el del Señor del Mañana) | `eco-<id>.webp` | `bosses/<id>/eco-<id>.webp` (misma escala para todos) | ~98–138×81–120 | idle, acercarse, golpe, disolverse |
+| 12 ecos | `eco-<id>.webp` | `bosses/<id>/eco-<id>.webp` (misma escala para todos) | ~98–138×81–120 | idle, acercarse, golpe, disolverse |
 | Guardianes | `guardianes.webp` | `characters/guardianes/guardianes.webp` | 195×220 | foco (Orin), calma (Sael), cuerpo (Brann), vinculos (Mira) |
 | Objetos | `objetos-rpg.webp` | `objects/rpg/objetos-rpg.webp` | 160×160 | codice, portal, cofre, sello |
 | Efectos | `fx-rpg.webp` | `fx/fx-rpg.webp` | 153×160 | verdad, disipar, impacto, recompensa |

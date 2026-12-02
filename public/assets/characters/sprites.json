@@ -850,5 +850,17 @@
    "impacto",
    "recompensa"
   ]
+ },
+ "eco-manana": {
+  "src": "/assets/bosses/manana/eco-manana.webp",
+  "w": 131,
+  "h": 94,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "acercarse",
+   "golpe",
+   "disolverse"
+  ]
  }
 }

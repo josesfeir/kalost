@@ -25,7 +25,7 @@
 
 ## Pendiente
 
-- **Arte (fase 5):** ya tienen su hoja los 12 generales, los 16 blasones, las 12 mazmorras, las 4 regiones, la Fortaleza, el Rey final, 11 ecos, los guardianes, los objetos y los efectos (2 de diciembre). Falta el eco del Señor del Mañana. Para el resto, la app usa sustitutos:
+- **Arte (fase 5):** ya tienen su hoja los 12 generales, los 16 blasones, las 12 mazmorras, las 4 regiones, la Fortaleza, el Rey final, los 12 ecos, los guardianes, los objetos y los efectos (2 de diciembre). Para el resto, la app usa sustitutos:
   - el lugar del Claro, en lugar del exterior del gremio;
   - una letra en un medallón, en lugar del emblema de rango;
   - una inicial en un círculo, en lugar de los NPC.
