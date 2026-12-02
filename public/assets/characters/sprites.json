@@ -274,5 +274,149 @@
    "ygg",
    "magnar"
   ]
+ },
+ "jefe-susurrador": {
+  "src": "/assets/bosses/susurrador/jefe-susurrador.webp",
+  "w": 227,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
+ },
+ "jefe-hipnotizador": {
+  "src": "/assets/bosses/hipnotizador/jefe-hipnotizador.webp",
+  "w": 220,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
+ },
+ "jefe-devorador": {
+  "src": "/assets/bosses/devorador/jefe-devorador.webp",
+  "w": 244,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
+ },
+ "jefe-eterno": {
+  "src": "/assets/bosses/eterno/jefe-eterno.webp",
+  "w": 227,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
+ },
+ "jefe-manana": {
+  "src": "/assets/bosses/manana/jefe-manana.webp",
+  "w": 233,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
+ },
+ "jefe-perfeccionista": {
+  "src": "/assets/bosses/perfeccionista/jefe-perfeccionista.webp",
+  "w": 245,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
+ },
+ "jefe-espectro": {
+  "src": "/assets/bosses/espectro/jefe-espectro.webp",
+  "w": 217,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
+ },
+ "jefe-hidra": {
+  "src": "/assets/bosses/hidra/jefe-hidra.webp",
+  "w": 238,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
+ },
+ "jefe-carcelero": {
+  "src": "/assets/bosses/carcelero/jefe-carcelero.webp",
+  "w": 227,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
+ },
+ "jefe-titan": {
+  "src": "/assets/bosses/titan/jefe-titan.webp",
+  "w": 236,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
+ },
+ "jefe-cuervo": {
+  "src": "/assets/bosses/cuervo/jefe-cuervo.webp",
+  "w": 244,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
+ },
+ "jefe-espejo": {
+  "src": "/assets/bosses/espejo/jefe-espejo.webp",
+  "w": 200,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
  }
 }

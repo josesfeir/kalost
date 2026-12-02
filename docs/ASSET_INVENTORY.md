@@ -102,3 +102,14 @@ Las imágenes `img/iso_*.webp` se siguen usando, sin animar, en las mentiras blo
 - **Recorte.** Las 16 celdas de cada hoja se alinean por la punta inferior del escudo (ventana de 264×303 px), para que no salten al animarse, y se reducen al 70 % (185×212 px por celda). Como el resto de hojas, la reducción es suavizada.
 - **Salida.** `public/assets/objects/blasones/{camino,verdades,enfoque,calma,atributos,leyendas}.webp`; medidas en `public/assets/characters/sprites.json` (`blason-*`).
 - **Datos.** `S.blasones` (id → fecha) se añade a `kalost.v1` sin tocar lo anterior; si falta, se crea al abrir la app. Un blasón ganado no se pierde aunque se deshaga la misión.
+
+## Generales del Rey Demonio (expansión RPG)
+
+- **Origen.** Doce hojas 4×4 de 1254×1254 con transparencia, generadas con ChatGPT a partir de `docs/expansion/04-prompts-spritesheets.md` (prompts 1–12). Se guardan sin cambios en `design/sprites-src/jefe-<id>.png`.
+- **Filas.** `idle`, `ataque`, `golpe` y `derrota`, con 4 fotogramas cada una. La derrota termina en humo y chispas, y en la ventana de victoria se queda en el último fotograma.
+- **Recorte.** Cada hoja usa su propia caja común para las 16 celdas y se reduce a 220 px de alto: celdas de 200 a 245 px de ancho, WebP 0.92, entre 217 y 373 KB. Ninguna celda trae restos de la vecina (revisado a mano).
+- **Salida.** `public/assets/bosses/<id>/jefe-<id>.webp`; las medidas están en `public/assets/characters/sprites.json` (`jefe-*`).
+- **Uso.**
+  - Vivo: `idle` en las listas de contratos y en la mazmorra; `ataque` al reconocer la mentira.
+  - Vencido: el primer fotograma, apagado con un filtro.
+  - Victoria: `derrota` en la ventana al cobrar el contrato.

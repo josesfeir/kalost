@@ -25,8 +25,7 @@
 
 ## Pendiente
 
-- **Arte (fase 5):** mientras no llegue cada hoja, la app usa sustitutos:
-  - el sello del ojo con el color de la región, en lugar del retrato del general;
+- **Arte (fase 5):** los 12 generales ya tienen su hoja animada (2 de diciembre). Para el resto, la app usa sustitutos:
   - los lugares de Magnar ya existentes, en lugar de las mazmorras y regiones;
   - un escudo dibujado, en lugar de los blasones nuevos;
   - una letra en un medallón, en lugar del emblema de rango;
