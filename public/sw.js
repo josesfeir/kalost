@@ -1,7 +1,7 @@
 // Service worker de Kalost: permite abrir la app sin conexión y muestra los recordatorios.
 // La API y el perfil de iPhone nunca se guardan en caché.
-// v16: blasones de generales, regiones y epílogo.
-const CACHE = 'kalost-v16';
+// v17: escenarios animados de las 12 mazmorras.
+const CACHE = 'kalost-v17';
 const SHELL = ['/', '/index.html', '/rpg-data.js?v=1', '/rpg.js?v=1', '/manifest.webmanifest', '/icons/icon-64.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

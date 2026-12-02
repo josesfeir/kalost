@@ -466,5 +466,149 @@
    "regreso",
    "peregrino"
   ]
+ },
+ "mazmorra-susurrador": {
+  "src": "/assets/bosses/susurrador/mazmorra-susurrador.webp",
+  "w": 151,
+  "h": 146,
+  "cols": 4,
+  "rows": [
+   "sellada",
+   "abierta",
+   "presencia",
+   "liberada"
+  ]
+ },
+ "mazmorra-hipnotizador": {
+  "src": "/assets/bosses/hipnotizador/mazmorra-hipnotizador.webp",
+  "w": 149,
+  "h": 150,
+  "cols": 4,
+  "rows": [
+   "sellada",
+   "abierta",
+   "presencia",
+   "liberada"
+  ]
+ },
+ "mazmorra-devorador": {
+  "src": "/assets/bosses/devorador/mazmorra-devorador.webp",
+  "w": 152,
+  "h": 149,
+  "cols": 4,
+  "rows": [
+   "sellada",
+   "abierta",
+   "presencia",
+   "liberada"
+  ]
+ },
+ "mazmorra-eterno": {
+  "src": "/assets/bosses/eterno/mazmorra-eterno.webp",
+  "w": 154,
+  "h": 145,
+  "cols": 4,
+  "rows": [
+   "sellada",
+   "abierta",
+   "presencia",
+   "liberada"
+  ]
+ },
+ "mazmorra-manana": {
+  "src": "/assets/bosses/manana/mazmorra-manana.webp",
+  "w": 149,
+  "h": 160,
+  "cols": 4,
+  "rows": [
+   "sellada",
+   "abierta",
+   "presencia",
+   "liberada"
+  ]
+ },
+ "mazmorra-perfeccionista": {
+  "src": "/assets/bosses/perfeccionista/mazmorra-perfeccionista.webp",
+  "w": 149,
+  "h": 148,
+  "cols": 4,
+  "rows": [
+   "sellada",
+   "abierta",
+   "presencia",
+   "liberada"
+  ]
+ },
+ "mazmorra-espectro": {
+  "src": "/assets/bosses/espectro/mazmorra-espectro.webp",
+  "w": 146,
+  "h": 149,
+  "cols": 4,
+  "rows": [
+   "sellada",
+   "abierta",
+   "presencia",
+   "liberada"
+  ]
+ },
+ "mazmorra-hidra": {
+  "src": "/assets/bosses/hidra/mazmorra-hidra.webp",
+  "w": 153,
+  "h": 149,
+  "cols": 4,
+  "rows": [
+   "sellada",
+   "abierta",
+   "presencia",
+   "liberada"
+  ]
+ },
+ "mazmorra-carcelero": {
+  "src": "/assets/bosses/carcelero/mazmorra-carcelero.webp",
+  "w": 147,
+  "h": 152,
+  "cols": 4,
+  "rows": [
+   "sellada",
+   "abierta",
+   "presencia",
+   "liberada"
+  ]
+ },
+ "mazmorra-titan": {
+  "src": "/assets/bosses/titan/mazmorra-titan.webp",
+  "w": 144,
+  "h": 148,
+  "cols": 4,
+  "rows": [
+   "sellada",
+   "abierta",
+   "presencia",
+   "liberada"
+  ]
+ },
+ "mazmorra-cuervo": {
+  "src": "/assets/bosses/cuervo/mazmorra-cuervo.webp",
+  "w": 125,
+  "h": 158,
+  "cols": 4,
+  "rows": [
+   "sellada",
+   "abierta",
+   "presencia",
+   "liberada"
+  ]
+ },
+ "mazmorra-espejo": {
+  "src": "/assets/bosses/espejo/mazmorra-espejo.webp",
+  "w": 145,
+  "h": 153,
+  "cols": 4,
+  "rows": [
+   "sellada",
+   "abierta",
+   "presencia",
+   "liberada"
+  ]
  }
 }

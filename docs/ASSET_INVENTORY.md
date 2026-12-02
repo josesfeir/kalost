@@ -119,3 +119,11 @@ Las imágenes `img/iso_*.webp` se siguen usando, sin animar, en las mentiras blo
 - **Origen.** Cuatro hojas 4×4 de 1254×1254 hechas con ChatGPT a partir de los prompts 13–16, guardadas sin cambios en `design/sprites-src/escudo-7-generales-a.png` … `escudo-10-epilogo.png`.
 - **Recorte.** Igual que los 24 primeros: alineadas por la punta, celdas de 185×212 y WebP 0.9. Además, los píxeles con opacidad menor de 150 se vuelven transparentes para quitar el borde rojizo semitransparente que traían.
 - **Salida.** `public/assets/objects/blasones/{generales-a,generales-b,regiones,epilogo}.webp`, registradas en `sprites.json` como `blason-*`.
+
+## Mazmorras de los generales
+
+- **Origen.** Doce hojas 4×4 de 1254×1254 con transparencia, hechas a partir de los prompts 17–28 y guardadas sin cambios en `design/sprites-src/mazmorra-<id>.png`.
+- **Filas.** `sellada`, `abierta`, `presencia` (ojos en la entrada) y `liberada` (luz turquesa).
+- **Recorte.** Las 12 comparten la misma escala, así que guardan su tamaño relativo. Celdas de unos 125–154 × 145–160 px (como los lugares de Magnar), en WebP 0.85, entre 117 y 152 KB cada una.
+- **Salida.** `public/assets/bosses/<id>/mazmorra-<id>.webp`, registradas como `mazmorra-*` en `sprites.json`.
+- **Uso.** En la vista de cada mazmorra: `abierta` si el general está avistado o reconocido, `presencia` durante el desafío, `liberada` cuando está vencido y `sellada` si aún no se ha avistado.
