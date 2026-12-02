@@ -6,7 +6,7 @@
   "assets": [
     {
       "id": "brasa-idle",
-      "path": "/assets/characters/brasa-errante/sprites/brasa-idle.png",
+      "path": "/assets/characters/brasa-errante/sprites/brasa-idle.webp",
       "type": "sprite",
       "width": 69,
       "height": 75,
@@ -26,7 +26,7 @@
     },
     {
       "id": "brasa-neutral",
-      "path": "/assets/characters/brasa-errante/sprites/brasa-neutral.png",
+      "path": "/assets/characters/brasa-errante/sprites/brasa-neutral.webp",
       "type": "sprite",
       "width": 49,
       "height": 57,
@@ -46,7 +46,7 @@
     },
     {
       "id": "brasa-happy",
-      "path": "/assets/characters/brasa-errante/sprites/brasa-happy.png",
+      "path": "/assets/characters/brasa-errante/sprites/brasa-happy.webp",
       "type": "sprite",
       "width": 49,
       "height": 57,
@@ -66,7 +66,7 @@
     },
     {
       "id": "brasa-calm",
-      "path": "/assets/characters/brasa-errante/sprites/brasa-calm.png",
+      "path": "/assets/characters/brasa-errante/sprites/brasa-calm.webp",
       "type": "sprite",
       "width": 51,
       "height": 58,
@@ -86,7 +86,7 @@
     },
     {
       "id": "brasa-sleep",
-      "path": "/assets/characters/brasa-errante/sprites/brasa-sleep.png",
+      "path": "/assets/characters/brasa-errante/sprites/brasa-sleep.webp",
       "type": "sprite",
       "width": 54,
       "height": 64,
@@ -106,7 +106,7 @@
     },
     {
       "id": "brasa-eat",
-      "path": "/assets/characters/brasa-errante/sprites/brasa-eat.png",
+      "path": "/assets/characters/brasa-errante/sprites/brasa-eat.webp",
       "type": "sprite",
       "width": 51,
       "height": 58,
@@ -126,7 +126,7 @@
     },
     {
       "id": "lumen-idle",
-      "path": "/assets/characters/lumen/sprites/lumen-idle.png",
+      "path": "/assets/characters/lumen/sprites/lumen-idle.webp",
       "type": "sprite",
       "width": 37,
       "height": 35,
@@ -146,7 +146,7 @@
     },
     {
       "id": "hero-portrait",
-      "path": "/assets/characters/hero/portraits/hero-portrait.png",
+      "path": "/assets/characters/hero/portraits/hero-portrait.webp",
       "type": "sprite",
       "width": 112,
       "height": 166,
@@ -166,7 +166,7 @@
     },
     {
       "id": "nav-hoy",
-      "path": "/assets/icons/navigation/nav-hoy.png",
+      "path": "/assets/icons/navigation/nav-hoy.webp",
       "type": "icon",
       "width": 41,
       "height": 35,
@@ -186,7 +186,7 @@
     },
     {
       "id": "nav-enfoque",
-      "path": "/assets/icons/navigation/nav-enfoque.png",
+      "path": "/assets/icons/navigation/nav-enfoque.webp",
       "type": "icon",
       "width": 34,
       "height": 33,
@@ -206,7 +206,7 @@
     },
     {
       "id": "nav-magnar",
-      "path": "/assets/icons/navigation/nav-magnar.png",
+      "path": "/assets/icons/navigation/nav-magnar.webp",
       "type": "icon",
       "width": 36,
       "height": 35,
@@ -226,7 +226,7 @@
     },
     {
       "id": "nav-diario",
-      "path": "/assets/icons/navigation/nav-diario.png",
+      "path": "/assets/icons/navigation/nav-diario.webp",
       "type": "icon",
       "width": 36,
       "height": 31,
@@ -246,7 +246,7 @@
     },
     {
       "id": "nav-escudos",
-      "path": "/assets/icons/navigation/nav-escudos.png",
+      "path": "/assets/icons/navigation/nav-escudos.webp",
       "type": "icon",
       "width": 31,
       "height": 34,
@@ -266,7 +266,7 @@
     },
     {
       "id": "icon-gear",
-      "path": "/assets/icons/actions/icon-gear.png",
+      "path": "/assets/icons/actions/icon-gear.webp",
       "type": "icon",
       "width": 32,
       "height": 31,
@@ -286,7 +286,7 @@
     },
     {
       "id": "icon-bolt",
-      "path": "/assets/icons/actions/icon-bolt.png",
+      "path": "/assets/icons/actions/icon-bolt.webp",
       "type": "icon",
       "width": 26,
       "height": 36,
@@ -306,7 +306,7 @@
     },
     {
       "id": "icon-dumbbell",
-      "path": "/assets/icons/actions/icon-dumbbell.png",
+      "path": "/assets/icons/actions/icon-dumbbell.webp",
       "type": "icon",
       "width": 39,
       "height": 22,
@@ -326,7 +326,7 @@
     },
     {
       "id": "icon-mountain",
-      "path": "/assets/icons/actions/icon-mountain.png",
+      "path": "/assets/icons/actions/icon-mountain.webp",
       "type": "icon",
       "width": 42,
       "height": 33,
@@ -346,7 +346,7 @@
     },
     {
       "id": "icon-trophy",
-      "path": "/assets/icons/actions/icon-trophy.png",
+      "path": "/assets/icons/actions/icon-trophy.webp",
       "type": "icon",
       "width": 38,
       "height": 36,
@@ -366,7 +366,7 @@
     },
     {
       "id": "potion-red",
-      "path": "/assets/objects/rewards/potion-red.png",
+      "path": "/assets/objects/rewards/potion-red.webp",
       "type": "sprite",
       "width": 34,
       "height": 44,
@@ -386,7 +386,7 @@
     },
     {
       "id": "potion-blue",
-      "path": "/assets/objects/rewards/potion-blue.png",
+      "path": "/assets/objects/rewards/potion-blue.webp",
       "type": "sprite",
       "width": 33,
       "height": 44,
@@ -406,7 +406,7 @@
     },
     {
       "id": "potion-teal",
-      "path": "/assets/objects/rewards/potion-teal.png",
+      "path": "/assets/objects/rewards/potion-teal.webp",
       "type": "sprite",
       "width": 33,
       "height": 43,
@@ -426,7 +426,7 @@
     },
     {
       "id": "coin",
-      "path": "/assets/objects/rewards/coin.png",
+      "path": "/assets/objects/rewards/coin.webp",
       "type": "sprite",
       "width": 38,
       "height": 39,
@@ -446,7 +446,7 @@
     },
     {
       "id": "gem",
-      "path": "/assets/objects/rewards/gem.png",
+      "path": "/assets/objects/rewards/gem.webp",
       "type": "sprite",
       "width": 32,
       "height": 47,
@@ -466,7 +466,7 @@
     },
     {
       "id": "key",
-      "path": "/assets/objects/rewards/key.png",
+      "path": "/assets/objects/rewards/key.webp",
       "type": "sprite",
       "width": 35,
       "height": 41,
@@ -486,7 +486,7 @@
     },
     {
       "id": "chest",
-      "path": "/assets/objects/rewards/chest.png",
+      "path": "/assets/objects/rewards/chest.webp",
       "type": "sprite",
       "width": 46,
       "height": 44,
@@ -506,7 +506,7 @@
     },
     {
       "id": "bosque-de-bruma",
-      "path": "/assets/environments/magnar/landmarks/bosque-de-bruma.png",
+      "path": "/assets/environments/magnar/landmarks/bosque-de-bruma.webp",
       "type": "background",
       "width": 140,
       "height": 85,
@@ -526,7 +526,7 @@
     },
     {
       "id": "lago-quieto",
-      "path": "/assets/environments/magnar/landmarks/lago-quieto.png",
+      "path": "/assets/environments/magnar/landmarks/lago-quieto.webp",
       "type": "background",
       "width": 135,
       "height": 85,
@@ -546,7 +546,7 @@
     },
     {
       "id": "ruinas-antiguas",
-      "path": "/assets/environments/magnar/landmarks/ruinas-antiguas.png",
+      "path": "/assets/environments/magnar/landmarks/ruinas-antiguas.webp",
       "type": "background",
       "width": 140,
       "height": 85,
@@ -566,7 +566,7 @@
     },
     {
       "id": "puente-de-piedra",
-      "path": "/assets/environments/magnar/landmarks/puente-de-piedra.png",
+      "path": "/assets/environments/magnar/landmarks/puente-de-piedra.webp",
       "type": "background",
       "width": 140,
       "height": 85,
@@ -586,7 +586,7 @@
     },
     {
       "id": "campamento",
-      "path": "/assets/environments/magnar/landmarks/campamento.png",
+      "path": "/assets/environments/magnar/landmarks/campamento.webp",
       "type": "background",
       "width": 135,
       "height": 85,
@@ -606,7 +606,7 @@
     },
     {
       "id": "torre-de-magnar",
-      "path": "/assets/environments/magnar/landmarks/torre-de-magnar.png",
+      "path": "/assets/environments/magnar/landmarks/torre-de-magnar.webp",
       "type": "background",
       "width": 140,
       "height": 85,

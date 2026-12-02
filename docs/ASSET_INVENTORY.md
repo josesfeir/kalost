@@ -2,7 +2,7 @@
 
 Generado con `node scripts/extract-assets.js` y validado con `node scripts/validate-assets.js`
 (versión Node del validador; `scripts/validate_assets.py` se conserva, pero requiere Python y Pillow).
-Vista previa: `docs/asset-contact-sheet.png`, con cada recurso a 2x sobre el fondo oscuro de la app, un fondo claro y un fondo magenta para detectar halos.
+Vista previa: `docs/asset-contact-sheet.webp`, con cada recurso a 2x sobre el fondo oscuro de la app, un fondo claro y un fondo magenta para detectar halos.
 
 ## Calidad de las referencias
 - Las 21 láminas son ilustraciones generadas por IA con apariencia de pixel art. No tienen una cuadrícula exacta: un "píxel" mide entre 2 y 4 px reales y los bordes están suavizados.
@@ -78,12 +78,12 @@ Hojas de sprites de 4×4 creadas por el usuario con ChatGPT. Los originales est�
 | lumen | idle, talk, happy, point | Tutorial (habla mientras escribe) |
 | brasa (Pequeño Monstruo) | hungry, agitated, calming, sleep | Impulso (la fila cambia con la fuerza) y pantalla «Se durmió» |
 | rey | idle, talk, weak, defeated | Rey Demonio (según las mentiras caídas) y Cuestionar (talk) |
-| yggdrasil (v2, con la cruz al estar completo; la v1 queda en `design/sprites-src/yggdrasil-v1.png`) | grow, sway, fruits, runes | Árbol de habilidades (crece con las habilidades; al tocarlo, brillan las runas) |
+| yggdrasil (v2, con la cruz al estar completo; la v1 queda en `design/sprites-src/yggdrasil-v1.webp`) | grow, sway, fruits, runes | Árbol de habilidades (crece con las habilidades; al tocarlo, brillan las runas) |
 
 `design/sprites-src/kalost-evolucion.webp` es la lámina de evolución. Se guarda solo como referencia; la app no la usa.
 
 ### Lugares de Magnar (2026-11-16)
-Las hojas originales están en `design/sprites-src/lugar-*.png` y `campamento.png`, y los recortes en `public/assets/environments/magnar/anim/`.
+Las hojas originales están en `design/sprites-src/lugar-*.webp` y `campamento.webp`, y los recortes en `public/assets/environments/magnar/anim/`.
 - **Fondo.** El Claro y el Lago traían una bruma blanca semitransparente de fondo. Se quitó con un relleno desde los píxeles transparentes que avanza por los píxeles blanquecinos.
 - **Escala.** Los seis lugares comparten la misma escala, con celdas de unos 150 px.
 
@@ -97,7 +97,7 @@ Las imágenes `img/iso_*.webp` se siguen usando, sin animar, en las mentiras blo
 
 ## Blasones (escudos de logros)
 
-- **Origen.** Seis hojas 4×4 de 1254×1254 creadas con ChatGPT, guardadas sin cambios en `design/sprites-src/escudo-1-camino.png` … `escudo-6-leyendas.png`.
+- **Origen.** Seis hojas 4×4 de 1254×1254 creadas con ChatGPT, guardadas sin cambios en `design/sprites-src/escudo-1-camino.webp` … `escudo-6-leyendas.webp`.
 - **Estructura.** Un blasón por fila y un estado por columna: bloqueado, rompiéndose, ganado y brillando. En la app, `data-frame` 0 a 3.
 - **Recorte.** Las 16 celdas de cada hoja se alinean por la punta inferior del escudo (ventana de 264×303 px), para que no salten al animarse, y se reducen al 70 % (185×212 px por celda). Como el resto de hojas, la reducción es suavizada.
 - **Salida.** `public/assets/objects/blasones/{camino,verdades,enfoque,calma,atributos,leyendas}.webp`; medidas en `public/assets/characters/sprites.json` (`blason-*`).
@@ -105,7 +105,7 @@ Las imágenes `img/iso_*.webp` se siguen usando, sin animar, en las mentiras blo
 
 ## Generales del Rey Demonio (expansión RPG)
 
-- **Origen.** Doce hojas 4×4 de 1254×1254 con transparencia, generadas con ChatGPT a partir de `docs/expansion/04-prompts-spritesheets.md` (prompts 1–12). Se guardan sin cambios en `design/sprites-src/jefe-<id>.png`.
+- **Origen.** Doce hojas 4×4 de 1254×1254 con transparencia, generadas con ChatGPT a partir de `docs/expansion/04-prompts-spritesheets.md` (prompts 1–12). Se guardan sin cambios en `design/sprites-src/jefe-<id>.webp`.
 - **Filas.** `idle`, `ataque`, `golpe` y `derrota`, con 4 fotogramas cada una. La derrota termina en humo y chispas, y en la ventana de victoria se queda en el último fotograma.
 - **Recorte.** Cada hoja usa su propia caja común para las 16 celdas y se reduce a 220 px de alto: celdas de 200 a 245 px de ancho, WebP 0.92, entre 217 y 373 KB. Ninguna celda trae restos de la vecina (revisado a mano).
 - **Salida.** `public/assets/bosses/<id>/jefe-<id>.webp`; las medidas están en `public/assets/characters/sprites.json` (`jefe-*`).
@@ -116,13 +116,13 @@ Las imágenes `img/iso_*.webp` se siguen usando, sin animar, en las mentiras blo
 
 ## Blasones de la expansión (generales, regiones y epílogo)
 
-- **Origen.** Cuatro hojas 4×4 de 1254×1254 hechas con ChatGPT a partir de los prompts 13–16, guardadas sin cambios en `design/sprites-src/escudo-7-generales-a.png` … `escudo-10-epilogo.png`.
+- **Origen.** Cuatro hojas 4×4 de 1254×1254 hechas con ChatGPT a partir de los prompts 13–16, guardadas sin cambios en `design/sprites-src/escudo-7-generales-a.webp` … `escudo-10-epilogo.webp`.
 - **Recorte.** Igual que los 24 primeros: alineadas por la punta, celdas de 185×212 y WebP 0.9. Además, los píxeles con opacidad menor de 150 se vuelven transparentes para quitar el borde rojizo semitransparente que traían.
 - **Salida.** `public/assets/objects/blasones/{generales-a,generales-b,regiones,epilogo}.webp`, registradas en `sprites.json` como `blason-*`.
 
 ## Mazmorras de los generales
 
-- **Origen.** Doce hojas 4×4 de 1254×1254 con transparencia, hechas a partir de los prompts 17–28 y guardadas sin cambios en `design/sprites-src/mazmorra-<id>.png`.
+- **Origen.** Doce hojas 4×4 de 1254×1254 con transparencia, hechas a partir de los prompts 17–28 y guardadas sin cambios en `design/sprites-src/mazmorra-<id>.webp`.
 - **Filas.** `sellada`, `abierta`, `presencia` (ojos en la entrada) y `liberada` (luz turquesa).
 - **Recorte.** Las 12 comparten la misma escala, así que guardan su tamaño relativo. Celdas de unos 125–154 × 145–160 px (como los lugares de Magnar), en WebP 0.85, entre 117 y 152 KB cada una.
 - **Salida.** `public/assets/bosses/<id>/mazmorra-<id>.webp`, registradas como `mazmorra-*` en `sprites.json`.

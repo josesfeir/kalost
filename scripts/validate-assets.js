@@ -46,10 +46,16 @@ for (const it of assets) {
   const h = crypto.createHash('sha1').update(buf).digest('hex');
   if (refHashes.has(h)) errors.push(`${id}: es la referencia completa ${refHashes.get(h)}`);
   let img;
-  try { img = PNG.decode(buf); } catch (e) { errors.push(`${id}: no se pudo leer como PNG (${e.message})`); continue; }
+  if (file.endsWith('.webp')) {
+    // WebP: se leen el tamaño y el indicador de transparencia de la cabecera (no hay decodificador sin dependencias).
+    try { img = webpInfo(buf); } catch (e) { errors.push(`${id}: no se pudo leer como WebP (${e.message})`); continue; }
+    if (it.transparentBackground && !img.alpha) errors.push(`${id}: se esperaba WebP con transparencia`);
+  } else {
+    try { img = PNG.decode(buf); } catch (e) { errors.push(`${id}: no se pudo leer como PNG (${e.message})`); continue; }
+  }
   if (REF_SIZES.has(`${img.width}x${img.height}`)) errors.push(`${id}: tiene el tamaño de una lámina de referencia completa`);
   if (it.width !== img.width || it.height !== img.height) errors.push(`${id}: manifest ${it.width}x${it.height} != archivo ${img.width}x${img.height}`);
-  if (it.transparentBackground) {
+  if (it.transparentBackground && img.data) {
     if (img.sourceColorType !== 6) errors.push(`${id}: se esperaba PNG RGBA (tipo de color 6)`);
     let transparent = 0;
     for (let i = 3; i < img.data.length; i += 4) if (img.data[i] === 0) transparent++;
@@ -64,6 +70,16 @@ for (const it of assets) {
     if (!it.extractionNotes && !it.notes) errors.push(`${id}: animación sin notas de origen`);
   }
   if (it.extractionMethod === 'manual_reconstruction' && !it.notes) warnings.push(`${id}: reconstrucción manual sin notas`);
+}
+
+// Cabecera WebP: VP8X (extendido, con alfa), VP8L (sin pérdida) o VP8 (con pérdida, sin alfa).
+function webpInfo(b) {
+  if (b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') throw new Error('no es WebP');
+  const kind = b.toString('ascii', 12, 16);
+  if (kind === 'VP8X') return { width: 1 + b.readUIntLE(24, 3), height: 1 + b.readUIntLE(27, 3), alpha: !!(b[20] & 0x10) };
+  if (kind === 'VP8L') { const v = b.readUInt32LE(21); return { width: 1 + (v & 0x3fff), height: 1 + ((v >> 14) & 0x3fff), alpha: !!((v >> 28) & 1) }; }
+  if (kind === 'VP8 ') return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff, alpha: false };
+  throw new Error('formato WebP desconocido ' + kind);
 }
 
 for (const m of warnings) console.log('[WARN]', m);

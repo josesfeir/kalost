@@ -13,7 +13,7 @@ La precisión la pone la etapa siguiente.
 **Procedimiento por etapas (el mismo que ya usamos con éxito):**
 1. **Una hoja por chat**, con las referencias indicadas adjuntas.
 2. **El primer general primero.** Cuando esté bien, adjúntalo como referencia de escala en los otros 11, para que todos parezcan del mismo juego.
-3. **Guárdala** como PNG con el nombre indicado y mándamela. La herramienta de recorte:
+3. **Guárdala** en WebP con el nombre indicado y mándamela (si ChatGPT la entrega en PNG, también sirve: yo la paso a WebP). La herramienta de recorte:
    - quita el fondo (también el verde #00FF00 y la bruma blanca);
    - alinea las 16 celdas a una caja común (o por la base);
    - reduce a la celda final y exporta WebP.
@@ -51,13 +51,13 @@ Mientras falte arte, la app muestra el sprite de la mazmorra o la silueta del ge
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `jefe-susurrador.png` |
-| Adjuntar | `design/sprites-src/rey-demonio.png` y `design/sprites-src/kalost-6.png` |
+| Archivo para guardar | `jefe-susurrador.webp` |
+| Adjuntar | `design/sprites-src/rey-demonio.webp` y `design/sprites-src/kalost-6.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | idle (bucle), ataque (una vez), golpe (una vez), derrota (una vez, se queda en el último fotograma) |
 | Dirección | Cuerpo en 3/4 mirando hacia la izquierda (hacia donde está Kalost); igual en las 16 celdas |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/susurrador/jefe-susurrador.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/susurrador/jefe-susurrador.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: General 1: El Susurrador (Bosque de la Calma).
@@ -87,13 +87,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `jefe-hipnotizador.png` |
-| Adjuntar | `design/sprites-src/rey-demonio.png`, `design/sprites-src/kalost-6.png` y la hoja de `jefe-susurrador.png` ya terminada (para la escala) |
+| Archivo para guardar | `jefe-hipnotizador.webp` |
+| Adjuntar | `design/sprites-src/rey-demonio.webp`, `design/sprites-src/kalost-6.webp` y la hoja de `jefe-susurrador.webp` ya terminada (para la escala) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | idle (bucle), ataque (una vez), golpe (una vez), derrota (una vez, se queda en el último fotograma) |
 | Dirección | Cuerpo en 3/4 mirando hacia la izquierda (hacia donde está Kalost); igual en las 16 celdas |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/hipnotizador/jefe-hipnotizador.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/hipnotizador/jefe-hipnotizador.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: General 2: El Hipnotizador (Reino del Foco).
@@ -123,13 +123,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `jefe-devorador.png` |
-| Adjuntar | `design/sprites-src/rey-demonio.png`, `design/sprites-src/kalost-6.png` y la hoja de `jefe-susurrador.png` ya terminada (para la escala) |
+| Archivo para guardar | `jefe-devorador.webp` |
+| Adjuntar | `design/sprites-src/rey-demonio.webp`, `design/sprites-src/kalost-6.webp` y la hoja de `jefe-susurrador.webp` ya terminada (para la escala) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | idle (bucle), ataque (una vez), golpe (una vez), derrota (una vez, se queda en el último fotograma) |
 | Dirección | Cuerpo en 3/4 mirando hacia la izquierda (hacia donde está Kalost); igual en las 16 celdas |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/devorador/jefe-devorador.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/devorador/jefe-devorador.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: General 3: El Devorador de Recompensas (Cumbres del Cuerpo).
@@ -159,13 +159,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `jefe-eterno.png` |
-| Adjuntar | `design/sprites-src/rey-demonio.png`, `design/sprites-src/kalost-6.png` y la hoja de `jefe-susurrador.png` ya terminada (para la escala) |
+| Archivo para guardar | `jefe-eterno.webp` |
+| Adjuntar | `design/sprites-src/rey-demonio.webp`, `design/sprites-src/kalost-6.webp` y la hoja de `jefe-susurrador.webp` ya terminada (para la escala) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | idle (bucle), ataque (una vez), golpe (una vez), derrota (una vez, se queda en el último fotograma) |
 | Dirección | Cuerpo en 3/4 mirando hacia la izquierda (hacia donde está Kalost); igual en las 16 celdas |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/eterno/jefe-eterno.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/eterno/jefe-eterno.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: General 4: El Eterno (Ciudad de los Vínculos).
@@ -195,13 +195,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `jefe-manana.png` |
-| Adjuntar | `design/sprites-src/rey-demonio.png`, `design/sprites-src/kalost-6.png` y la hoja de `jefe-susurrador.png` ya terminada (para la escala) |
+| Archivo para guardar | `jefe-manana.webp` |
+| Adjuntar | `design/sprites-src/rey-demonio.webp`, `design/sprites-src/kalost-6.webp` y la hoja de `jefe-susurrador.webp` ya terminada (para la escala) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | idle (bucle), ataque (una vez), golpe (una vez), derrota (una vez, se queda en el último fotograma) |
 | Dirección | Cuerpo en 3/4 mirando hacia la izquierda (hacia donde está Kalost); igual en las 16 celdas |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/manana/jefe-manana.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/manana/jefe-manana.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: General 5: El Señor del Mañana (Reino del Foco).
@@ -231,13 +231,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `jefe-perfeccionista.png` |
-| Adjuntar | `design/sprites-src/rey-demonio.png`, `design/sprites-src/kalost-6.png` y la hoja de `jefe-susurrador.png` ya terminada (para la escala) |
+| Archivo para guardar | `jefe-perfeccionista.webp` |
+| Adjuntar | `design/sprites-src/rey-demonio.webp`, `design/sprites-src/kalost-6.webp` y la hoja de `jefe-susurrador.webp` ya terminada (para la escala) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | idle (bucle), ataque (una vez), golpe (una vez), derrota (una vez, se queda en el último fotograma) |
 | Dirección | Cuerpo en 3/4 mirando hacia la izquierda (hacia donde está Kalost); igual en las 16 celdas |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/perfeccionista/jefe-perfeccionista.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/perfeccionista/jefe-perfeccionista.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: General 6: El Perfeccionista (Reino del Foco).
@@ -267,13 +267,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `jefe-espectro.png` |
-| Adjuntar | `design/sprites-src/rey-demonio.png`, `design/sprites-src/kalost-6.png` y la hoja de `jefe-susurrador.png` ya terminada (para la escala) |
+| Archivo para guardar | `jefe-espectro.webp` |
+| Adjuntar | `design/sprites-src/rey-demonio.webp`, `design/sprites-src/kalost-6.webp` y la hoja de `jefe-susurrador.webp` ya terminada (para la escala) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | idle (bucle), ataque (una vez), golpe (una vez), derrota (una vez, se queda en el último fotograma) |
 | Dirección | Cuerpo en 3/4 mirando hacia la izquierda (hacia donde está Kalost); igual en las 16 celdas |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/espectro/jefe-espectro.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/espectro/jefe-espectro.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: General 7: El Espectro de la Desesperanza (Bosque de la Calma).
@@ -303,13 +303,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `jefe-hidra.png` |
-| Adjuntar | `design/sprites-src/rey-demonio.png`, `design/sprites-src/kalost-6.png` y la hoja de `jefe-susurrador.png` ya terminada (para la escala) |
+| Archivo para guardar | `jefe-hidra.webp` |
+| Adjuntar | `design/sprites-src/rey-demonio.webp`, `design/sprites-src/kalost-6.webp` y la hoja de `jefe-susurrador.webp` ya terminada (para la escala) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | idle (bucle), ataque (una vez), golpe (una vez), derrota (una vez, se queda en el último fotograma) |
 | Dirección | Cuerpo en 3/4 mirando hacia la izquierda (hacia donde está Kalost); igual en las 16 celdas |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/hidra/jefe-hidra.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/hidra/jefe-hidra.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: General 8: La Hidra del Exceso (Bosque de la Calma).
@@ -339,13 +339,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `jefe-carcelero.png` |
-| Adjuntar | `design/sprites-src/rey-demonio.png`, `design/sprites-src/kalost-6.png` y la hoja de `jefe-susurrador.png` ya terminada (para la escala) |
+| Archivo para guardar | `jefe-carcelero.webp` |
+| Adjuntar | `design/sprites-src/rey-demonio.webp`, `design/sprites-src/kalost-6.webp` y la hoja de `jefe-susurrador.webp` ya terminada (para la escala) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | idle (bucle), ataque (una vez), golpe (una vez), derrota (una vez, se queda en el último fotograma) |
 | Dirección | Cuerpo en 3/4 mirando hacia la izquierda (hacia donde está Kalost); igual en las 16 celdas |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/carcelero/jefe-carcelero.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/carcelero/jefe-carcelero.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: General 9: El Carcelero (Cumbres del Cuerpo).
@@ -375,13 +375,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `jefe-titan.png` |
-| Adjuntar | `design/sprites-src/rey-demonio.png`, `design/sprites-src/kalost-6.png` y la hoja de `jefe-susurrador.png` ya terminada (para la escala) |
+| Archivo para guardar | `jefe-titan.webp` |
+| Adjuntar | `design/sprites-src/rey-demonio.webp`, `design/sprites-src/kalost-6.webp` y la hoja de `jefe-susurrador.webp` ya terminada (para la escala) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | idle (bucle), ataque (una vez), golpe (una vez), derrota (una vez, se queda en el último fotograma) |
 | Dirección | Cuerpo en 3/4 mirando hacia la izquierda (hacia donde está Kalost); igual en las 16 celdas |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/titan/jefe-titan.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/titan/jefe-titan.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: General 10: El Titán de la Inercia (Cumbres del Cuerpo).
@@ -411,13 +411,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `jefe-cuervo.png` |
-| Adjuntar | `design/sprites-src/rey-demonio.png`, `design/sprites-src/kalost-6.png` y la hoja de `jefe-susurrador.png` ya terminada (para la escala) |
+| Archivo para guardar | `jefe-cuervo.webp` |
+| Adjuntar | `design/sprites-src/rey-demonio.webp`, `design/sprites-src/kalost-6.webp` y la hoja de `jefe-susurrador.webp` ya terminada (para la escala) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | idle (bucle), ataque (una vez), golpe (una vez), derrota (una vez, se queda en el último fotograma) |
 | Dirección | Cuerpo en 3/4 mirando hacia la izquierda (hacia donde está Kalost); igual en las 16 celdas |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/cuervo/jefe-cuervo.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/cuervo/jefe-cuervo.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: General 11: El Cuervo de la Comparación (Ciudad de los Vínculos).
@@ -447,13 +447,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `jefe-espejo.png` |
-| Adjuntar | `design/sprites-src/rey-demonio.png`, `design/sprites-src/kalost-6.png` y la hoja de `jefe-susurrador.png` ya terminada (para la escala) |
+| Archivo para guardar | `jefe-espejo.webp` |
+| Adjuntar | `design/sprites-src/rey-demonio.webp`, `design/sprites-src/kalost-6.webp` y la hoja de `jefe-susurrador.webp` ya terminada (para la escala) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | idle (bucle), ataque (una vez), golpe (una vez), derrota (una vez, se queda en el último fotograma) |
 | Dirección | Cuerpo en 3/4 mirando hacia la izquierda (hacia donde está Kalost); igual en las 16 celdas |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/espejo/jefe-espejo.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/espejo/jefe-espejo.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: General 12: El Espejo (Ciudad de los Vínculos).
@@ -485,11 +485,11 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `blasones-generales-a.png` |
-| Adjuntar | `design/sprites-src/escudo-1-camino.png` y `design/sprites-src/escudo-6-leyendas.png` |
+| Archivo para guardar | `blasones-generales-a.webp` |
+| Adjuntar | `design/sprites-src/escudo-1-camino.webp` y `design/sprites-src/escudo-6-leyendas.webp` |
 | Celda final tras recorte | 185 × 212 px (igual que los 24 blasones actuales) |
 | Animaciones | columnas = estados (bloqueado → rompiéndose → ganado → brillando) |
-| Exportación | PNG → WebP 0.9 en `public/assets/objects/blasones/generales-a.webp` |
+| Exportación | WebP original → WebP final 0.9 en `public/assets/objects/blasones/generales-a.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Blasones de generales A.
@@ -521,11 +521,11 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `blasones-generales-b.png` |
-| Adjuntar | `design/sprites-src/escudo-1-camino.png` y `design/sprites-src/escudo-6-leyendas.png` |
+| Archivo para guardar | `blasones-generales-b.webp` |
+| Adjuntar | `design/sprites-src/escudo-1-camino.webp` y `design/sprites-src/escudo-6-leyendas.webp` |
 | Celda final tras recorte | 185 × 212 px (igual que los 24 blasones actuales) |
 | Animaciones | columnas = estados (bloqueado → rompiéndose → ganado → brillando) |
-| Exportación | PNG → WebP 0.9 en `public/assets/objects/blasones/generales-b.webp` |
+| Exportación | WebP original → WebP final 0.9 en `public/assets/objects/blasones/generales-b.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Blasones de generales B.
@@ -557,11 +557,11 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `blasones-regiones.png` |
-| Adjuntar | `design/sprites-src/escudo-1-camino.png` y `design/sprites-src/escudo-6-leyendas.png` |
+| Archivo para guardar | `blasones-regiones.webp` |
+| Adjuntar | `design/sprites-src/escudo-1-camino.webp` y `design/sprites-src/escudo-6-leyendas.webp` |
 | Celda final tras recorte | 185 × 212 px (igual que los 24 blasones actuales) |
 | Animaciones | columnas = estados (bloqueado → rompiéndose → ganado → brillando) |
-| Exportación | PNG → WebP 0.9 en `public/assets/objects/blasones/regiones.webp` |
+| Exportación | WebP original → WebP final 0.9 en `public/assets/objects/blasones/regiones.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Blasones de las regiones.
@@ -593,11 +593,11 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `blasones-epilogo.png` |
-| Adjuntar | `design/sprites-src/escudo-1-camino.png` y `design/sprites-src/escudo-6-leyendas.png` |
+| Archivo para guardar | `blasones-epilogo.webp` |
+| Adjuntar | `design/sprites-src/escudo-1-camino.webp` y `design/sprites-src/escudo-6-leyendas.webp` |
 | Celda final tras recorte | 185 × 212 px (igual que los 24 blasones actuales) |
 | Animaciones | columnas = estados (bloqueado → rompiéndose → ganado → brillando) |
-| Exportación | PNG → WebP 0.9 en `public/assets/objects/blasones/epilogo.webp` |
+| Exportación | WebP original → WebP final 0.9 en `public/assets/objects/blasones/epilogo.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Blasones del epílogo.
@@ -631,13 +631,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `mazmorra-susurrador.png` |
-| Adjuntar | `design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `mazmorra-susurrador.webp` |
+| Adjuntar | `design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | sellada, abierta, presencia (bucles) y liberada (bucle) |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/bosses/susurrador/mazmorra-susurrador.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/bosses/susurrador/mazmorra-susurrador.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Mazmorra: La Gruta de los Murmullos.
@@ -667,13 +667,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `mazmorra-hipnotizador.png` |
-| Adjuntar | `design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `mazmorra-hipnotizador.webp` |
+| Adjuntar | `design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | sellada, abierta, presencia (bucles) y liberada (bucle) |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/bosses/hipnotizador/mazmorra-hipnotizador.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/bosses/hipnotizador/mazmorra-hipnotizador.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Mazmorra: El Teatro de las Espirales.
@@ -703,13 +703,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `mazmorra-devorador.png` |
-| Adjuntar | `design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `mazmorra-devorador.webp` |
+| Adjuntar | `design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | sellada, abierta, presencia (bucles) y liberada (bucle) |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/bosses/devorador/mazmorra-devorador.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/bosses/devorador/mazmorra-devorador.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Mazmorra: La Despensa Sin Fondo.
@@ -739,13 +739,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `mazmorra-eterno.png` |
-| Adjuntar | `design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `mazmorra-eterno.webp` |
+| Adjuntar | `design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | sellada, abierta, presencia (bucles) y liberada (bucle) |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/bosses/eterno/mazmorra-eterno.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/bosses/eterno/mazmorra-eterno.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Mazmorra: El Círculo Sin Salida.
@@ -775,13 +775,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `mazmorra-manana.png` |
-| Adjuntar | `design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `mazmorra-manana.webp` |
+| Adjuntar | `design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | sellada, abierta, presencia (bucles) y liberada (bucle) |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/bosses/manana/mazmorra-manana.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/bosses/manana/mazmorra-manana.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Mazmorra: El Palacio del Reloj Parado.
@@ -811,13 +811,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `mazmorra-perfeccionista.png` |
-| Adjuntar | `design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `mazmorra-perfeccionista.webp` |
+| Adjuntar | `design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | sellada, abierta, presencia (bucles) y liberada (bucle) |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/bosses/perfeccionista/mazmorra-perfeccionista.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/bosses/perfeccionista/mazmorra-perfeccionista.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Mazmorra: El Taller de las Obras Inacabadas.
@@ -847,13 +847,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `mazmorra-espectro.png` |
-| Adjuntar | `design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `mazmorra-espectro.webp` |
+| Adjuntar | `design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | sellada, abierta, presencia (bucles) y liberada (bucle) |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/bosses/espectro/mazmorra-espectro.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/bosses/espectro/mazmorra-espectro.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Mazmorra: El Pantano del Ocaso.
@@ -883,13 +883,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `mazmorra-hidra.png` |
-| Adjuntar | `design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `mazmorra-hidra.webp` |
+| Adjuntar | `design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | sellada, abierta, presencia (bucles) y liberada (bucle) |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/bosses/hidra/mazmorra-hidra.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/bosses/hidra/mazmorra-hidra.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Mazmorra: El Lago de las Mil Tareas.
@@ -919,13 +919,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `mazmorra-carcelero.png` |
-| Adjuntar | `design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `mazmorra-carcelero.webp` |
+| Adjuntar | `design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | sellada, abierta, presencia (bucles) y liberada (bucle) |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/bosses/carcelero/mazmorra-carcelero.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/bosses/carcelero/mazmorra-carcelero.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Mazmorra: La Prisión de las Horas.
@@ -955,13 +955,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `mazmorra-titan.png` |
-| Adjuntar | `design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `mazmorra-titan.webp` |
+| Adjuntar | `design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | sellada, abierta, presencia (bucles) y liberada (bucle) |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/bosses/titan/mazmorra-titan.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/bosses/titan/mazmorra-titan.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Mazmorra: La Cantera Dormida.
@@ -991,13 +991,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `mazmorra-cuervo.png` |
-| Adjuntar | `design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `mazmorra-cuervo.webp` |
+| Adjuntar | `design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | sellada, abierta, presencia (bucles) y liberada (bucle) |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/bosses/cuervo/mazmorra-cuervo.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/bosses/cuervo/mazmorra-cuervo.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Mazmorra: La Torre de los Espejos Ajenos.
@@ -1027,13 +1027,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `mazmorra-espejo.png` |
-| Adjuntar | `design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `mazmorra-espejo.webp` |
+| Adjuntar | `design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | sellada, abierta, presencia (bucles) y liberada (bucle) |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/bosses/espejo/mazmorra-espejo.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/bosses/espejo/mazmorra-espejo.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Mazmorra: La Sala del Reflejo.
@@ -1065,13 +1065,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `region-foco.png` |
-| Adjuntar | `design/sprites-src/lugar-2-aldea.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `region-foco.webp` |
+| Adjuntar | `design/sprites-src/lugar-2-aldea.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | bloqueada, ambiente, desbloqueo (una vez), liberada |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/environments/regions/region-foco.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/environments/regions/region-foco.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Región: Reino del Foco.
@@ -1101,13 +1101,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `region-calma.png` |
-| Adjuntar | `design/sprites-src/lugar-2-aldea.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `region-calma.webp` |
+| Adjuntar | `design/sprites-src/lugar-2-aldea.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | bloqueada, ambiente, desbloqueo (una vez), liberada |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/environments/regions/region-calma.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/environments/regions/region-calma.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Región: Bosque de la Calma.
@@ -1137,13 +1137,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `region-cuerpo.png` |
-| Adjuntar | `design/sprites-src/lugar-2-aldea.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `region-cuerpo.webp` |
+| Adjuntar | `design/sprites-src/lugar-2-aldea.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | bloqueada, ambiente, desbloqueo (una vez), liberada |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/environments/regions/region-cuerpo.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/environments/regions/region-cuerpo.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Región: Cumbres del Cuerpo.
@@ -1173,13 +1173,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `region-vinculos.png` |
-| Adjuntar | `design/sprites-src/lugar-2-aldea.png` y `design/sprites-src/lugar-6-torre.png` |
+| Archivo para guardar | `region-vinculos.webp` |
+| Adjuntar | `design/sprites-src/lugar-2-aldea.webp` y `design/sprites-src/lugar-6-torre.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | bloqueada, ambiente, desbloqueo (una vez), liberada |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/environments/regions/region-vinculos.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/environments/regions/region-vinculos.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Región: Ciudad de los Vínculos.
@@ -1211,13 +1211,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `rey-final.png` |
-| Adjuntar | `design/sprites-src/rey-demonio.png` (obligatorio) y `design/sprites-src/kalost-6.png` |
+| Archivo para guardar | `rey-final.webp` |
+| Adjuntar | `design/sprites-src/rey-demonio.webp` (obligatorio) y `design/sprites-src/kalost-6.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | idle, ataque, golpe, derrota |
 | Dirección | De frente, ligeramente en 3/4 hacia la izquierda |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/characters/rey-demonio/anim/rey-final.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/characters/rey-demonio/anim/rey-final.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: El Rey Demonio, forma final (de pie).
@@ -1247,13 +1247,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `fortaleza.png` |
-| Adjuntar | `design/sprites-src/lugar-6-torre.png` y `design/sprites-src/rey-demonio.png` |
+| Archivo para guardar | `fortaleza.webp` |
+| Adjuntar | `design/sprites-src/lugar-6-torre.webp` y `design/sprites-src/rey-demonio.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | sellada, abierta, presencia, liberada |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.85) en `public/assets/environments/regions/fortaleza.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.85) en `public/assets/environments/regions/fortaleza.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: La Fortaleza del Velo.
@@ -1285,13 +1285,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `eco-susurrador.png` |
-| Adjuntar | la hoja terminada `jefe-susurrador.png` y `design/sprites-src/pequeno-monstruo.png` (para la escala de criatura pequeña) |
+| Archivo para guardar | `eco-susurrador.webp` |
+| Adjuntar | la hoja terminada `jefe-susurrador.webp` y `design/sprites-src/pequeno-monstruo.webp` (para la escala de criatura pequeña) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 120 px de alto |
 | Animaciones | idle (bucle), acercarse (bucle), golpe (una vez), disolverse (una vez) |
 | Dirección | De frente, ligeramente en 3/4 hacia la izquierda |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/susurrador/eco-susurrador.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/susurrador/eco-susurrador.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Ecos de El Susurrador: Murmullos.
@@ -1321,13 +1321,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `eco-hipnotizador.png` |
-| Adjuntar | la hoja terminada `jefe-hipnotizador.png` y `design/sprites-src/pequeno-monstruo.png` (para la escala de criatura pequeña) |
+| Archivo para guardar | `eco-hipnotizador.webp` |
+| Adjuntar | la hoja terminada `jefe-hipnotizador.webp` y `design/sprites-src/pequeno-monstruo.webp` (para la escala de criatura pequeña) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 120 px de alto |
 | Animaciones | idle (bucle), acercarse (bucle), golpe (una vez), disolverse (una vez) |
 | Dirección | De frente, ligeramente en 3/4 hacia la izquierda |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/hipnotizador/eco-hipnotizador.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/hipnotizador/eco-hipnotizador.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Ecos de El Hipnotizador: Destellos.
@@ -1357,13 +1357,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `eco-devorador.png` |
-| Adjuntar | la hoja terminada `jefe-devorador.png` y `design/sprites-src/pequeno-monstruo.png` (para la escala de criatura pequeña) |
+| Archivo para guardar | `eco-devorador.webp` |
+| Adjuntar | la hoja terminada `jefe-devorador.webp` y `design/sprites-src/pequeno-monstruo.webp` (para la escala de criatura pequeña) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 120 px de alto |
 | Animaciones | idle (bucle), acercarse (bucle), golpe (una vez), disolverse (una vez) |
 | Dirección | De frente, ligeramente en 3/4 hacia la izquierda |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/devorador/eco-devorador.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/devorador/eco-devorador.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Ecos de El Devorador de Recompensas: Golosos.
@@ -1393,13 +1393,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `eco-eterno.png` |
-| Adjuntar | la hoja terminada `jefe-eterno.png` y `design/sprites-src/pequeno-monstruo.png` (para la escala de criatura pequeña) |
+| Archivo para guardar | `eco-eterno.webp` |
+| Adjuntar | la hoja terminada `jefe-eterno.webp` y `design/sprites-src/pequeno-monstruo.webp` (para la escala de criatura pequeña) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 120 px de alto |
 | Animaciones | idle (bucle), acercarse (bucle), golpe (una vez), disolverse (una vez) |
 | Dirección | De frente, ligeramente en 3/4 hacia la izquierda |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/eterno/eco-eterno.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/eterno/eco-eterno.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Ecos de El Eterno: Eslabones.
@@ -1429,13 +1429,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `eco-manana.png` |
-| Adjuntar | la hoja terminada `jefe-manana.png` y `design/sprites-src/pequeno-monstruo.png` (para la escala de criatura pequeña) |
+| Archivo para guardar | `eco-manana.webp` |
+| Adjuntar | la hoja terminada `jefe-manana.webp` y `design/sprites-src/pequeno-monstruo.webp` (para la escala de criatura pequeña) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 120 px de alto |
 | Animaciones | idle (bucle), acercarse (bucle), golpe (una vez), disolverse (una vez) |
 | Dirección | De frente, ligeramente en 3/4 hacia la izquierda |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/manana/eco-manana.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/manana/eco-manana.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Ecos de El Señor del Mañana: Postergadores.
@@ -1465,13 +1465,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `eco-perfeccionista.png` |
-| Adjuntar | la hoja terminada `jefe-perfeccionista.png` y `design/sprites-src/pequeno-monstruo.png` (para la escala de criatura pequeña) |
+| Archivo para guardar | `eco-perfeccionista.webp` |
+| Adjuntar | la hoja terminada `jefe-perfeccionista.webp` y `design/sprites-src/pequeno-monstruo.webp` (para la escala de criatura pequeña) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 120 px de alto |
 | Animaciones | idle (bucle), acercarse (bucle), golpe (una vez), disolverse (una vez) |
 | Dirección | De frente, ligeramente en 3/4 hacia la izquierda |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/perfeccionista/eco-perfeccionista.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/perfeccionista/eco-perfeccionista.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Ecos de El Perfeccionista: Borradores.
@@ -1501,13 +1501,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `eco-espectro.png` |
-| Adjuntar | la hoja terminada `jefe-espectro.png` y `design/sprites-src/pequeno-monstruo.png` (para la escala de criatura pequeña) |
+| Archivo para guardar | `eco-espectro.webp` |
+| Adjuntar | la hoja terminada `jefe-espectro.webp` y `design/sprites-src/pequeno-monstruo.webp` (para la escala de criatura pequeña) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 120 px de alto |
 | Animaciones | idle (bucle), acercarse (bucle), golpe (una vez), disolverse (una vez) |
 | Dirección | De frente, ligeramente en 3/4 hacia la izquierda |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/espectro/eco-espectro.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/espectro/eco-espectro.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Ecos de El Espectro de la Desesperanza: Gotas grises.
@@ -1537,13 +1537,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `eco-hidra.png` |
-| Adjuntar | la hoja terminada `jefe-hidra.png` y `design/sprites-src/pequeno-monstruo.png` (para la escala de criatura pequeña) |
+| Archivo para guardar | `eco-hidra.webp` |
+| Adjuntar | la hoja terminada `jefe-hidra.webp` y `design/sprites-src/pequeno-monstruo.webp` (para la escala de criatura pequeña) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 120 px de alto |
 | Animaciones | idle (bucle), acercarse (bucle), golpe (una vez), disolverse (una vez) |
 | Dirección | De frente, ligeramente en 3/4 hacia la izquierda |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/hidra/eco-hidra.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/hidra/eco-hidra.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Ecos de La Hidra del Exceso: Cabecitas.
@@ -1573,13 +1573,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `eco-carcelero.png` |
-| Adjuntar | la hoja terminada `jefe-carcelero.png` y `design/sprites-src/pequeno-monstruo.png` (para la escala de criatura pequeña) |
+| Archivo para guardar | `eco-carcelero.webp` |
+| Adjuntar | la hoja terminada `jefe-carcelero.webp` y `design/sprites-src/pequeno-monstruo.webp` (para la escala de criatura pequeña) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 120 px de alto |
 | Animaciones | idle (bucle), acercarse (bucle), golpe (una vez), disolverse (una vez) |
 | Dirección | De frente, ligeramente en 3/4 hacia la izquierda |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/carcelero/eco-carcelero.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/carcelero/eco-carcelero.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Ecos de El Carcelero: Grilletes vivientes.
@@ -1609,13 +1609,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `eco-titan.png` |
-| Adjuntar | la hoja terminada `jefe-titan.png` y `design/sprites-src/pequeno-monstruo.png` (para la escala de criatura pequeña) |
+| Archivo para guardar | `eco-titan.webp` |
+| Adjuntar | la hoja terminada `jefe-titan.webp` y `design/sprites-src/pequeno-monstruo.webp` (para la escala de criatura pequeña) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 120 px de alto |
 | Animaciones | idle (bucle), acercarse (bucle), golpe (una vez), disolverse (una vez) |
 | Dirección | De frente, ligeramente en 3/4 hacia la izquierda |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/titan/eco-titan.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/titan/eco-titan.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Ecos de El Titán de la Inercia: Piedras somnolientas.
@@ -1645,13 +1645,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `eco-cuervo.png` |
-| Adjuntar | la hoja terminada `jefe-cuervo.png` y `design/sprites-src/pequeno-monstruo.png` (para la escala de criatura pequeña) |
+| Archivo para guardar | `eco-cuervo.webp` |
+| Adjuntar | la hoja terminada `jefe-cuervo.webp` y `design/sprites-src/pequeno-monstruo.webp` (para la escala de criatura pequeña) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 120 px de alto |
 | Animaciones | idle (bucle), acercarse (bucle), golpe (una vez), disolverse (una vez) |
 | Dirección | De frente, ligeramente en 3/4 hacia la izquierda |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/cuervo/eco-cuervo.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/cuervo/eco-cuervo.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Ecos de El Cuervo de la Comparación: Ojos ajenos.
@@ -1681,13 +1681,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `eco-espejo.png` |
-| Adjuntar | la hoja terminada `jefe-espejo.png` y `design/sprites-src/pequeno-monstruo.png` (para la escala de criatura pequeña) |
+| Archivo para guardar | `eco-espejo.webp` |
+| Adjuntar | la hoja terminada `jefe-espejo.webp` y `design/sprites-src/pequeno-monstruo.webp` (para la escala de criatura pequeña) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 120 px de alto |
 | Animaciones | idle (bucle), acercarse (bucle), golpe (una vez), disolverse (una vez) |
 | Dirección | De frente, ligeramente en 3/4 hacia la izquierda |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/bosses/espejo/eco-espejo.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/bosses/espejo/eco-espejo.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Ecos de El Espejo: Reflejos.
@@ -1719,13 +1719,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `guardianes.png` |
-| Adjuntar | `design/sprites-src/lumen.png` y `design/sprites-src/kalost-1.webp` |
+| Archivo para guardar | `guardianes.webp` |
+| Adjuntar | `design/sprites-src/lumen.webp` y `design/sprites-src/kalost-1.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | una fila por personaje: 2 fotogramas de reposo + 2 hablando, en bucle |
 | Dirección | En 3/4 mirando hacia la derecha (hacia el usuario y Kalost) |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/characters/guardianes/guardianes.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/characters/guardianes/guardianes.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Guardianes de las regiones (NPC).
@@ -1755,13 +1755,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `objetos-rpg.png` |
-| Adjuntar | `design/sprites-src/escudo-1-camino.png` y `design/sprites-src/campamento.png` |
+| Archivo para guardar | `objetos-rpg.webp` |
+| Adjuntar | `design/sprites-src/escudo-1-camino.webp` y `design/sprites-src/campamento.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | una fila por objeto, cada una se reproduce una vez |
 | Dirección | De frente, ligeramente desde arriba |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/objects/rpg/objetos-rpg.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/objects/rpg/objetos-rpg.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Objetos interactivos y coleccionables.
@@ -1791,13 +1791,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `fx-rpg.png` |
-| Adjuntar | `design/sprites-src/kalost-6.png` (para el estilo de los destellos) |
+| Archivo para guardar | `fx-rpg.webp` |
+| Adjuntar | `design/sprites-src/kalost-6.webp` (para el estilo de los destellos) |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | una fila por efecto, cada una se reproduce una vez |
 | Dirección | Centrado; el corte de luz va de abajo a la izquierda hacia arriba a la derecha |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/fx/fx-rpg.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/fx/fx-rpg.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Efectos visuales de combate y recompensa.
@@ -1829,13 +1829,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `gremio-exterior.png` |
-| Adjuntar | `design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-2-aldea.png` |
+| Archivo para guardar | `gremio-exterior.webp` |
+| Adjuntar | `design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-2-aldea.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | ambiente, aviso, por cobrar, rango nuevo (bucles) |
 | Dirección | Vista isométrica, la misma de los lugares de Magnar |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.88) en `public/assets/environments/magnar/anim/gremio.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.88) en `public/assets/environments/magnar/anim/gremio.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Exterior del Gremio de Aventureros (Claro del Despertar).
@@ -1865,12 +1865,12 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `gremio-interior.png` |
-| Adjuntar | `design/sprites-src/banner-hoy.png` |
+| Archivo para guardar | `gremio-interior.webp` |
+| Adjuntar | `design/sprites-src/banner-hoy.webp` |
 | Hoja | 3:2 (1536 × 1024), 2 × 2 = 4 fotogramas |
 | Fotograma final tras recorte | ≈ 764 × 393 px; se muestra a 852 px de ancho como los banners actuales, con fundido entre fotogramas |
 | Animación | Bucle de 4 fotogramas con fundido (como el banner de Hoy) |
-| Exportación | PNG → WebP 0.88 en `public/img/gremio-interior.webp` (el primer fotograma también se guarda como imagen fija) |
+| Exportación | WebP original → WebP final 0.88 en `public/img/gremio-interior.webp` (el primer fotograma también se guarda como imagen fija) |
 
 ```text
 Crea UNA hoja de animación en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Interior del Gremio de Aventureros (vestíbulo).
@@ -1896,12 +1896,12 @@ PROHIBIDO: texto, letras, números, carteles legibles, firmas o marcas de agua; 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `gremio-recepcion.png` |
-| Adjuntar | `design/sprites-src/banner-hoy.png` |
+| Archivo para guardar | `gremio-recepcion.webp` |
+| Adjuntar | `design/sprites-src/banner-hoy.webp` |
 | Hoja | 3:2 (1536 × 1024), 2 × 2 = 4 fotogramas |
 | Fotograma final tras recorte | ≈ 764 × 393 px; se muestra a 852 px de ancho como los banners actuales, con fundido entre fotogramas |
 | Animación | Bucle de 4 fotogramas con fundido (como el banner de Hoy) |
-| Exportación | PNG → WebP 0.88 en `public/img/gremio-recepcion.webp` (el primer fotograma también se guarda como imagen fija) |
+| Exportación | WebP original → WebP final 0.88 en `public/img/gremio-recepcion.webp` (el primer fotograma también se guarda como imagen fija) |
 
 ```text
 Crea UNA hoja de animación en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Recepción y mostrador del gremio.
@@ -1927,12 +1927,12 @@ PROHIBIDO: texto, letras, números, carteles legibles, firmas o marcas de agua; 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `gremio-tablero.png` |
-| Adjuntar | `design/sprites-src/banner-hoy.png` |
+| Archivo para guardar | `gremio-tablero.webp` |
+| Adjuntar | `design/sprites-src/banner-hoy.webp` |
 | Hoja | 3:2 (1536 × 1024), 2 × 2 = 4 fotogramas |
 | Fotograma final tras recorte | ≈ 764 × 393 px; se muestra a 852 px de ancho como los banners actuales, con fundido entre fotogramas |
 | Animación | Bucle de 4 fotogramas con fundido (como el banner de Hoy) |
-| Exportación | PNG → WebP 0.88 en `public/img/gremio-tablero.webp` (el primer fotograma también se guarda como imagen fija) |
+| Exportación | WebP original → WebP final 0.88 en `public/img/gremio-tablero.webp` (el primer fotograma también se guarda como imagen fija) |
 
 ```text
 Crea UNA hoja de animación en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Tablero de misiones del gremio.
@@ -1958,12 +1958,12 @@ PROHIBIDO: texto, letras, números, carteles legibles, firmas o marcas de agua; 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `gremio-sala.png` |
-| Adjuntar | `design/sprites-src/banner-hoy.png` |
+| Archivo para guardar | `gremio-sala.webp` |
+| Adjuntar | `design/sprites-src/banner-hoy.webp` |
 | Hoja | 3:2 (1536 × 1024), 2 × 2 = 4 fotogramas |
 | Fotograma final tras recorte | ≈ 764 × 393 px; se muestra a 852 px de ancho como los banners actuales, con fundido entre fotogramas |
 | Animación | Bucle de 4 fotogramas con fundido (como el banner de Hoy) |
-| Exportación | PNG → WebP 0.88 en `public/img/gremio-sala.webp` (el primer fotograma también se guarda como imagen fija) |
+| Exportación | WebP original → WebP final 0.88 en `public/img/gremio-sala.webp` (el primer fotograma también se guarda como imagen fija) |
 
 ```text
 Crea UNA hoja de animación en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Sala de recompensas del gremio.
@@ -1989,12 +1989,12 @@ PROHIBIDO: texto, letras, números, carteles legibles, firmas o marcas de agua; 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `gremio-archivo.png` |
-| Adjuntar | `design/sprites-src/banner-hoy.png` |
+| Archivo para guardar | `gremio-archivo.webp` |
+| Adjuntar | `design/sprites-src/banner-hoy.webp` |
 | Hoja | 3:2 (1536 × 1024), 2 × 2 = 4 fotogramas |
 | Fotograma final tras recorte | ≈ 764 × 393 px; se muestra a 852 px de ancho como los banners actuales, con fundido entre fotogramas |
 | Animación | Bucle de 4 fotogramas con fundido (como el banner de Hoy) |
-| Exportación | PNG → WebP 0.88 en `public/img/gremio-archivo.webp` (el primer fotograma también se guarda como imagen fija) |
+| Exportación | WebP original → WebP final 0.88 en `public/img/gremio-archivo.webp` (el primer fotograma también se guarda como imagen fija) |
 
 ```text
 Crea UNA hoja de animación en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Archivo de expediciones del gremio.
@@ -2020,11 +2020,11 @@ PROHIBIDO: texto, letras, números, carteles legibles, firmas o marcas de agua; 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `rangos-1.png` |
-| Adjuntar | `design/sprites-src/escudo-6-leyendas.png` y `design/sprites-src/escudo-5-atributos.png` |
+| Archivo para guardar | `rangos-1.webp` |
+| Adjuntar | `design/sprites-src/escudo-6-leyendas.webp` y `design/sprites-src/escudo-5-atributos.webp` |
 | Celda final tras recorte | ≈ 185 × 212 px, alineado por la base, como los blasones |
 | Animaciones | columnas = estados (bloqueado → rompiéndose → ganado → brillando) |
-| Exportación | PNG → WebP 0.9 en `public/assets/objects/rangos/rangos-1.webp` |
+| Exportación | WebP original → WebP final 0.9 en `public/assets/objects/rangos/rangos-1.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Emblemas de rango E, D, C y B.
@@ -2056,11 +2056,11 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `rangos-2.png` |
-| Adjuntar | `design/sprites-src/escudo-6-leyendas.png` y `design/sprites-src/escudo-5-atributos.png` |
+| Archivo para guardar | `rangos-2.webp` |
+| Adjuntar | `design/sprites-src/escudo-6-leyendas.webp` y `design/sprites-src/escudo-5-atributos.webp` |
 | Celda final tras recorte | ≈ 185 × 212 px, alineado por la base, como los blasones |
 | Animaciones | columnas = estados (bloqueado → rompiéndose → ganado → brillando) |
-| Exportación | PNG → WebP 0.9 en `public/assets/objects/rangos/rangos-2.webp` |
+| Exportación | WebP original → WebP final 0.9 en `public/assets/objects/rangos/rangos-2.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Emblemas de rango A y S, sello del gremio e insignia de contrato.
@@ -2092,13 +2092,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `gremio-personal.png` |
-| Adjuntar | `design/sprites-src/lumen.png` y `design/sprites-src/kalost-1.webp` |
+| Archivo para guardar | `gremio-personal.webp` |
+| Adjuntar | `design/sprites-src/lumen.webp` y `design/sprites-src/kalost-1.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | una fila por personaje: 2 fotogramas de reposo + 2 hablando, en bucle |
 | Dirección | En 3/4 mirando hacia la derecha (hacia el usuario) |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/characters/gremio/personal.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/characters/gremio/personal.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Personal del gremio (NPC principales).
@@ -2128,13 +2128,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `gremio-aventureros.png` |
-| Adjuntar | `design/sprites-src/kalost-1.webp` y la hoja terminada `gremio-personal.png` |
+| Archivo para guardar | `gremio-aventureros.webp` |
+| Adjuntar | `design/sprites-src/kalost-1.webp` y la hoja terminada `gremio-personal.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 220 px de alto |
 | Animaciones | una fila por personaje: 2 fotogramas de reposo + 2 de saludo, en bucle |
 | Dirección | En 3/4 mirando hacia la derecha |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/characters/gremio/aventureros.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/characters/gremio/aventureros.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Aventureros secundarios del gremio.
@@ -2164,13 +2164,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `gremio-objetos.png` |
-| Adjuntar | `design/sprites-src/escudo-1-camino.png` y `design/sprites-src/campamento.png` |
+| Archivo para guardar | `gremio-objetos.webp` |
+| Adjuntar | `design/sprites-src/escudo-1-camino.webp` y `design/sprites-src/campamento.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | una fila por objeto, cada una se reproduce una vez |
 | Dirección | De frente, ligeramente desde arriba |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/objects/gremio/objetos.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/objects/gremio/objetos.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Objetos interactivos del gremio.
@@ -2200,13 +2200,13 @@ PROHIBIDO: texto, letras, números, firmas o marcas de agua; tablero de cuadros 
 
 | Dato | Valor |
 |---|---|
-| Archivo para guardar | `gremio-decoracion.png` |
-| Adjuntar | `design/sprites-src/campamento.png` |
+| Archivo para guardar | `gremio-decoracion.webp` |
+| Adjuntar | `design/sprites-src/campamento.webp` |
 | Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |
 | Celda final tras recorte | ≈ 160 px de alto |
 | Animaciones | una fila por objeto, cada una en bucle |
 | Dirección | De frente, ligeramente desde arriba |
-| Exportación | PNG de ChatGPT → recorte y WebP (calidad 0.92) en `public/assets/objects/gremio/decoracion.webp` |
+| Exportación | WebP original → recorte y WebP final (calidad 0.92) en `public/assets/objects/gremio/decoracion.webp` |
 
 ```text
 Crea UNA spritesheet en pixel art para mi juego RPG "Kalost" (reino de Magnar). Recurso: Decoración animada del gremio.

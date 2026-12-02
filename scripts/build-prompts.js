@@ -27,13 +27,13 @@ function sheet(o) {
   ].filter(Boolean).join('\n\n');
   return `### ${n}. ${o.title}\n\n` +
     `| Dato | Valor |\n|---|---|\n` +
-    `| Archivo para guardar | \`${o.file}.png\` |\n` +
+    `| Archivo para guardar | \`${o.file}.webp\` |\n` +
     `| Adjuntar | ${o.attach} |\n` +
     `| Hoja | 1:1, 4 × 4 = 16 fotogramas (≈ 313 px por celda en bruto) |\n` +
     `| Celda final tras recorte | ${o.cell} |\n` +
     `| Animaciones | ${o.anims} |\n` +
     `| Dirección | ${o.dir} |\n` +
-    `| Exportación | PNG de ChatGPT → recorte y WebP (calidad ${o.q || '0.92'}) en \`${o.out}\` |\n\n` +
+    `| Exportación | WebP original → recorte y WebP final (calidad ${o.q || '0.92'}) en \`${o.out}\` |\n\n` +
     '```text\n' + txt + '\n```\n';
 }
 
@@ -80,7 +80,7 @@ const BOSSES = [
 const bossSecs = BOSSES.map(([id, name, region, acc, desc, attack], i) => sheet({
   title: `General ${i + 1}: ${name} (${region})`,
   file: `jefe-${id}`, out: `public/assets/bosses/${id}/jefe-${id}.webp`,
-  attach: i === 0 ? '`design/sprites-src/rey-demonio.png` y `design/sprites-src/kalost-6.png`' : '`design/sprites-src/rey-demonio.png`, `design/sprites-src/kalost-6.png` y la hoja de `jefe-susurrador.png` ya terminada (para la escala)',
+  attach: i === 0 ? '`design/sprites-src/rey-demonio.webp` y `design/sprites-src/kalost-6.webp`' : '`design/sprites-src/rey-demonio.webp`, `design/sprites-src/kalost-6.webp` y la hoja de `jefe-susurrador.webp` ya terminada (para la escala)',
   cell: '≈ 220 px de alto', anims: 'idle (bucle), ataque (una vez), golpe (una vez), derrota (una vez, se queda en el último fotograma)',
   dir: 'Cuerpo en 3/4 mirando hacia la izquierda (hacia donde está Kalost); igual en las 16 celdas',
   acc, ref: REF_BOSS, desc,
@@ -111,7 +111,7 @@ const ECOS = [
 const ecoSecs = ECOS.map(([id, name, acc, desc]) => sheet({
   title: `Ecos de ${BOSSES.find(b => b[0] === id)[1]}: ${name}`,
   file: `eco-${id}`, out: `public/assets/bosses/${id}/eco-${id}.webp`,
-  attach: `la hoja terminada \`jefe-${id}.png\` y \`design/sprites-src/pequeno-monstruo.png\` (para la escala de criatura pequeña)`,
+  attach: `la hoja terminada \`jefe-${id}.webp\` y \`design/sprites-src/pequeno-monstruo.webp\` (para la escala de criatura pequeña)`,
   cell: '≈ 120 px de alto', anims: 'idle (bucle), acercarse (bucle), golpe (una vez), disolverse (una vez)',
   dir: 'De frente, ligeramente en 3/4 hacia la izquierda',
   acc, ref: 'REFERENCIAS ADJUNTAS: el general al que sirve esta criatura y una criatura pequeña ya existente; copia su estilo, su contorno y su paleta. Esta criatura es mucho más pequeña y menos amenazante que su general: un esbirro casi simpático.',
@@ -144,7 +144,7 @@ const DUNG = [
 const dungSecs = DUNG.map(([id, name, acc, desc]) => sheet({
   title: `Mazmorra: ${name}`,
   file: `mazmorra-${id}`, out: `public/assets/bosses/${id}/mazmorra-${id}.webp`, q: '0.85',
-  attach: '`design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-6-torre.png`',
+  attach: '`design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-6-torre.webp`',
   cell: '≈ 160 px de alto', anims: 'sellada, abierta, presencia (bucles) y liberada (bucle)',
   dir: 'Vista isométrica, la misma de los lugares de Magnar',
   acc, ref: REF_PLACE, desc,
@@ -167,7 +167,7 @@ const REGS = [
 const regSecs = REGS.map(([id, name, acc, desc]) => sheet({
   title: `Región: ${name}`,
   file: `region-${id}`, out: `public/assets/environments/regions/region-${id}.webp`, q: '0.85',
-  attach: '`design/sprites-src/lugar-2-aldea.png` y `design/sprites-src/lugar-6-torre.png`',
+  attach: '`design/sprites-src/lugar-2-aldea.webp` y `design/sprites-src/lugar-6-torre.webp`',
   cell: '≈ 160 px de alto', anims: 'bloqueada, ambiente, desbloqueo (una vez), liberada',
   dir: 'Vista isométrica, la misma de los lugares de Magnar',
   acc, ref: REF_PLACE + ' Esta región es un poco más grande y rica en detalles que un lugar normal, pero cabe en la misma celda.', desc,
@@ -184,7 +184,7 @@ const regSecs = REGS.map(([id, name, acc, desc]) => sheet({
 const finalSecs = [
   sheet({
     title: 'El Rey Demonio, forma final (de pie)', file: 'rey-final', out: 'public/assets/characters/rey-demonio/anim/rey-final.webp',
-    attach: '`design/sprites-src/rey-demonio.png` (obligatorio) y `design/sprites-src/kalost-6.png`',
+    attach: '`design/sprites-src/rey-demonio.webp` (obligatorio) y `design/sprites-src/kalost-6.webp`',
     cell: '≈ 220 px de alto', anims: 'idle, ataque, golpe, derrota', dir: 'De frente, ligeramente en 3/4 hacia la izquierda',
     acc: 'magenta y violeta #6E4BD8 con oro #FFD166',
     ref: 'REFERENCIA ADJUNTA OBLIGATORIA: el Rey Demonio sentado en su trono. Es EXACTAMENTE el mismo personaje (misma corona dorada, mismos cuernos, misma cara en sombra con ojos magenta, misma capa violeta con detalles dorados y la gema del pecho), ahora DE PIE y sin trono, con un cetro coronado por el ojo dorado.',
@@ -199,7 +199,7 @@ const finalSecs = [
   }),
   sheet({
     title: 'La Fortaleza del Velo', file: 'fortaleza', out: 'public/assets/environments/regions/fortaleza.webp', q: '0.85',
-    attach: '`design/sprites-src/lugar-6-torre.png` y `design/sprites-src/rey-demonio.png`',
+    attach: '`design/sprites-src/lugar-6-torre.webp` y `design/sprites-src/rey-demonio.webp`',
     cell: '≈ 160 px de alto', anims: 'sellada, abierta, presencia, liberada', dir: 'Vista isométrica, la misma de los lugares de Magnar',
     acc: 'violeta #6E4BD8 y magenta', ref: REF_PLACE,
     desc: 'Fortaleza oscura de piedra violeta sobre un risco, con torres puntiagudas, el estandarte del ojo dorado y un velo de niebla violeta sólida alrededor.',
@@ -217,7 +217,7 @@ const finalSecs = [
 const extraSecs = [
   sheet({
     title: 'Guardianes de las regiones (NPC)', file: 'guardianes', out: 'public/assets/characters/guardianes/guardianes.webp',
-    attach: '`design/sprites-src/lumen.png` y `design/sprites-src/kalost-1.webp`', cell: '≈ 220 px de alto',
+    attach: '`design/sprites-src/lumen.webp` y `design/sprites-src/kalost-1.webp`', cell: '≈ 220 px de alto',
     anims: 'una fila por personaje: 2 fotogramas de reposo + 2 hablando, en bucle', dir: 'En 3/4 mirando hacia la derecha (hacia el usuario y Kalost)',
     ref: 'REFERENCIAS ADJUNTAS: Lumen y Kalost. Los guardianes son humanos amables del mismo mundo, con las mismas proporciones, contorno y estilo que Kalost.',
     desc: 'Cuatro personajes distintos, uno por fila, cada uno de cuerpo entero. Son guías amables, nunca amenazantes.',
@@ -232,7 +232,7 @@ const extraSecs = [
   }),
   sheet({
     title: 'Objetos interactivos y coleccionables', file: 'objetos-rpg', out: 'public/assets/objects/rpg/objetos-rpg.webp',
-    attach: '`design/sprites-src/escudo-1-camino.png` y `design/sprites-src/campamento.png`', cell: '≈ 160 px de alto',
+    attach: '`design/sprites-src/escudo-1-camino.webp` y `design/sprites-src/campamento.webp`', cell: '≈ 160 px de alto',
     anims: 'una fila por objeto, cada una se reproduce una vez', dir: 'De frente, ligeramente desde arriba',
     acc: 'oro #FFD166 y turquesa #7CF0C8',
     ref: 'REFERENCIAS ADJUNTAS: copia su estilo, su contorno y su paleta.',
@@ -248,7 +248,7 @@ const extraSecs = [
   }),
   sheet({
     title: 'Efectos visuales de combate y recompensa', file: 'fx-rpg', out: 'public/assets/fx/fx-rpg.webp',
-    attach: '`design/sprites-src/kalost-6.png` (para el estilo de los destellos)', cell: '≈ 160 px de alto',
+    attach: '`design/sprites-src/kalost-6.webp` (para el estilo de los destellos)', cell: '≈ 160 px de alto',
     anims: 'una fila por efecto, cada una se reproduce una vez', dir: 'Centrado; el corte de luz va de abajo a la izquierda hacia arriba a la derecha',
     acc: 'turquesa #7CF0C8, oro #FFD166 y violeta #6E4BD8',
     ref: 'REFERENCIA ADJUNTA: copia el estilo de los brillos y del contorno.',
@@ -283,7 +283,7 @@ const blSecs = BLS.map(([id, title, frame, rows]) => {
     `FILAS (un escudo por fila, ${frame}):\n${rows.map((r, i) => `${i + 1}. ${r}.`).join('\n')}`,
     BG, NEG('personajes completos'),
   ].join('\n\n');
-  return `### ${n}. ${title}\n\n| Dato | Valor |\n|---|---|\n| Archivo para guardar | \`blasones-${id}.png\` |\n| Adjuntar | \`design/sprites-src/escudo-1-camino.png\` y \`design/sprites-src/escudo-6-leyendas.png\` |\n| Celda final tras recorte | 185 × 212 px (igual que los 24 blasones actuales) |\n| Animaciones | columnas = estados (bloqueado → rompiéndose → ganado → brillando) |\n| Exportación | PNG → WebP 0.9 en \`public/assets/objects/blasones/${id}.webp\` |\n\n` + '```text\n' + txt + '\n```\n';
+  return `### ${n}. ${title}\n\n| Dato | Valor |\n|---|---|\n| Archivo para guardar | \`blasones-${id}.webp\` |\n| Adjuntar | \`design/sprites-src/escudo-1-camino.webp\` y \`design/sprites-src/escudo-6-leyendas.webp\` |\n| Celda final tras recorte | 185 × 212 px (igual que los 24 blasones actuales) |\n| Animaciones | columnas = estados (bloqueado → rompiéndose → ganado → brillando) |\n| Exportación | WebP original → WebP final 0.9 en \`public/assets/objects/blasones/${id}.webp\` |\n\n` + '```text\n' + txt + '\n```\n';
 });
 
 // ---------- Gremio de Aventureros ----------
@@ -301,7 +301,7 @@ function banner(o) {
     'FONDO: la escena llena todo el fotograma (aquí no hay transparencia).',
     'PROHIBIDO: texto, letras, números, carteles legibles, firmas o marcas de agua; cambiar el encuadre, la cámara, la posición de los objetos o los colores entre fotogramas; marcos o separadores entre los fotogramas; estilo de pintura, 3D o fotográfico.',
   ].join('\n\n');
-  return `### ${n}. ${o.title}\n\n| Dato | Valor |\n|---|---|\n| Archivo para guardar | \`${o.file}.png\` |\n| Adjuntar | \`design/sprites-src/banner-hoy.png\`${o.attach ? ' y ' + o.attach : ''} |\n| Hoja | 3:2 (1536 × 1024), 2 × 2 = 4 fotogramas |\n| Fotograma final tras recorte | ≈ 764 × 393 px; se muestra a 852 px de ancho como los banners actuales, con fundido entre fotogramas |\n| Animación | Bucle de 4 fotogramas con fundido (como el banner de Hoy) |\n| Exportación | PNG → WebP 0.88 en \`public/img/${o.file}.webp\` (el primer fotograma también se guarda como imagen fija) |\n\n` + '```text\n' + txt + '\n```\n';
+  return `### ${n}. ${o.title}\n\n| Dato | Valor |\n|---|---|\n| Archivo para guardar | \`${o.file}.webp\` |\n| Adjuntar | \`design/sprites-src/banner-hoy.webp\`${o.attach ? ' y ' + o.attach : ''} |\n| Hoja | 3:2 (1536 × 1024), 2 × 2 = 4 fotogramas |\n| Fotograma final tras recorte | ≈ 764 × 393 px; se muestra a 852 px de ancho como los banners actuales, con fundido entre fotogramas |\n| Animación | Bucle de 4 fotogramas con fundido (como el banner de Hoy) |\n| Exportación | WebP original → WebP final 0.88 en \`public/img/${o.file}.webp\` (el primer fotograma también se guarda como imagen fija) |\n\n` + '```text\n' + txt + '\n```\n';
 }
 const GBAN = [
   ['gremio-interior', 'Interior del Gremio de Aventureros (vestíbulo)', 'ámbar #FFD166 y madera cálida',
@@ -324,7 +324,7 @@ const gBanSecs = GBAN.map(([file, title, acc, desc, anim]) => banner({ file, tit
 
 const gExtSec = sheet({
   title: 'Exterior del Gremio de Aventureros (Claro del Despertar)', file: 'gremio-exterior', out: 'public/assets/environments/magnar/anim/gremio.webp', q: '0.88',
-  attach: '`design/sprites-src/lugar-1-claro.png` y `design/sprites-src/lugar-2-aldea.png`',
+  attach: '`design/sprites-src/lugar-1-claro.webp` y `design/sprites-src/lugar-2-aldea.webp`',
   cell: '≈ 160 px de alto', anims: 'ambiente, aviso, por cobrar, rango nuevo (bucles)', dir: 'Vista isométrica, la misma de los lugares de Magnar',
   acc: 'ámbar #FFD166 y violeta #6E4BD8', ref: REF_PLACE,
   desc: 'Edificio de gremio de aventureros de dos plantas en un claro del bosque: muros de piedra y entramado de madera, tejado violeta oscuro, una torre pequeña con una campana, la puerta doble abierta con luz cálida dentro, un estandarte con el emblema del gremio (una brújula dorada sobre una espada) y un tablón de anuncios junto a la puerta.',
@@ -349,7 +349,7 @@ function emblemSheet(id, title, rows) {
     `FILAS (un medallón por fila; el emblema del gremio, una brújula dorada sobre una espada, aparece pequeño en la cinta de todos):\n${rows.map((r, i) => `${i + 1}. ${r}.`).join('\n')}`,
     BG, NEG('letras grandes de rango; la letra del rango solo puede aparecer como un relieve pequeño y simple en la parte de arriba del medallón'),
   ].join('\n\n');
-  return `### ${n}. ${title}\n\n| Dato | Valor |\n|---|---|\n| Archivo para guardar | \`${id}.png\` |\n| Adjuntar | \`design/sprites-src/escudo-6-leyendas.png\` y \`design/sprites-src/escudo-5-atributos.png\` |\n| Celda final tras recorte | ≈ 185 × 212 px, alineado por la base, como los blasones |\n| Animaciones | columnas = estados (bloqueado → rompiéndose → ganado → brillando) |\n| Exportación | PNG → WebP 0.9 en \`public/assets/objects/rangos/${id}.webp\` |\n\n` + '```text\n' + txt + '\n```\n';
+  return `### ${n}. ${title}\n\n| Dato | Valor |\n|---|---|\n| Archivo para guardar | \`${id}.webp\` |\n| Adjuntar | \`design/sprites-src/escudo-6-leyendas.webp\` y \`design/sprites-src/escudo-5-atributos.webp\` |\n| Celda final tras recorte | ≈ 185 × 212 px, alineado por la base, como los blasones |\n| Animaciones | columnas = estados (bloqueado → rompiéndose → ganado → brillando) |\n| Exportación | WebP original → WebP final 0.9 en \`public/assets/objects/rangos/${id}.webp\` |\n\n` + '```text\n' + txt + '\n```\n';
 }
 const rankRow = r => `Rango ${r[0]}, ${r[1]}: medallón de ${r[2]} con ${r[3]} en el centro y una pequeña letra ${r[0]} en relieve arriba`;
 const gEmbSecs = [
@@ -362,7 +362,7 @@ const gEmbSecs = [
 const gNpcSecs = [
   sheet({
     title: 'Personal del gremio (NPC principales)', file: 'gremio-personal', out: 'public/assets/characters/gremio/personal.webp',
-    attach: '`design/sprites-src/lumen.png` y `design/sprites-src/kalost-1.webp`', cell: '≈ 220 px de alto',
+    attach: '`design/sprites-src/lumen.webp` y `design/sprites-src/kalost-1.webp`', cell: '≈ 220 px de alto',
     anims: 'una fila por personaje: 2 fotogramas de reposo + 2 hablando, en bucle', dir: 'En 3/4 mirando hacia la derecha (hacia el usuario)',
     ref: 'REFERENCIAS ADJUNTAS: Lumen y Kalost. El personal del gremio son personas del mismo mundo, con las mismas proporciones, contorno y estilo que Kalost. Son amables y acogedores.',
     desc: 'Cuatro personajes distintos de cuerpo entero, uno por fila.',
@@ -377,7 +377,7 @@ const gNpcSecs = [
   }),
   sheet({
     title: 'Aventureros secundarios del gremio', file: 'gremio-aventureros', out: 'public/assets/characters/gremio/aventureros.webp',
-    attach: '`design/sprites-src/kalost-1.webp` y la hoja terminada `gremio-personal.png`', cell: '≈ 220 px de alto',
+    attach: '`design/sprites-src/kalost-1.webp` y la hoja terminada `gremio-personal.webp`', cell: '≈ 220 px de alto',
     anims: 'una fila por personaje: 2 fotogramas de reposo + 2 de saludo, en bucle', dir: 'En 3/4 mirando hacia la derecha',
     ref: 'REFERENCIAS ADJUNTAS: Kalost y el personal del gremio. Mismo estilo y proporciones.',
     desc: 'Cuatro aventureros de distintos rangos, de cuerpo entero, uno por fila.',
@@ -395,7 +395,7 @@ const gNpcSecs = [
 const gObjSecs = [
   sheet({
     title: 'Objetos interactivos del gremio', file: 'gremio-objetos', out: 'public/assets/objects/gremio/objetos.webp',
-    attach: '`design/sprites-src/escudo-1-camino.png` y `design/sprites-src/campamento.png`', cell: '≈ 160 px de alto',
+    attach: '`design/sprites-src/escudo-1-camino.webp` y `design/sprites-src/campamento.webp`', cell: '≈ 160 px de alto',
     anims: 'una fila por objeto, cada una se reproduce una vez', dir: 'De frente, ligeramente desde arriba', acc: 'ámbar #FFD166 y rojo lacre',
     ref: 'REFERENCIAS ADJUNTAS: copia su estilo, su contorno y su paleta.',
     desc: 'Cuatro objetos distintos, uno por fila, centrados en su celda.',
@@ -410,7 +410,7 @@ const gObjSecs = [
   }),
   sheet({
     title: 'Decoración animada del gremio', file: 'gremio-decoracion', out: 'public/assets/objects/gremio/decoracion.webp',
-    attach: '`design/sprites-src/campamento.png`', cell: '≈ 160 px de alto',
+    attach: '`design/sprites-src/campamento.webp`', cell: '≈ 160 px de alto',
     anims: 'una fila por objeto, cada una en bucle', dir: 'De frente, ligeramente desde arriba', acc: 'ámbar #FFD166 y violeta #6E4BD8',
     ref: 'REFERENCIA ADJUNTA: copia su estilo de fuego, contorno y paleta.',
     desc: 'Cuatro elementos decorativos distintos, uno por fila, centrados en su celda.',
@@ -441,7 +441,7 @@ La precisión la pone la etapa siguiente.
 **Procedimiento por etapas (el mismo que ya usamos con éxito):**
 1. **Una hoja por chat**, con las referencias indicadas adjuntas.
 2. **El primer general primero.** Cuando esté bien, adjúntalo como referencia de escala en los otros 11, para que todos parezcan del mismo juego.
-3. **Guárdala** como PNG con el nombre indicado y mándamela. La herramienta de recorte:
+3. **Guárdala** en WebP con el nombre indicado y mándamela (si ChatGPT la entrega en PNG, también sirve: yo la paso a WebP). La herramienta de recorte:
    - quita el fondo (también el verde #00FF00 y la bruma blanca);
    - alinea las 16 celdas a una caja común (o por la base);
    - reduce a la celda final y exporta WebP.

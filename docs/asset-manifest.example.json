@@ -5,7 +5,7 @@
   "assets": [
     {
       "id": "hero-idle-down",
-      "path": "/assets/characters/hero/animations/hero-idle-down.png",
+      "path": "/assets/characters/hero/animations/hero-idle-down.webp",
       "type": "spritesheet",
       "width": 128,
       "height": 32,

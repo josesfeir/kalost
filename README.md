@@ -77,7 +77,7 @@ node scripts/extract-assets.js
 node scripts/validate-assets.js
 ```
 
-El resultado queda en `public/assets/` con `asset-manifest.json`. El inventario, el método y los límites están en `docs/ASSET_INVENTORY.md`, y la vista previa en `docs/asset-contact-sheet.png`.
+El resultado queda en `public/assets/` con `asset-manifest.json`. El inventario, el método y los límites están en `docs/ASSET_INVENTORY.md`, y la vista previa en `docs/asset-contact-sheet.webp`.
 
 ## Avisos de novedades
 Para avisar de una actualización, cambia `version`, `title`, `push` e `items` en `public/novedades.json` y despliega.
