@@ -1,7 +1,7 @@
 // Service worker de Kalost: permite abrir la app sin conexión y muestra los recordatorios.
 // La API y el perfil de iPhone nunca se guardan en caché.
-// v20: arte del gremio (exterior, 5 salas y emblemas de rango E–B).
-const CACHE = 'kalost-v20';
+// v21: personal, aventureros, objetos, decoración y rangos A y S del gremio.
+const CACHE = 'kalost-v21';
 const SHELL = ['/', '/index.html', '/rpg-data.js?v=1', '/rpg.js?v=1', '/manifest.webmanifest', '/icons/icon-64.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

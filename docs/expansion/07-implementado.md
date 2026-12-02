@@ -25,12 +25,6 @@
 
 ## Pendiente
 
-- **Arte (fase 5):** ya tienen su hoja los 12 generales, los 16 blasones, las 12 mazmorras, las 4 regiones, la Fortaleza, el Rey final, los 12 ecos, los guardianes, los objetos, los efectos, el exterior del gremio, sus 5 salas y los emblemas de rango E–B (2 de diciembre). Para el resto, la app usa sustitutos:
-  - una letra en un medallón para los rangos A y S (prompt 57);
-  - una inicial en un círculo para el personal del gremio (prompt 58).
-
-  Los prompts 59–61 (aventureros, objetos y decoración del gremio) son opcionales.
-
-  Al añadir cada hoja en `SPRITES`, se usa sola: los nombres de las filas ya están en el código.
+- **Arte (fase 5):** ya tienen su hoja los 12 generales, los 16 blasones, las 12 mazmorras, las 4 regiones, la Fortaleza, el Rey final, los 12 ecos, los guardianes, los objetos, los efectos y todo el arte del gremio: exterior, 5 salas, emblemas de rango E–S, sello, personal, aventureros, objetos y decoración (2 de diciembre). Ya están las hojas de los 61 prompts.
 - **Fase 7:** probarlo en un teléfono real (iPhone y Android).
 - **`CLAUDE.md`:** actualizar el nombre del protagonista y las reglas nuevas cuando lo autorices.

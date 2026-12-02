@@ -886,5 +886,65 @@
    "C",
    "B"
   ]
+ },
+ "rangos-2": {
+  "src": "/assets/objects/rangos/rangos-2.webp",
+  "w": 207,
+  "h": 212,
+  "cols": 4,
+  "rows": [
+   "A",
+   "S",
+   "sello",
+   "contrato"
+  ]
+ },
+ "gremio-personal": {
+  "src": "/assets/characters/gremio/gremio-personal.webp",
+  "w": 202,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "aldara",
+   "pip",
+   "garrick",
+   "vell"
+  ]
+ },
+ "gremio-aventureros": {
+  "src": "/assets/characters/gremio/gremio-aventureros.webp",
+  "w": 188,
+  "h": 211,
+  "cols": 4,
+  "rows": [
+   "rina",
+   "bors",
+   "teo",
+   "nadia"
+  ]
+ },
+ "gremio-objetos": {
+  "src": "/assets/objects/gremio/gremio-objetos.webp",
+  "w": 149,
+  "h": 160,
+  "cols": 4,
+  "rows": [
+   "campana",
+   "cartel",
+   "sello",
+   "bolsa"
+  ]
+ },
+ "gremio-deco": {
+  "src": "/assets/objects/gremio/gremio-deco.webp",
+  "w": 152,
+  "h": 160,
+  "cols": 4,
+  "rows": [
+   "chimenea",
+   "estandarte",
+   "farol",
+   "vitrina"
+  ]
  }
 }

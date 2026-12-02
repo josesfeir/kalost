@@ -164,3 +164,20 @@ Siete hojas en WebP de `design/sprites-src/`, hechas con los prompts 50–56. Se
 
 - **Banners.** De cada fotograma de 768×512 se recortan 58 px arriba y abajo, como permitía el prompt. La imagen fija es el primer fotograma a 852 px de ancho. `.bn-anim` toma la hoja animada de la variable `--a`; si no la tiene, usa la de Hoy.
 - **Peso.** Exterior 232 KB y emblemas 305 KB (WebP 0.92); banners animados de 266–348 KB y fijos de 68–88 KB (0.88). Solo se descargan al abrir el gremio.
+
+## Gremio: rangos A y S, personal, aventureros, objetos y decoración
+
+Cinco hojas 4×4 con transparencia de `design/sprites-src/`, hechas con los prompts 57–61 y renombradas con el nombre del recurso.
+
+| Recurso | Origen | Salida | Celda | Filas | Uso |
+|---|---|---|---|---|---|
+| Rangos A y S, sello e insignia (57) | `rangos-2.webp` | `assets/objects/rangos/rangos-2.webp` | 207×212 | A, S, sello, contrato | A y S como los demás rangos; el sello encima del título del gremio; la insignia de contrato junto a cada mazmorra vencida del Archivo. S lleva una cruz en lugar de la corona sobre la estrella del prompt. |
+| Personal (58) | `gremio-personal.webp` | `assets/characters/gremio/gremio-personal.webp` | 202×220 | aldara, pip, garrick, vell | Sustituye a la inicial en círculo de `npc()` en todas las salas y en la ceremonia de rango. |
+| Aventureros (59) | `gremio-aventureros.webp` | `assets/characters/gremio/gremio-aventureros.webp` | 188×211 (misma escala que el personal) | rina, bors, teo, nadia | Panel «En el salón» en Registro. |
+| Objetos (60) | `gremio-objetos.webp` | `assets/objects/gremio/gremio-objetos.webp` | 149×160 | campana, cartel, sello, bolsa | Campanilla en el aviso de Hoy, cartel en cada amenaza avistada de Recepción y bolsa en «Contrato cumplido». El sello de cumplido queda registrado. |
+| Decoración (61) | `gremio-deco.webp` (Gemini, 2048×2048) | `assets/objects/gremio/gremio-deco.webp` | 152×160 | chimenea, estandarte, farol, vitrina | Iconos animados de cabecera: estandarte en los contratos del Tablero, farol y chimenea en el Archivo, vitrina en los blasones de Trofeos. |
+
+**Arreglos de la hoja 61 antes del recorte (documentados, no son frames inventados):**
+- **Estandarte:** los fotogramas 3 y 4 cambiaban de forma (de estandarte con punta a bandera cuadrada); se sustituyeron por copias de los fotogramas 1 y 2, así que la animación alterna dos fotogramas.
+- **Vitrina:** traía una franja verde del fondo de recorte dentro del cristal. Cada píxel verde se pintó con el color del cristal que tiene a su izquierda (48.046 píxeles).
+- **Farol:** conserva el trozo de pared oscura que dibujó Gemini detrás, porque no se puede separar del farol sin inventar píxeles.
