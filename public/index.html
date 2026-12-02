@@ -103,7 +103,6 @@ img{display:block;max-width:100%}
 .quest.done .cb{background:linear-gradient(#78e9b5,#3cb886);border-color:#2a8a63}
 .qname{flex:1;min-width:0;overflow-wrap:break-word;line-height:1.15}
 .qname small{display:block;color:var(--gold);font-weight:700;font-size:14px}
-.qxp{flex:none;color:var(--gold);font-weight:700;font-size:15px}
 .trash{flex:none;width:32px;height:32px;border-radius:8px;border:2px solid #7d1f2a;background:linear-gradient(#ef5764,#bf2c3a);display:grid;place-items:center}
 .addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:10px}
 .addrow .input{min-height:44px;font-size:16px;grid-column:1/-1}
@@ -574,12 +573,12 @@ var CHEVL='<svg class="ico" width="22" height="22" viewBox="0 0 24 24" aria-hidd
 var ATTRS=[{id:'foco',name:'Foco',icon:'star',color:'#f3c450'},{id:'calma',name:'Calma',icon:'lotus',color:'#b98cff'},{id:'cuerpo',name:'Cuerpo',icon:'mount',color:'#6fd36a'},{id:'vinculos',name:'Vínculos',icon:'people',color:'#ff6fd2'}];
 var ATTR={}; ATTRS.forEach(function(a){ATTR[a.id]=a});
 var STOPS=[
-  {km:0,name:'Claro del Despertar',img:'iso_arch'},
-  {km:10,name:'Aldea del Alba',img:'iso_house',lie:0},
-  {km:25,name:'Bosque de Bruma',img:'iso_mount',lie:1},
-  {km:45,name:'Puente de Piedra',img:'iso_gold',lie:2},
-  {km:65,name:'Lago Quieto',img:'iso_fall',lie:3},
-  {km:80,name:'La Torre',img:'iso_tower'}
+  {km:0,name:'Claro del Despertar'},
+  {km:10,name:'Aldea del Alba',lie:0},
+  {km:25,name:'Bosque de Bruma',lie:1},
+  {km:45,name:'Puente de Piedra',lie:2},
+  {km:65,name:'Lago Quieto',lie:3},
+  {km:80,name:'La Torre'}
 ];
 var LIES=[
   {say:'«Solo es un rato, no pasa nada.»',truth:'Nunca es solo un rato. Después me cuesta más volver a lo mío.',trap:'Sí, un rato no le hace daño a nadie.'},

@@ -93,7 +93,7 @@ Las hojas originales están en `design/sprites-src/lugar-*.webp` y `campamento.w
 | torre | ambient, locked, unlock, freed | Igual que los demás; pasa a `freed` cuando ya cayeron las 4 mentiras |
 | campamento | fire, night, fade, relight | Panel «Descanso en el campamento» de Enfoque: `fire`, o `night` durante el descanso |
 
-Las imágenes `img/iso_*.webp` se siguen usando, sin animar, en las mentiras bloqueadas de la vista del Rey Demonio.
+Las antiguas imágenes `img/iso_*.webp` y `img/camp.webp` se quitaron el 2 de diciembre de 2026: ya no las usaba ninguna vista.
 
 ## Blasones (escudos de logros)
 
