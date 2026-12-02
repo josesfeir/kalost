@@ -862,5 +862,29 @@
    "golpe",
    "disolverse"
   ]
+ },
+ "gremio": {
+  "src": "/assets/environments/magnar/anim/gremio.webp",
+  "w": 157,
+  "h": 160,
+  "cols": 4,
+  "rows": [
+   "ambient",
+   "aviso",
+   "cobrar",
+   "rango"
+  ]
+ },
+ "rangos-1": {
+  "src": "/assets/objects/rangos/rangos-1.webp",
+  "w": 194,
+  "h": 212,
+  "cols": 4,
+  "rows": [
+   "E",
+   "D",
+   "C",
+   "B"
+  ]
  }
 }

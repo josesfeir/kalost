@@ -147,3 +147,20 @@ Las 20 hojas son 4×4 de 1254×1254 en WebP con transparencia y están en `desig
 - **Guardianes:** en la vista de su región.
 - **Objetos:** el Códice abierto encabeza su vista. El portal, el cofre y el sello quedan registrados para usarlos más adelante.
 - **Efectos:** el estallido de recompensa acompaña la derrota al cobrar un contrato.
+
+## Gremio de Aventureros: exterior, salas y emblemas de rango E–B
+
+Siete hojas en WebP de `design/sprites-src/`, hechas con los prompts 50–56. Se renombraron con el nombre del recurso (ChatGPT les puso títulos descriptivos).
+
+| Recurso | Origen | Salida | Formato final | Uso |
+|---|---|---|---|---|
+| Exterior del gremio (50) | `gremio-exterior.webp`, 4×4 con transparencia | `assets/environments/magnar/anim/gremio.webp`, registrado como `gremio` | celda 157×160; filas ambient, aviso, cobrar y rango | Tarjeta del gremio en Magnar: `cobrar` si hay recompensas, `aviso` si hay contratos nuevos y `ambient` en otro caso. La fila `rango` queda registrada. |
+| Vestíbulo (51) | `gremio-interior.webp`, 2×2 de 768×512 | `img/gremio-interior.webp` (fija, 852×439) y `img/gremio-interior-anim.webp` (1536×792) | banner con fundido, como el de Hoy | Sala Registro |
+| Recepción (52) | `gremio-recepcion.webp` | `img/gremio-recepcion(-anim).webp` | igual | Sala Recepción |
+| Tablero (53) | `gremio-tablero.webp` | `img/gremio-tablero(-anim).webp` | igual | Sala Tablero |
+| Recompensas (54) | `gremio-recompensas.webp` | `img/gremio-recompensas(-anim).webp` | igual | Sala Trofeos |
+| Archivo (55) | `gremio-archivo.webp` | `img/gremio-archivo(-anim).webp` | igual | Sala Archivo |
+| Emblemas E–B (56) | `rangos-1.webp`, 4×4 con transparencia | `assets/objects/rangos/rangos-1.webp`, registrado como `rangos-1` | celda 194×212; filas E, D, C y B; columnas bloqueado, rompiéndose, ganado y brillando | Registro y Trofeos (ganado o bloqueado); en la ceremonia de rango se reproduce la fila y se queda en «brillando». A y S siguen con la letra hasta que llegue el prompt 57. |
+
+- **Banners.** De cada fotograma de 768×512 se recortan 58 px arriba y abajo, como permitía el prompt. La imagen fija es el primer fotograma a 852 px de ancho. `.bn-anim` toma la hoja animada de la variable `--a`; si no la tiene, usa la de Hoy.
+- **Peso.** Exterior 232 KB y emblemas 305 KB (WebP 0.92); banners animados de 266–348 KB y fijos de 68–88 KB (0.88). Solo se descargan al abrir el gremio.
