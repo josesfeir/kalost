@@ -25,9 +25,8 @@
 
 ## Pendiente
 
-- **Arte (fase 5):** los 12 generales ya tienen su hoja animada (2 de diciembre). Para el resto, la app usa sustitutos:
+- **Arte (fase 5):** los 12 generales y los 16 blasones nuevos ya tienen su hoja (2 de diciembre). Para el resto, la app usa sustitutos:
   - los lugares de Magnar ya existentes, en lugar de las mazmorras y regiones;
-  - un escudo dibujado, en lugar de los blasones nuevos;
   - una letra en un medallón, en lugar del emblema de rango;
   - una inicial en un círculo, en lugar de los NPC.
 

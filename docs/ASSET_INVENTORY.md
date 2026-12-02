@@ -113,3 +113,9 @@ Las imágenes `img/iso_*.webp` se siguen usando, sin animar, en las mentiras blo
   - Vivo: `idle` en las listas de contratos y en la mazmorra; `ataque` al reconocer la mentira.
   - Vencido: el primer fotograma, apagado con un filtro.
   - Victoria: `derrota` en la ventana al cobrar el contrato.
+
+## Blasones de la expansión (generales, regiones y epílogo)
+
+- **Origen.** Cuatro hojas 4×4 de 1254×1254 hechas con ChatGPT a partir de los prompts 13–16, guardadas sin cambios en `design/sprites-src/escudo-7-generales-a.png` … `escudo-10-epilogo.png`.
+- **Recorte.** Igual que los 24 primeros: alineadas por la punta, celdas de 185×212 y WebP 0.9. Además, los píxeles con opacidad menor de 150 se vuelven transparentes para quitar el borde rojizo semitransparente que traían.
+- **Salida.** `public/assets/objects/blasones/{generales-a,generales-b,regiones,epilogo}.webp`, registradas en `sprites.json` como `blason-*`.

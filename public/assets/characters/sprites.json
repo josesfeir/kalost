@@ -418,5 +418,53 @@
    "golpe",
    "derrota"
   ]
+ },
+ "blason-generales-a": {
+  "src": "/assets/objects/blasones/generales-a.webp",
+  "w": 185,
+  "h": 212,
+  "cols": 4,
+  "rows": [
+   "manana",
+   "perfeccionista",
+   "espectro",
+   "hidra"
+  ]
+ },
+ "blason-generales-b": {
+  "src": "/assets/objects/blasones/generales-b.webp",
+  "w": 185,
+  "h": 212,
+  "cols": 4,
+  "rows": [
+   "carcelero",
+   "titan",
+   "cuervo",
+   "espejo"
+  ]
+ },
+ "blason-regiones": {
+  "src": "/assets/objects/blasones/regiones.webp",
+  "w": 185,
+  "h": 212,
+  "cols": 4,
+  "rows": [
+   "foco",
+   "calma",
+   "cuerpo",
+   "vinculos"
+  ]
+ },
+ "blason-epilogo": {
+  "src": "/assets/objects/blasones/epilogo.webp",
+  "w": 185,
+  "h": 212,
+  "cols": 4,
+  "rows": [
+   "magnar",
+   "codice",
+   "regreso",
+   "peregrino"
+  ]
  }
 }
