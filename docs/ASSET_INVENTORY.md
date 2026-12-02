@@ -127,3 +127,23 @@ Las imágenes `img/iso_*.webp` se siguen usando, sin animar, en las mentiras blo
 - **Recorte.** Las 12 comparten la misma escala, así que guardan su tamaño relativo. Celdas de unos 125–154 × 145–160 px (como los lugares de Magnar), en WebP 0.85, entre 117 y 152 KB cada una.
 - **Salida.** `public/assets/bosses/<id>/mazmorra-<id>.webp`, registradas como `mazmorra-*` en `sprites.json`.
 - **Uso.** En la vista de cada mazmorra: `abierta` si el general está avistado o reconocido, `presencia` durante el desafío, `liberada` cuando está vencido y `sellada` si aún no se ha avistado.
+
+## Regiones, Fortaleza, Rey final, ecos, guardianes, objetos y efectos
+
+Las 20 hojas son 4×4 de 1254×1254 en WebP con transparencia y están en `design/sprites-src/`. Se renombraron con el nombre del recurso; los de ChatGPT traían títulos descriptivos o el sufijo `_alpha0`.
+
+| Recurso | Origen | Salida | Celda | Filas |
+|---|---|---|---|---|
+| 4 regiones | `region-<id>.webp` | `environments/regions/region-<id>.webp` | ~148×150 | locked, ambient, unlock, here |
+| Fortaleza del Velo | `fortaleza.webp` | `environments/regions/fortaleza.webp`, registrada como `mazmorra-rey` | 159×160 | sellada, abierta, presencia, liberada |
+| Rey Demonio final | `rey-final.webp` | `characters/rey-demonio/anim/rey-final.webp`, registrado como `jefe-rey` | 214×220 | idle, ataque, golpe, derrota |
+| 11 ecos (falta el del Señor del Mañana) | `eco-<id>.webp` | `bosses/<id>/eco-<id>.webp` (misma escala para todos) | ~98–138×81–120 | idle, acercarse, golpe, disolverse |
+| Guardianes | `guardianes.webp` | `characters/guardianes/guardianes.webp` | 195×220 | foco (Orin), calma (Sael), cuerpo (Brann), vinculos (Mira) |
+| Objetos | `objetos-rpg.webp` | `objects/rpg/objetos-rpg.webp` | 160×160 | codice, portal, cofre, sello |
+| Efectos | `fx-rpg.webp` | `fx/fx-rpg.webp` | 153×160 | verdad, disipar, impacto, recompensa |
+
+**Dónde se usan:**
+- **Ecos:** en el desafío, uno por paso; los cumplidos se ven disueltos.
+- **Guardianes:** en la vista de su región.
+- **Objetos:** el Códice abierto encabeza su vista. El portal, el cofre y el sello quedan registrados para usarlos más adelante.
+- **Efectos:** el estallido de recompensa acompaña la derrota al cobrar un contrato.

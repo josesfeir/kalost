@@ -610,5 +610,245 @@
    "presencia",
    "liberada"
   ]
+ },
+ "eco-susurrador": {
+  "src": "/assets/bosses/susurrador/eco-susurrador.webp",
+  "w": 115,
+  "h": 81,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "acercarse",
+   "golpe",
+   "disolverse"
+  ]
+ },
+ "eco-hipnotizador": {
+  "src": "/assets/bosses/hipnotizador/eco-hipnotizador.webp",
+  "w": 115,
+  "h": 100,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "acercarse",
+   "golpe",
+   "disolverse"
+  ]
+ },
+ "eco-devorador": {
+  "src": "/assets/bosses/devorador/eco-devorador.webp",
+  "w": 131,
+  "h": 92,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "acercarse",
+   "golpe",
+   "disolverse"
+  ]
+ },
+ "eco-eterno": {
+  "src": "/assets/bosses/eterno/eco-eterno.webp",
+  "w": 125,
+  "h": 88,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "acercarse",
+   "golpe",
+   "disolverse"
+  ]
+ },
+ "eco-perfeccionista": {
+  "src": "/assets/bosses/perfeccionista/eco-perfeccionista.webp",
+  "w": 116,
+  "h": 101,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "acercarse",
+   "golpe",
+   "disolverse"
+  ]
+ },
+ "eco-espectro": {
+  "src": "/assets/bosses/espectro/eco-espectro.webp",
+  "w": 105,
+  "h": 95,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "acercarse",
+   "golpe",
+   "disolverse"
+  ]
+ },
+ "eco-hidra": {
+  "src": "/assets/bosses/hidra/eco-hidra.webp",
+  "w": 138,
+  "h": 109,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "acercarse",
+   "golpe",
+   "disolverse"
+  ]
+ },
+ "eco-carcelero": {
+  "src": "/assets/bosses/carcelero/eco-carcelero.webp",
+  "w": 112,
+  "h": 112,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "acercarse",
+   "golpe",
+   "disolverse"
+  ]
+ },
+ "eco-titan": {
+  "src": "/assets/bosses/titan/eco-titan.webp",
+  "w": 120,
+  "h": 94,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "acercarse",
+   "golpe",
+   "disolverse"
+  ]
+ },
+ "eco-cuervo": {
+  "src": "/assets/bosses/cuervo/eco-cuervo.webp",
+  "w": 131,
+  "h": 120,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "acercarse",
+   "golpe",
+   "disolverse"
+  ]
+ },
+ "eco-espejo": {
+  "src": "/assets/bosses/espejo/eco-espejo.webp",
+  "w": 98,
+  "h": 103,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "acercarse",
+   "golpe",
+   "disolverse"
+  ]
+ },
+ "region-foco": {
+  "src": "/assets/environments/regions/region-foco.webp",
+  "w": 147,
+  "h": 149,
+  "cols": 4,
+  "rows": [
+   "locked",
+   "ambient",
+   "unlock",
+   "here"
+  ]
+ },
+ "region-calma": {
+  "src": "/assets/environments/regions/region-calma.webp",
+  "w": 148,
+  "h": 148,
+  "cols": 4,
+  "rows": [
+   "locked",
+   "ambient",
+   "unlock",
+   "here"
+  ]
+ },
+ "region-cuerpo": {
+  "src": "/assets/environments/regions/region-cuerpo.webp",
+  "w": 148,
+  "h": 153,
+  "cols": 4,
+  "rows": [
+   "locked",
+   "ambient",
+   "unlock",
+   "here"
+  ]
+ },
+ "region-vinculos": {
+  "src": "/assets/environments/regions/region-vinculos.webp",
+  "w": 150,
+  "h": 149,
+  "cols": 4,
+  "rows": [
+   "locked",
+   "ambient",
+   "unlock",
+   "here"
+  ]
+ },
+ "mazmorra-rey": {
+  "src": "/assets/environments/regions/fortaleza.webp",
+  "w": 159,
+  "h": 160,
+  "cols": 4,
+  "rows": [
+   "sellada",
+   "abierta",
+   "presencia",
+   "liberada"
+  ]
+ },
+ "jefe-rey": {
+  "src": "/assets/characters/rey-demonio/anim/rey-final.webp",
+  "w": 214,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
+ },
+ "guardianes": {
+  "src": "/assets/characters/guardianes/guardianes.webp",
+  "w": 195,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "foco",
+   "calma",
+   "cuerpo",
+   "vinculos"
+  ]
+ },
+ "objetos-rpg": {
+  "src": "/assets/objects/rpg/objetos-rpg.webp",
+  "w": 160,
+  "h": 160,
+  "cols": 4,
+  "rows": [
+   "codice",
+   "portal",
+   "cofre",
+   "sello"
+  ]
+ },
+ "fx-rpg": {
+  "src": "/assets/fx/fx-rpg.webp",
+  "w": 153,
+  "h": 160,
+  "cols": 4,
+  "rows": [
+   "verdad",
+   "disipar",
+   "impacto",
+   "recompensa"
+  ]
  }
 }

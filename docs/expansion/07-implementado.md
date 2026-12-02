@@ -25,8 +25,8 @@
 
 ## Pendiente
 
-- **Arte (fase 5):** los 12 generales, los 16 blasones nuevos y las 12 mazmorras ya tienen su hoja (2 de diciembre). Para el resto, la app usa sustitutos:
-  - los lugares de Magnar ya existentes, en lugar de las regiones;
+- **Arte (fase 5):** ya tienen su hoja los 12 generales, los 16 blasones, las 12 mazmorras, las 4 regiones, la Fortaleza, el Rey final, 11 ecos, los guardianes, los objetos y los efectos (2 de diciembre). Falta el eco del Señor del Mañana. Para el resto, la app usa sustitutos:
+  - el lugar del Claro, en lugar del exterior del gremio;
   - una letra en un medallón, en lugar del emblema de rango;
   - una inicial en un círculo, en lugar de los NPC.
 
