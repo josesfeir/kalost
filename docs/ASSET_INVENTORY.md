@@ -181,3 +181,14 @@ Cinco hojas 4×4 con transparencia de `design/sprites-src/`, hechas con los prom
 - **Estandarte:** los fotogramas 3 y 4 cambiaban de forma (de estandarte con punta a bandera cuadrada); se sustituyeron por copias de los fotogramas 1 y 2, así que la animación alterna dos fotogramas.
 - **Vitrina:** traía una franja verde del fondo de recorte dentro del cristal. Cada píxel verde se pintó con el color del cristal que tiene a su izquierda (48.046 píxeles).
 - **Farol:** conserva el trozo de pared oscura que dibujó Gemini detrás, porque no se puede separar del farol sin inventar píxeles.
+
+## Banner de Hoy según la hora (3 de diciembre de 2026)
+
+| Franja | Horas | Imagen fija | Animación (2 × 2, fundido) | Origen |
+|---|---|---|---|---|
+| Mañana | 6:00 – 13:59 | `img/hoy-manana.webp` (852 × 439) | `img/hoy-manana-anim.webp` (1536 × 792) | `design/sprites-src/banner-hoy-manana.webp` |
+| Atardecer | 14:00 – 19:59 | `img/hoy-atardecer.webp` (852 × 439) | `img/hoy-atardecer-anim.webp` (1536 × 792) | `design/sprites-src/banner-hoy-atardecer.webp` |
+| Noche | 20:00 – 5:59 | `img/hoy.webp` (852 × 440, sin cambios) | `img/hoy-anim.webp` (1528 × 786, sin cambios) | `design/sprites-src/banner-hoy.webp` |
+
+- **Recorte:** las hojas nuevas (1536 × 1024) se recortaron como los banners del gremio: a cada fotograma de 768 × 512 se le quitan 58 px arriba y 58 abajo. La imagen fija es el primer fotograma escalado a 852 px. WebP 0.88.
+- **En la app:** `hoyTime()` elige la franja. Si la app sigue abierta cuando cambia la franja, cada minuto se comprueba y se cambia solo el banner.

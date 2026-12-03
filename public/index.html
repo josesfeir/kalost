@@ -693,10 +693,16 @@ function banner(img,w,h,back,label){
 }
 
 /* ---------- Hoy ---------- */
+// El banner de Hoy sigue la hora: mañana de 6 a 14, atardecer de 14 a 20 y noche el resto.
+function hoyTime(){var hr=new Date().getHours();return hr>=6&&hr<14?'manana':(hr<20&&hr>=14?'atardecer':'noche')}
+function hoyBannerArt(t){return t==='noche'?'<img src="img/hoy.webp" width="852" height="440" alt="Magnar: tu reino, tu evolución">':'<img src="img/hoy-'+t+'.webp" width="852" height="439" alt="Magnar: tu reino, tu evolución">'}
+function hoyAnimStyle(t){return t==='noche'?'':' style="--a:url(img/hoy-'+t+'-anim.webp)"'}
+// Si la app sigue abierta cuando cambia la franja, cambia solo el banner (sin redibujar la vista).
+setInterval(function(){var b=document.getElementById('hoy-banner'),t=hoyTime();if(!b||b.dataset.t===t)return;b.dataset.t=t;b.querySelector('img').outerHTML=hoyBannerArt(t);b.querySelector('.bn-anim').setAttribute('style',hoyAnimStyle(t).replace(/^ style="|"$/g,''))},60000);
 function renderHoy(){
   var day=daysBetween(S.start,today())+1, done=S.quests.filter(function(q){return q.done}).length;
   var maxA=Math.max(10,Math.max.apply(null,ATTRS.map(function(a){return S.attrs[a.id]||0})));
-  var h='<div class="banner"><img src="img/hoy.webp" width="852" height="440" alt="Magnar: tu reino, tu evolución"><div class="bn-anim" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="dayline">Tu reino, tu evolución · Día '+day+'</p></div>';
+  var h='<div class="banner" id="hoy-banner" data-t="'+hoyTime()+'">'+hoyBannerArt(hoyTime())+'<div class="bn-anim" aria-hidden="true"'+hoyAnimStyle(hoyTime())+'><i></i><i></i><i></i><i></i></div><p class="dayline">Tu reino, tu evolución · Día '+day+'</p></div>';
   h+='<section class="panel gold" id="tut-main" aria-labelledby="h-main"><div class="main-row">'+ic('scroll',46)+'<div class="stack" style="gap:8px"><h2 id="h-main" class="ph" style="font-size:22px">Misión principal</h2>';
   h+='<input class="input" id="main-input" value="'+esc(S.main)+'" maxlength="80" autocomplete="off" aria-label="Misión principal de hoy"></div></div>';
   h+='<button type="button" class="btn gold full" style="margin-top:12px" data-act="go-focus">'+ic('play',20)+'Empezar enfoque de 25 min</button></section>';
