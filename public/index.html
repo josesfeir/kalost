@@ -647,7 +647,6 @@ rollDay();
 function level(){return Math.floor(S.xp/100)+1}
 function liesFallen(){return S.lies.filter(Boolean).length}
 function lieStop(i){return STOPS.filter(function(x){return x.lie===i})[0]}
-function lieUnlocked(i){return S.km>=lieStop(i).km}
 
 /* ---------- Aviso ---------- */
 function toast(html){
@@ -769,6 +768,24 @@ function toggleTimer(){
 function resetTimer(){clearInterval(T.iv);T.running=false;T.mode='focus';T.left=T.len*60;render()}
 
 /* ---------- Magnar ---------- */
+function stopBoss(s){return s.lie===undefined?null:RD.BOSSES.filter(function(b){return b.act===1&&b.lie===s.lie})[0]}
+// La campaña contra el Rey Demonio: los 3 actos y los generales vencidos.
+function renderCampana(){
+  var won=RPG.wonCount(S),tot=RD.BOSSES.length,a1=RPG.act1Done(S),reyWon=RPG.isWon(S,'rey');
+  var c1=RD.BOSSES.filter(function(b){return b.act===1&&RPG.isWon(S,b)}).length,rf=RPG.regionsFree(S),nr=RD.REGIONS.length;
+  var acts=[
+    {name:'Acto I · El Camino',done:a1,open:true,txt:a1?'El Rey huyó de la Torre':c1+' de 4 generales'},
+    {name:'Acto II · Las cuatro regiones',done:a1&&rf===nr,open:a1,txt:a1?rf+' de '+nr+' regiones liberadas':'Se abre al vencer a los 4 del Camino'},
+    {name:'Acto III · La Fortaleza del Velo',done:reyWon,open:won>=tot,txt:reyWon?'Magnar liberado':(won>=tot?'El Rey te espera':'Se abre con los '+tot+' generales vencidos')}
+  ];
+  var cur=acts.filter(function(a){return a.open&&!a.done})[0];
+  var h='<section class="panel"><h2 class="ph" style="font-size:18px">'+ic('crown',28)+'La campaña</h2><ul class="plist">';
+  acts.forEach(function(a){var now=a===cur;h+='<li'+(now?' class="now"':'')+'><span class="pc'+(now?' now':(a.done?' ok':''))+'">'+(a.done?ic('checkd',16):'')+'</span><span>'+a.name+'<br><small class="muted" style="font-size:15px">'+a.txt+'</small></span></li>'});
+  h+='</ul><p style="font-size:15px;display:flex;justify-content:space-between;margin-top:10px"><span>Generales vencidos</span><b>'+won+' / '+tot+'</b></p><div class="segs lav" style="grid-template-columns:repeat('+tot+',1fr);margin-top:6px">';
+  for(var i=0;i<tot;i++)h+='<i class="'+(i<won?'on':'')+'"></i>';
+  h+='</div><button type="button" class="btn teal full" data-go="gremio" style="margin-top:12px">'+ic('sword',26)+'<span style="text-align:left;line-height:1.1">Ver los contratos en el gremio</span>'+CHEV+'</button></section>';
+  return h;
+}
 function renderMagnar(){
   var cur=0;STOPS.forEach(function(s,i){if(S.km>=s.km)cur=i});
   var last=STOPS[STOPS.length-1].km, n=STOPS.length;
@@ -780,22 +797,21 @@ function renderMagnar(){
   for(var i=0;i<n-1;i++){var a=STOPS[i].km,b=STOPS[i+1].km;fillPct+=Math.max(0,Math.min(1,(S.km-a)/(b-a)))}
   h+='<span class="fill" style="height:calc((100% - 80px) * '+(fillPct/(n-1)).toFixed(3)+')"></span>';
   for(var j=n-1;j>=0;j--){
-    var s=STOPS[j], ok=S.km>=s.km, here=j===cur;
-    h+='<li class="stop'+(ok?' ok':'')+(here?' here':'')+'"><span class="dot">'+(ok?ic('checkCircle',30):ic('lock',26))+'</span><span class="slabel">'+spr('lugar-'+STOP_SPR[j],placeRow(j,ok,here),50,{id:'place-'+j,fps:4})+'<span><b>'+s.name+'</b><small>'+s.km+' km</small></span></span>'+(here?'<span class="here-tag">Estás aquí</span>':'')+'</li>';
+    var s=STOPS[j], ok=S.km>=s.km, here=j===cur, gb=stopBoss(s), note='';
+    // Cada parada del Camino es la de un general; la Torre queda vacía cuando caen los 4.
+    if(gb&&ok)note=' · '+gb.name+(RPG.isWon(S,gb)?' ✓':'');
+    else if(j===n-1&&RPG.act1Done(S))note=' · El Rey huyó';
+    h+='<li class="stop'+(ok?' ok':'')+(here?' here':'')+'"><span class="dot">'+(ok?ic('checkCircle',30):ic('lock',26))+'</span><span class="slabel">'+spr('lugar-'+STOP_SPR[j],placeRow(j,ok,here),50,{id:'place-'+j,fps:4})+'<span><b>'+s.name+'</b><small>'+s.km+' km'+note+'</small></span></span>'+(here?'<span class="here-tag">Estás aquí</span>':'')+'</li>';
   }
   h+='</ol><div class="stack" style="gap:10px">';
   h+='<section class="panel gold" style="text-align:center"><div class="kmbig-place">'+spr('lugar-'+STOP_SPR[cur],placeRow(cur,true,true),112,{fps:4,label:STOPS[cur].name})+'</div><p class="kmbig" style="white-space:nowrap">Km '+S.km+'</p><p style="font-size:17px;margin-top:6px">Nada de lo que caminaste se borra.</p></section>';
-  h+='<section class="panel"><h2 class="ph" style="font-size:18px">'+ic('book',30)+'Progreso de la expedición</h2><ul class="plist">';
-  STOPS.forEach(function(s,i){var ok=S.km>=s.km;h+='<li'+(i===cur?' class="now"':'')+'><span class="pc'+(i===cur?' now':(ok?' ok':''))+'">'+(ok&&i!==cur?ic('checkd',16):'')+'</span>'+s.name+'</li>'});
-  h+='</ul></section>';
+  h+=renderCampana();
   if(S.stopsSeen===undefined){S.stopsSeen=cur;save()}
   else if(cur>S.stopsSeen){
     var fresh=[];for(var u=S.stopsSeen+1;u<=cur;u++)fresh.push(u);
     S.stopsSeen=cur;save();
     setTimeout(function(){fresh.forEach(function(u){var el=document.getElementById('place-'+u);if(el)playOnce(el,'unlock')})},400);
   }
-  var unl=[0,1,2,3].filter(lieUnlocked).length;
-  h+='<section class="panel"><h2 class="ph" style="font-size:18px">'+ic('spark',26)+'Refugios de Magnar</h2><p style="font-size:16px;margin:8px 0;text-align:center">Cada refugio te ayuda a desmontar una mentira del Rey Demonio.</p><p style="font-size:15px;display:flex;justify-content:space-between"><span>Mentiras liberadas</span><b>'+unl+' de 4</b></p><div class="segs lav" style="grid-template-columns:repeat(4,1fr);margin-top:6px">'+[0,1,2,3].map(function(i){return '<i class="'+(i<unl?'on':'')+'"></i>'}).join('')+'</div></section>';
   h+='<button type="button" class="btn gold full" data-go="rey">'+ic('crown',30)+'<span style="text-align:left;line-height:1.1">Ir con el Rey Demonio</span>'+CHEV+'</button>';
   h+='</div></div>';
   return h;
@@ -1034,7 +1050,7 @@ function renderDesliz(){
 function renderAyuda(){
   var h='<div class="laurel-title" style="padding-top:8px">'+laurel()+'<h1>Cómo funciona</h1>'+laurel(true)+'</div>';
   h+='<button type="button" class="btn teal full" data-act="tutorial"><img src="/assets/characters/lumen/sprites/lumen-idle.webp" width="36" height="36" alt="">Ver el tutorial con Lumen'+CHEV+'</button>';
-  h+='<section class="panel help-list"><p><b>Hoy:</b> cada misión cumplida suma XP y 1 km. El enfoque de 25 min suma 2 km.</p><p><b>Magnar:</b> los km te llevan por los refugios. Cada refugio libera una mentira del Rey Demonio.</p><p><b>Pequeño Monstruo:</b> ábrelo cuando aparezca el impulso. Quédate 20 minutos y deja que se duerma.</p><p><b>Diario:</b> los días libres se suman y nunca vuelven a cero. Un desliz solo enseña qué lo despertó.</p><p><b>Escudos:</b> activarlos es inmediato; quitarlos tarda 20 minutos.</p><p><b>Kalost y Yggdrasil:</b> cada nivel acerca una habilidad nueva. Kalost cambia de equipo en los niveles 5, 10, 20, 35 y 50. Tócalo en Hoy para verlo atacar.</p><p class="muted">Todo se guarda solo en este navegador.</p></section>';
+  h+='<section class="panel help-list"><p><b>Hoy:</b> cada misión cumplida suma XP y 1 km. El enfoque de 25 min suma 2 km.</p><p><b>Magnar:</b> los km te llevan por el Camino. En cada parada aparece un general del Rey Demonio, y sus contratos se aceptan en el Gremio de Aventureros. Al caer los 4 primeros se abren las regiones, y con los 12, la Fortaleza del Velo.</p><p><b>Pequeño Monstruo:</b> ábrelo cuando aparezca el impulso. Quédate 20 minutos y deja que se duerma.</p><p><b>Diario:</b> los días libres se suman y nunca vuelven a cero. Un desliz solo enseña qué lo despertó.</p><p><b>Escudos:</b> activarlos es inmediato; quitarlos tarda 20 minutos.</p><p><b>Kalost y Yggdrasil:</b> cada nivel acerca una habilidad nueva. Kalost cambia de equipo en los niveles 5, 10, 20, 35 y 50. Tócalo en Hoy para verlo atacar.</p><p class="muted">Todo se guarda solo en este navegador.</p></section>';
   h+='<button type="button" class="btn gold full" data-act="back">Volver</button>';
   return h;
 }
@@ -1358,7 +1374,7 @@ function rerenderAny(){var y=window.scrollY;render();window.scrollTo(0,y)}
 // Se ganan con datos que la app ya guarda y nunca se pierden (S.blasones: id → fecha).
 function attrBl(a,name,verb){return {r:a,name:name,how:verb+' hasta 25 puntos.',goal:25,unit:'puntos',v:function(){return S.attrs[a]||0}}}
 function kmBl(r,i){return {r:r,name:STOPS[i].name,how:'Llega a '+STOPS[i].name+' (km '+STOPS[i].km+').',goal:STOPS[i].km,unit:'km',v:function(){return S.km}}}
-function lieBl(r,i,name){return {r:r,name:name,how:'Derrota la mentira del Rey Demonio en '+lieStop(i).name+'.',goal:1,v:function(){return S.lies[i]?1:0}}}
+function lieBl(r,i,name){return {r:r,name:name,how:'Vence a '+stopBoss(lieStop(i)).name+' en '+lieStop(i).name+'.',goal:1,v:function(){return S.lies[i]?1:0}}}
 function calmBl(r,n,name){return {r:r,name:name,how:n===1?'Haz que el Pequeño Monstruo se duerma una vez.':'Haz que el Pequeño Monstruo se duerma '+n+' veces.',goal:n,unit:'veces',v:function(){return S.slept||0}}}
 var BLS=[
   {s:'camino',t:'El camino',l:[kmBl('aldea',1),kmBl('bosque',2),kmBl('puente',3),kmBl('lago',4)]},
