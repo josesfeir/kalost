@@ -36,6 +36,14 @@
           var ci = r.claim.indexOf(b.id); if (ci >= 0) r.claim.splice(ci, 1);
         }
       });
+      // Los generales de las regiones solo se avistan al llegar a su región en el mapa.
+      // Quien los vio antes de tiempo (versión anterior) los vuelve a tener ocultos: solo estaban «vistos».
+      D.BOSSES.forEach(function (b) {
+        var x = r.b[b.id];
+        if (b.act !== 2 || !x || x.st !== 'visto' || canAppear(S, b)) return;
+        delete r.b[b.id];
+        r.inbox = r.inbox.filter(function (m) { return m.id !== b.id; });
+      });
       return r;
     }
     function rec(S, id) { return S.rpg.b[id] || (S.rpg.b[id] = { st: 'oculto', at: {} }); }
@@ -49,7 +57,8 @@
     function canAppear(S, b) {
       if (b.act === 1) return S.km >= b.km && D.BOSSES.filter(function (x) { return x.act === 1 && isWon(S, x); }).length >= b.lie;
       if (b.act === 3) return wonCount(S) >= D.BOSSES.length && S.km >= b.km;
-      if (!act1Done(S)) return false;
+      var g = D.REGIONS.filter(function (x) { return x.id === b.region; })[0];
+      if (!act1Done(S) || S.km < g.km || wonCount(S) < g.need) return false;
       if (b.order === 1) return true;
       return regionBosses(b.region).every(function (x) { return x.act === 1 || x.order !== 1 || isWon(S, x); });
     }

@@ -22,7 +22,24 @@ t('migración con 2 y con 4 mentiras vencidas', () => {
   const S4 = base({ km: 70, lies: [true, true, true, true] }); R.ensure(S4, D1);
   assert.strictEqual(R.wonCount(S4), 4);
   assert.ok(R.act1Done(S4));
-  assert.deepStrictEqual(R.refresh(S4, D1).sort(), ['carcelero', 'cuervo', 'espectro', 'manana']);
+  assert.deepStrictEqual(R.refresh(S4, D1), [], 'las regiones esperan a que llegues en el mapa');
+  S4.km = 120; assert.deepStrictEqual(R.refresh(S4, D1), ['manana'], 'solo el Reino del Foco');
+});
+t('cada región se avista al llegar a ella con sus km y sus generales vencidos', () => {
+  const S = base({ km: 300, lies: [true, true, true, true] }); R.ensure(S, D1);
+  assert.deepStrictEqual(R.refresh(S, D1), ['manana'], 'con 300 km pero 4 vencidos solo se abre el Foco');
+  ['manana', 'perfeccionista'].forEach(id => { S.rpg.b[id] = { st: 'vencido', at: {} }; });
+  assert.deepStrictEqual(R.refresh(S, D1), ['espectro']);
+  S.km = 150; ['espectro', 'hidra'].forEach(id => { S.rpg.b[id] = { st: 'vencido', at: {} }; });
+  assert.deepStrictEqual(R.refresh(S, D1), [], 'el Bosque está libre pero faltan km para las Cumbres');
+});
+t('los generales avistados antes de tiempo vuelven a quedar ocultos', () => {
+  const S = base({ km: 70, lies: [true, true, true, true] }); R.ensure(S, D1);
+  ['manana', 'espectro', 'carcelero', 'cuervo'].forEach(id => { S.rpg.b[id] = { st: 'visto', at: { visto: D1 } }; S.rpg.inbox.push({ t: 'visto', id: id, d: D1 }); });
+  S.km = 120; R.ensure(S, D1);
+  assert.strictEqual(R.stateOf(S, 'manana'), 'visto', 'el Foco ya se alcanzó');
+  ['espectro', 'carcelero', 'cuervo'].forEach(id => assert.strictEqual(R.stateOf(S, id), 'oculto'));
+  assert.deepStrictEqual(S.rpg.inbox.map(m => m.id), ['manana']);
 });
 t('la migración es idempotente', () => {
   const S = base({ km: 70, lies: [true, false, true, false] }); R.ensure(S, D1); R.refresh(S, D1);
@@ -54,13 +71,13 @@ t('el Acto I va en orden: cada general aparece al vencer al anterior', () => {
   S.lies[1] = true; S.km = 40; assert.deepStrictEqual(R.refresh(S, D1), [], 'el tercero también pide sus 45 km');
 });
 t('solo un desafío activo a la vez y pausa sin pérdidas', () => {
-  const S = base({ km: 90, lies: [true, true, true, true] }); R.ensure(S, D1); R.refresh(S, D1);
-  R.recognize(S, 'manana', D1); R.recognize(S, 'cuervo', D1);
+  const S = base({ km: 120, lies: [true, true, true, true] }); R.ensure(S, D1); R.refresh(S, D1);
+  R.recognize(S, 'manana', D1);
   assert.ok(R.accept(S, 'manana', D1).ok);
-  assert.deepStrictEqual(R.accept(S, 'cuervo', D1), { ok: false, reason: 'active', active: 'manana' });
+  assert.deepStrictEqual(R.accept(S, 'susurrador', D1), { ok: false, reason: 'active', active: 'manana' }, 'ni siquiera para entrenar');
   assert.ok(R.pause(S, 'manana'));
   assert.strictEqual(R.stateOf(S, 'manana'), 'reconocido');
-  assert.ok(R.accept(S, 'cuervo', D1).ok);
+  assert.ok(R.accept(S, 'susurrador', D1).ok);
 });
 t('cada prueba se mide con lo que se hace después de aceptar', () => {
   const S = base({ km: 70, lies: [true, true, true, false] }); R.ensure(S, D1); R.refresh(S, D1);
@@ -85,11 +102,11 @@ t('sesiones de 15 y de 25, descanso, tarde, misión nueva y día ligero', () => 
   assert.strictEqual(R.val(S, 'calmday'), 1, 'el día ligero cuenta una vez por día');
 });
 t('el Señor del Mañana se renueva cada día sin pérdidas', () => {
-  const S = base({ km: 70, lies: [true, true, true, true] }); R.ensure(S, D1); R.refresh(S, D1);
+  const S = base({ km: 120, lies: [true, true, true, true] }); R.ensure(S, D1); R.refresh(S, D1);
   R.recognize(S, 'manana', D1); R.accept(S, 'manana', D1);
   S.sessions = 1; // expedición el mismo día
   assert.strictEqual(R.progress(S, 'manana', D1).have, 1);
-  const S2 = base({ km: 70, lies: [true, true, true, true] }); R.ensure(S2, D1); R.refresh(S2, D1);
+  const S2 = base({ km: 120, lies: [true, true, true, true] }); R.ensure(S2, D1); R.refresh(S2, D1);
   R.recognize(S2, 'manana', D1); R.accept(S2, 'manana', D1);
   S2.sessions = 0;
   assert.strictEqual(R.progress(S2, 'manana', D2).have, 0, 'al día siguiente empieza de nuevo');
@@ -98,7 +115,7 @@ t('el Señor del Mañana se renueva cada día sin pérdidas', () => {
   assert.strictEqual(R.stateOf(S2, 'manana'), 'desafio', 'sigue activo, no falla');
 });
 t('el segundo general de una región aparece al vencer al primero; el Rey con los 12', () => {
-  const S = base({ km: 90, lies: [true, true, true, true] }); R.ensure(S, D1); R.refresh(S, D1);
+  const S = base({ km: 120, lies: [true, true, true, true] }); R.ensure(S, D1); R.refresh(S, D1);
   assert.strictEqual(R.stateOf(S, 'perfeccionista'), 'oculto');
   R.recognize(S, 'manana', D1); R.accept(S, 'manana', D1); S.sessions = 1; R.tick(S, D1); R.claim(S, 'manana', D1);
   R.refresh(S, D1);

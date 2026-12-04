@@ -496,8 +496,8 @@ img{display:block;max-width:100%}
 <div id="lvup" hidden><section class="box" role="dialog" aria-modal="true" aria-labelledby="lvup-t"><div id="lvup-body"></div></section></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="rpg-data.js?v=2"></script>
-<script src="rpg.js?v=2"></script>
+<script src="rpg-data.js?v=3"></script>
+<script src="rpg.js?v=3"></script>
 <script>
 (function(){
 'use strict';
@@ -586,13 +586,9 @@ var STOPS=[
   {km:10,name:'Aldea del Alba',lie:0,need:0,spr:'lugar-aldea'},
   {km:25,name:'Bosque de Bruma',lie:1,need:1,spr:'lugar-bosque'},
   {km:45,name:'Puente de Piedra',lie:2,need:2,spr:'lugar-puente'},
-  {km:65,name:'Lago Quieto',lie:3,need:3,spr:'lugar-lago'},
-  {km:120,name:'Reino del Foco',region:'foco',need:4,spr:'region-foco'},
-  {km:165,name:'Bosque de la Calma',region:'calma',need:6,spr:'region-calma'},
-  {km:215,name:'Cumbres del Cuerpo',region:'cuerpo',need:8,spr:'region-cuerpo'},
-  {km:270,name:'Ciudad de los Vínculos',region:'vinculos',need:10,spr:'region-vinculos'},
-  {km:window.KalostRPG.D.REY.km,name:'La Torre',need:12,spr:'lugar-torre'}
-];
+  {km:65,name:'Lago Quieto',lie:3,need:3,spr:'lugar-lago'}
+].concat(window.KalostRPG.D.REGIONS.map(function(g){return {km:g.km,name:g.name,region:g.id,need:g.need,spr:'region-'+g.id}}),
+  [{km:window.KalostRPG.D.REY.km,name:'La Torre',need:12,spr:'lugar-torre'}]);
 function stopOpen(j){return S.km>=STOPS[j].km&&RPG.wonCount(S)>=STOPS[j].need}
 function curStop(){var c=0;for(var j=1;j<STOPS.length&&stopOpen(j);j++)c=j;return c}
 // Km que cuentan en el mapa: no pasan de la siguiente parada mientras esté cerrada.
@@ -1564,8 +1560,9 @@ function ctrRow(b){
 }
 function hideHint(b){
   if(b.act===1)return 'Aparece al llegar a '+lieStop(b.lie).name+' (km '+b.km+').';
-  if(b.act===3)return 'Aparece al vencer a los 12 generales.';
-  if(!RPG.act1Done(S))return 'Aparece al vencer a los 4 generales del Camino.';
+  if(b.act===3)return 'Aparece al vencer a los 12 generales y llegar a la Torre (km '+b.km+').';
+  var g=RD.REGIONS.filter(function(x){return x.id===b.region})[0];
+  if(!RPG.act1Done(S)||S.km<g.km||RPG.wonCount(S)<g.need)return 'Aparece al llegar a '+g.name+' (km '+g.km+', '+g.need+' generales vencidos).';
   return 'Aparece al vencer al otro general de su región.';
 }
 // Eco de la prueba: su hoja si existe; si no, una bolita. Los ya vencidos se ven disueltos.

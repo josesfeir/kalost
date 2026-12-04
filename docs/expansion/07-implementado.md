@@ -10,10 +10,10 @@
 | 6 | El regreso (+20 XP tras 3 días o más fuera), entrenamiento en mazmorras vencidas e interludios del Rey con 6, 9 y 12 generales | `rpg.js` y vista `rey` |
 
 **Pruebas:**
-- **Node:** `node scripts/test-rpg.js` pasa las 17 pruebas: migración, idempotencia, cada tipo de prueba, renovación diaria, un solo desafío, entrenamiento, rangos que no bajan, semanales y especiales, regreso y recorte del registro.
+- **Node:** `node scripts/test-rpg.js` pasa las 20 pruebas: migración, idempotencia, cada tipo de prueba, renovación diaria, un solo desafío, entrenamiento, rangos que no bajan, semanales y especiales, regreso y recorte del registro.
 - **Navegador a tamaño móvil:**
   - usuario nuevo con el tutorial;
-  - usuario con las 4 mentiras vencidas: sube a rango C en una sola ceremonia y ve los generales de las regiones avistados;
+  - usuario con las 4 mentiras vencidas: sube a rango C en una sola ceremonia; los generales de las regiones siguen sellados hasta llegar al Reino del Foco (km 120), y entonces solo se avista el Señor del Mañana;
   - contrato completo del Cuervo: reconocer, aceptar, cumplirlo desde Hoy (marcar y desmarcar no infla el contador), cobrar en el gremio, y luego subida de nivel, blasón y Códice;
   - las vistas Hoy, Enfoque, Magnar, Diario, Escudos, Rey, Gremio, Códice, Blasones y Yggdrasil se renderizan.
 
@@ -21,12 +21,13 @@
 
 - **Rango D:** pide 20 puntos de atributos en total en lugar de «misiones en 5 días distintos». El registro diario empieza hoy, y quien ya llevaba semanas se habría quedado en E sin motivo.
 - **Blasones:** son 40 en total, no 44 (24 + 8 + 4 + 4).
-- **Caché de los scripts:** `rpg-data.js` y `rpg.js` se cargan con `?v=2` porque el servidor cachea los `.js` 7 días. **Hay que subir ese número cada vez que cambien.**
+- **Caché de los scripts:** `rpg-data.js` y `rpg.js` se cargan con `?v=3` porque el servidor cachea los `.js` 7 días. **Hay que subir ese número cada vez que cambien.**
 - **El Camino y la Torre (4 de diciembre):** la Torre es la última parada, porque ahí está el Rey Demonio. Ya no hay huida a la Fortaleza del Velo; su mazmorra se llama «La cima de la Torre» y usa la hoja `fortaleza`.
   - **La ruta tiene 10 paradas hasta el km 340:** Claro 0, Aldea 10, Bosque 25, Puente 45, Lago 65, Reino del Foco 120, Bosque de la Calma 165, Cumbres del Cuerpo 215, Ciudad de los Vínculos 270 y la Torre 340.
   - **Cada parada pide sus km y generales vencidos:** 1, 2 y 3 en el Camino; 4, 6, 8 y 10 en las regiones; y los 12 en la Torre.
   - **Los km nunca se pierden:** si el paso está cerrado, el mapa se queda en la siguiente parada y los km siguen sumando.
   - **El Acto I va en orden:** cada general aparece al vencer al anterior. El Rey aparece con los 12 vencidos y al llegar al km 340.
+  - **Cada región se avista al llegar a ella:** sus generales aparecen al alcanzar su parada (km y generales vencidos, guardados en `REGIONS` de `rpg-data.js`), y el segundo al vencer al primero. Antes aparecían los 4 primeros de golpe al terminar el Acto I; quien los vio así los vuelve a tener ocultos al abrir la app (solo estaban «vistos», no se pierde nada).
 
 ## Pendiente
 

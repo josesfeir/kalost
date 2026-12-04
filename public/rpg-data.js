@@ -2,13 +2,13 @@
 // Solo configuración: la lógica está en rpg.js y el dibujo en index.html. Diseño en docs/expansion/.
 (function (root) {
   var REGIONS = [
-    { id: 'foco', name: 'Reino del Foco', attr: 'foco', color: '#FFD166', guardian: 'Orin, el cartógrafo', spr: 'lugar-torre',
+    { id: 'foco', name: 'Reino del Foco', attr: 'foco', km: 120, need: 4, color: '#FFD166', guardian: 'Orin, el cartógrafo', spr: 'lugar-torre',
       desc: 'Una ciudad-academia dorada de observatorios y faroles ámbar.' },
-    { id: 'calma', name: 'Bosque de la Calma', attr: 'calma', color: '#7CF0C8', guardian: 'Sael, la ermitaña del lago', spr: 'lugar-lago',
+    { id: 'calma', name: 'Bosque de la Calma', attr: 'calma', km: 165, need: 6, color: '#7CF0C8', guardian: 'Sael, la ermitaña del lago', spr: 'lugar-lago',
       desc: 'Un bosque turquesa y lila con luciérnagas y niebla baja.' },
-    { id: 'cuerpo', name: 'Cumbres del Cuerpo', attr: 'cuerpo', color: '#FFB45C', guardian: 'Brann, el herrero', spr: 'lugar-bosque',
+    { id: 'cuerpo', name: 'Cumbres del Cuerpo', attr: 'cuerpo', km: 215, need: 8, color: '#FFB45C', guardian: 'Brann, el herrero', spr: 'lugar-bosque',
       desc: 'Picos nevados con forjas encendidas y puentes colgantes.' },
-    { id: 'vinculos', name: 'Ciudad de los Vínculos', attr: 'vinculos', color: '#FF6FD2', guardian: 'Mira, la posadera', spr: 'lugar-aldea',
+    { id: 'vinculos', name: 'Ciudad de los Vínculos', attr: 'vinculos', km: 270, need: 10, color: '#FF6FD2', guardian: 'Mira, la posadera', spr: 'lugar-aldea',
       desc: 'Una ciudad de puentes y faroles rosas alrededor de una plaza.' }
   ];
 
