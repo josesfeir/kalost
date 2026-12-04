@@ -422,6 +422,13 @@ img{display:block;max-width:100%}
 .regcards b{font-size:15px;line-height:1.1;text-align:center}
 .regcards small{font-size:13px;color:var(--muted)}
 .regcards button.locked{opacity:.55}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.dgrid>*{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:inherit;font:inherit;text-align:center;cursor:pointer}
+.dgrid b{font-size:13px;line-height:1.1}
+.dgrid .oculto{opacity:.6;cursor:default}
+.dgrid .vencido{border-color:var(--teal)}
+.dgrid .desafio{border-color:var(--gold)}
+.dhead{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-top:6px}
 .gcard{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit}
 #lvup{position:fixed;inset:0;z-index:72;display:grid;place-items:center;background:rgba(11,8,28,.86);padding:16px}
 #lvup[hidden]{display:none}
@@ -792,6 +799,21 @@ function renderCampana(){
   h+='</div><button type="button" class="btn teal full" data-go="gremio" style="margin-top:12px">'+ic('sword',26)+'<span style="text-align:left;line-height:1.1">Ver los contratos en el gremio</span>'+CHEV+'</button></section>';
   return h;
 }
+// Las mazmorras de Magnar: las 12 de los generales, por región, y la Fortaleza del Rey.
+function dCell(b){
+  var st=RPG.stateOf(S,b),hid=st==='oculto';
+  var inner=sceneArt(b,70)+'<b>'+(hid?'???':esc(b.dungeon))+'</b>'+(hid?'<small class="muted" style="font-size:12px">Sellada</small>':stChip(st,b));
+  return hid?'<div class="oculto" title="'+esc(hideHint(b))+'">'+inner+'</div>':'<button type="button" class="'+st+'" data-act="rpg-open" data-id="'+b.id+'">'+inner+'</button>';
+}
+function renderMazmorras(){
+  var h='<section class="panel"><h2 class="ph" style="font-size:18px">'+ic('castle',28)+'Mazmorras de Magnar</h2>';
+  RD.REGIONS.forEach(function(g){
+    var bs=RPG.regionBosses(g.id).slice().sort(function(a,b){return a.n-b.n}),won=bs.filter(function(b){return RPG.isWon(S,b)}).length;
+    h+='<p class="dhead"><span style="color:'+g.color+'">'+g.name+'</span><span class="muted">'+won+' de '+bs.length+'</span></p><div class="dgrid">'+bs.map(dCell).join('')+'</div>';
+  });
+  h+='<p class="dhead"><span style="color:#ff6fd2">La Fortaleza del Velo</span></p><div class="dgrid" style="grid-template-columns:minmax(0,1fr)">'+dCell(RD.REY)+'</div>';
+  return h+'</section>';
+}
 function renderMagnar(){
   var cur=0;STOPS.forEach(function(s,i){if(S.km>=s.km)cur=i});
   var last=STOPS[STOPS.length-1].km, n=STOPS.length;
@@ -811,6 +833,7 @@ function renderMagnar(){
   }
   h+='</ol><div class="stack" style="gap:10px">';
   h+='<section class="panel gold" style="text-align:center"><div class="kmbig-place">'+spr('lugar-'+STOP_SPR[cur],placeRow(cur,true,true),112,{fps:4,label:STOPS[cur].name})+'</div><p class="kmbig" style="white-space:nowrap">Km '+S.km+'</p><p style="font-size:17px;margin-top:6px">Nada de lo que caminaste se borra.</p></section>';
+  h+=renderMazmorras();
   h+=renderCampana();
   if(S.stopsSeen===undefined){S.stopsSeen=cur;save()}
   else if(cur>S.stopsSeen){
