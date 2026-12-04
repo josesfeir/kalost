@@ -28,6 +28,7 @@
   - **Los km nunca se pierden:** si el paso está cerrado, el mapa se queda en la siguiente parada y los km siguen sumando.
   - **El Acto I va en orden:** cada general aparece al vencer al anterior. El Rey aparece con los 12 vencidos y al llegar al km 340.
   - **Cada región se avista al llegar a ella:** sus generales aparecen al alcanzar su parada (km y generales vencidos, guardados en `REGIONS` de `rpg-data.js`), y el segundo al vencer al primero. Antes aparecían los 4 primeros de golpe al terminar el Acto I; quien los vio así los vuelve a tener ocultos al abrir la app (solo estaban «vistos», no se pierde nada).
+  - **Solo se ve al siguiente:** en Magnar, el gremio, la pantalla del Rey y el Códice, de los generales sin avistar solo se muestra el siguiente de la campaña, con su pista. El resto no aparece hasta que le toque. Cada región del gremio se abre al llegar a ella, no al terminar el Camino.
 
 ## Pendiente
 

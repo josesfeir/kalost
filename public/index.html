@@ -823,9 +823,10 @@ function renderMazmorras(){
   var h='<section class="panel"><h2 class="ph" style="font-size:18px">'+ic('castle',28)+'Mazmorras de Magnar</h2>';
   RD.REGIONS.forEach(function(g){
     var bs=RPG.regionBosses(g.id).slice().sort(function(a,b){return a.n-b.n}),won=bs.filter(function(b){return RPG.isWon(S,b)}).length;
-    h+='<p class="dhead"><span style="color:'+g.color+'">'+g.name+'</span><span class="muted">'+won+' de '+bs.length+'</span></p><div class="dgrid">'+bs.map(dCell).join('')+'</div>';
+    var vis=campaign().filter(function(b){return b.region===g.id&&shown(b)});
+    h+='<p class="dhead"><span style="color:'+g.color+'">'+g.name+'</span><span class="muted">'+won+' de '+bs.length+'</span></p>'+(vis.length?'<div class="dgrid">'+vis.map(dCell).join('')+'</div>':'<p class="muted" style="font-size:15px;margin:0 0 8px">Bajo la niebla del Rey.</p>');
   });
-  h+='<p class="dhead"><span style="color:#ff6fd2">La Torre del Rey Demonio</span></p><div class="dgrid" style="grid-template-columns:minmax(0,1fr)">'+dCell(RD.REY)+'</div>';
+  h+='<p class="dhead"><span style="color:#ff6fd2">La Torre del Rey Demonio</span></p>'+(shown(RD.REY)?'<div class="dgrid" style="grid-template-columns:minmax(0,1fr)">'+dCell(RD.REY)+'</div>':'<p class="muted" style="font-size:15px;margin:0 0 8px">Bajo la niebla del Rey.</p>');
   return h+'</section>';
 }
 function renderMagnar(){
@@ -1008,7 +1009,7 @@ function renderRey(){
   h+='<section class="panel gold" style="display:flex;align-items:center;gap:14px">'+spr('rey',reyRow,96,reyO)+'<div><h2 style="font-size:23px">El Rey Demonio</h2><p style="font-size:18px">'+reyLine(f,reyWon)+'</p></div></section>';
   h+='<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center"><b style="font-size:21px">Generales vencidos '+f+' / 12</b><div class="segs" style="grid-template-columns:repeat(12,1fr)">'+RD.BOSSES.map(function(b,i){return '<i class="'+(i<f?'on':'')+'"></i>'}).join('')+'</div></div>';
   h+='<button type="button" class="btn gold full" data-go="gremio">'+ic('scroll',32)+'Ver los contratos en el gremio'+CHEV+'</button>';
-  h+='<h2 class="secline" style="justify-content:flex-start">'+ic('crown',30)+'Sus generales</h2><div class="ctrs">'+RD.BOSSES.slice().sort(function(a,b){return a.n-b.n}).map(ctrRow).join('')+ctrRow(RD.REY)+'</div>';
+  h+='<h2 class="secline" style="justify-content:flex-start">'+ic('crown',30)+'Sus generales</h2><div class="ctrs">'+ctrList(campaign())+'</div>';
   h+='<button type="button" class="btn purple full" style="margin-top:12px" data-go="codice">'+ic('book',28)+'Códice de las Verdades</button>';
   return h;
 }
@@ -1553,6 +1554,17 @@ function stChip(st,b){
   if(st==='desafio'||(st==='vencido'&&S.rpg.b[b.id]&&S.rpg.b[b.id].train)){var p=RPG.progress(S,b.id,today());t=(st==='vencido'?'Entrenando ':'')+p.have+' / '+p.need}
   return '<span class="stchip '+st+'">'+t+'</span>';
 }
+// La campaña en orden: el Camino, luego cada región y al final la Torre.
+// De los que faltan por avistar solo se enseña el siguiente; el resto no existe todavía para el jugador.
+function regReached(g){return RPG.act1Done(S)&&S.km>=g.km&&RPG.wonCount(S)>=g.need}
+function campaign(){
+  var a=RD.BOSSES.filter(function(b){return b.act===1}).sort(function(x,y){return x.lie-y.lie});
+  RD.REGIONS.forEach(function(g){a=a.concat(RD.BOSSES.filter(function(b){return b.act===2&&b.region===g.id}).sort(function(x,y){return x.order-y.order}))});
+  return a.concat([RD.REY]);
+}
+function nextHidden(){var c=campaign();for(var i=0;i<c.length;i++)if(RPG.stateOf(S,c[i])==='oculto')return c[i].id;return null}
+function shown(b){return RPG.stateOf(S,b)!=='oculto'||b.id===nextHidden()}
+function ctrList(bs){return bs.filter(shown).map(ctrRow).join('')}
 function ctrRow(b){
   var st=RPG.stateOf(S,b);
   if(st==='oculto')return '<div class="ctr oculto">'+rpgArt({id:'?',region:b.region,name:'Sin avistar'},48)+'<span><b>???</b><small>'+hideHint(b)+'</small></span><span class="stchip">Sin avistar</span></div>';
@@ -1667,11 +1679,11 @@ function gTablero(){
   h+='<section class="panel"><h2 class="ph">'+ic('star',26)+'Encargos especiales</h2><p class="muted" style="font-size:15px">Metas largas por atributo, sin plazo. +'+RD.SPECIAL_XP+' XP por tramo.</p>';
   RPG.specials(S).forEach(function(sp){var a=ATTR[sp.attr];h+='<div class="wk"><span>'+ic(a.icon,20)+' Encargo de '+a.name+(sp.done?' · completo':' · tramo '+['I','II','III','IV','V'][sp.tier]+': <b>'+sp.have+' / '+sp.goal+'</b> puntos')+'</span>'+(sp.ready?'<button type="button" class="btn gold sm" data-act="rpg-special" data-id="'+sp.attr+'">Cobrar</button>':'<span></span>')+(sp.done?'':'<span class="minibar"><i style="width:'+Math.round(sp.have/sp.goal*100)+'%;background:'+a.color+'"></i></span>')+'</div>'});
   h+='</section>';
-  h+='<section class="panel"><h2 class="ph">'+gIco('gremio-deco','estandarte',ic('sword',26))+'Contratos: El Camino</h2><div class="ctrs">'+RD.BOSSES.filter(function(b){return b.act===1}).map(ctrRow).join('')+'</div></section>';
-  h+='<section class="panel"><h2 class="ph">'+ic('castle',26)+'Contratos: las regiones</h2>'+(RPG.act1Done(S)?'':'<p style="font-size:16px;margin-top:4px">Se abren al vencer a los 4 generales del Camino.</p>')+'<div class="regcards">';
-  RD.REGIONS.forEach(function(g){var won=RPG.regionBosses(g.id).filter(function(b){return RPG.isWon(S,b)}).length,open=RPG.act1Done(S);h+='<button type="button" class="'+(open?'':'locked')+'" data-act="rpg-region" data-id="'+g.id+'">'+spr(SPRITES['region-'+g.id]?'region-'+g.id:g.spr,open?(won===3?'here':'ambient'):'locked',64,{fps:4})+'<b>'+g.name+'</b><small>'+won+' de 3 generales</small></button>'});
+  h+='<section class="panel"><h2 class="ph">'+gIco('gremio-deco','estandarte',ic('sword',26))+'Contratos: El Camino</h2><div class="ctrs">'+ctrList(RD.BOSSES.filter(function(b){return b.act===1}).sort(function(x,y){return x.lie-y.lie}))+'</div></section>';
+  h+='<section class="panel"><h2 class="ph">'+ic('castle',26)+'Contratos: las regiones</h2>'+(RPG.act1Done(S)?'':'<p style="font-size:16px;margin-top:4px">Se abren al vencer a los 4 generales del Camino y llegar a cada una en el mapa.</p>')+'<div class="regcards">';
+  RD.REGIONS.forEach(function(g){var won=RPG.regionBosses(g.id).filter(function(b){return RPG.isWon(S,b)}).length,open=regReached(g);h+='<button type="button" class="'+(open?'':'locked')+'" data-act="rpg-region" data-id="'+g.id+'">'+spr(SPRITES['region-'+g.id]?'region-'+g.id:g.spr,open?(won===3?'here':'ambient'):'locked',64,{fps:4})+'<b>'+g.name+'</b><small>'+(open?won+' de 3 generales':'km '+g.km+' · '+g.need+' generales')+'</small></button>'});
   h+='</div></section>';
-  h+='<section class="panel"><h2 class="ph">'+ic('crown',26)+'La Torre del Rey Demonio</h2><div class="ctrs">'+ctrRow(RD.REY)+'</div></section>';
+  h+='<section class="panel"><h2 class="ph">'+ic('crown',26)+'La Torre del Rey Demonio</h2><div class="ctrs">'+ctrList([RD.REY])+'</div></section>';
   return h;
 }
 var GADV=[['rina','Rina, arquera','C'],['bors','Bors, el novato','E'],['teo','Teo, mago aprendiz','D'],['nadia','Nadia, paladina','A']];
@@ -1707,11 +1719,11 @@ function gSala(){
 
 /* ---------- Región ---------- */
 function renderRegion(){
-  var g=RD.REGIONS.filter(function(x){return x.id===GR.region})[0]||RD.REGIONS[0],open=RPG.act1Done(S);
+  var g=RD.REGIONS.filter(function(x){return x.id===GR.region})[0]||RD.REGIONS[0],open=regReached(g);
   var h='<div class="laurel-title" style="padding-top:8px">'+laurel()+'<div><h1>'+g.name+'</h1><p style="font-size:18px;margin-top:4px">'+g.desc+'</p></div>'+laurel(true)+'</div>';
   h+='<section class="panel" style="text-align:center">'+spr(SPRITES['region-'+g.id]?'region-'+g.id:g.spr,!open?'locked':(RPG.regionDone(S,g.id)?'here':'ambient'),120,{fps:4,label:g.name})+'</section>';
-  h+='<section class="panel">'+'<div class="npc">'+(SPRITES.guardianes?'<span aria-hidden="true">'+spr('guardianes',g.id,76,{fps:3})+'</span>':'<span class="av" style="--c:'+g.color+'" aria-hidden="true">'+g.guardian.charAt(0)+'</span>')+'<div><small>'+g.guardian+' · Guardián</small><p>'+(open?(RPG.regionDone(S,g.id)?'Gracias, viajero. Esta región vuelve a ser libre.':'Tres generales del Rey Demonio se esconden en estas tierras. Te esperaba.'):'La niebla del Rey cubre esta región. Vuelve cuando hayas vencido a los 4 generales del Camino.')+'</p></div></div></section>';
-  h+='<div class="ctrs">'+RPG.regionBosses(g.id).map(ctrRow).join('')+'</div>';
+  h+='<section class="panel">'+'<div class="npc">'+(SPRITES.guardianes?'<span aria-hidden="true">'+spr('guardianes',g.id,76,{fps:3})+'</span>':'<span class="av" style="--c:'+g.color+'" aria-hidden="true">'+g.guardian.charAt(0)+'</span>')+'<div><small>'+g.guardian+' · Guardián</small><p>'+(open?(RPG.regionDone(S,g.id)?'Gracias, viajero. Esta región vuelve a ser libre.':'Tres generales del Rey Demonio se esconden en estas tierras. Te esperaba.'):'La niebla del Rey cubre esta región. Vuelve cuando llegues por el camino: km '+g.km+' y '+g.need+' generales vencidos.')+'</p></div></div></section>';
+  h+='<div class="ctrs">'+ctrList(campaign().filter(function(b){return b.region===g.id}))+'</div>';
   return h+'<button type="button" class="btn gold full" style="margin-top:12px" data-act="back">Volver</button>';
 }
 
@@ -1754,7 +1766,7 @@ function renderCodice(){
   var h='<div class="laurel-title" style="padding-top:8px">'+laurel()+'<div><h1>Códice de las Verdades</h1><p style="font-size:18px;margin-top:4px">'+n+' de 13 páginas · Para releer en un mal momento</p></div>'+laurel(true)+'</div>'+(SPRITES['objetos-rpg']?'<div style="text-align:center">'+spr('objetos-rpg','codice',96,{frame:3,label:'El Códice de las Verdades'})+'</div>':'')+'<div class="stack" style="gap:8px">';
   RD.BOSSES.slice().sort(function(a,b){return a.n-b.n}).concat([RD.REY]).forEach(function(b){
     var st=RPG.stateOf(S,b);
-    if(st==='oculto'){h+='<div class="cx"><h3>Página '+b.n+' · ???</h3><small>'+hideHint(b)+'</small></div>';return}
+    if(st==='oculto'){if(b.id===nextHidden())h+='<div class="cx"><h3>Página '+b.n+' · ???</h3><small>'+hideHint(b)+'</small></div>';return}
     h+='<div class="cx '+st+'"><h3>'+b.n+'. '+esc(b.name)+'</h3><small>'+(b.region?regionOf(b).name:'La Torre')+' · '+esc(b.dungeon)+'</small><p style="font-size:16px;margin-top:6px">La mentira: '+b.say+'</p>'+(st==='vencido'?'<p class="truthq">'+esc(b.truth)+'</p>':'<p class="muted" style="font-size:15px;margin-top:4px">La verdad aparece al vencerlo.</p>')+'</div>';
   });
   return h+'</div><button type="button" class="btn gold full" style="margin-top:12px" data-act="back">Volver</button>';
