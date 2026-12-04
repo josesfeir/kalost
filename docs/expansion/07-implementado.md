@@ -21,7 +21,12 @@
 
 - **Rango D:** pide 20 puntos de atributos en total en lugar de «misiones en 5 días distintos». El registro diario empieza hoy, y quien ya llevaba semanas se habría quedado en E sin motivo.
 - **Blasones:** son 40 en total, no 44 (24 + 8 + 4 + 4).
-- **Caché de los scripts:** `rpg-data.js` y `rpg.js` se cargan con `?v=1` porque el servidor cachea los `.js` 7 días. **Hay que subir ese número cada vez que cambien.**
+- **Caché de los scripts:** `rpg-data.js` y `rpg.js` se cargan con `?v=2` porque el servidor cachea los `.js` 7 días. **Hay que subir ese número cada vez que cambien.**
+- **El Camino y la Torre (4 de diciembre):** la Torre es la última parada, porque ahí está el Rey Demonio. Ya no hay huida a la Fortaleza del Velo; su mazmorra se llama «La cima de la Torre» y usa la hoja `fortaleza`.
+  - **La ruta tiene 10 paradas hasta el km 340:** Claro 0, Aldea 10, Bosque 25, Puente 45, Lago 65, Reino del Foco 120, Bosque de la Calma 165, Cumbres del Cuerpo 215, Ciudad de los Vínculos 270 y la Torre 340.
+  - **Cada parada pide sus km y generales vencidos:** 1, 2 y 3 en el Camino; 4, 6, 8 y 10 en las regiones; y los 12 en la Torre.
+  - **Los km nunca se pierden:** si el paso está cerrado, el mapa se queda en la siguiente parada y los km siguen sumando.
+  - **El Acto I va en orden:** cada general aparece al vencer al anterior. El Rey aparece con los 12 vencidos y al llegar al km 340.
 
 ## Pendiente
 

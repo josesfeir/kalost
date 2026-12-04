@@ -47,17 +47,23 @@ t('flujo completo del Acto I: visto, reconocido, desafío, cumplido, cobrado', (
   assert.strictEqual(S.lies[0], true);
   assert.strictEqual(R.claim(S, 'susurrador', D1), null, 'no se cobra dos veces');
 });
+t('el Acto I va en orden: cada general aparece al vencer al anterior', () => {
+  const S = base({ km: 70 }); R.ensure(S, D1);
+  assert.deepStrictEqual(R.refresh(S, D1), ['susurrador'], 'con 70 km y nada vencido solo aparece el primero');
+  S.lies[0] = true; assert.deepStrictEqual(R.refresh(S, D1), ['hipnotizador']);
+  S.lies[1] = true; S.km = 40; assert.deepStrictEqual(R.refresh(S, D1), [], 'el tercero también pide sus 45 km');
+});
 t('solo un desafío activo a la vez y pausa sin pérdidas', () => {
-  const S = base({ km: 30 }); R.ensure(S, D1); R.refresh(S, D1);
-  R.recognize(S, 'susurrador', D1); R.recognize(S, 'hipnotizador', D1);
-  assert.ok(R.accept(S, 'susurrador', D1).ok);
-  assert.deepStrictEqual(R.accept(S, 'hipnotizador', D1), { ok: false, reason: 'active', active: 'susurrador' });
-  assert.ok(R.pause(S, 'susurrador'));
-  assert.strictEqual(R.stateOf(S, 'susurrador'), 'reconocido');
-  assert.ok(R.accept(S, 'hipnotizador', D1).ok);
+  const S = base({ km: 90, lies: [true, true, true, true] }); R.ensure(S, D1); R.refresh(S, D1);
+  R.recognize(S, 'manana', D1); R.recognize(S, 'cuervo', D1);
+  assert.ok(R.accept(S, 'manana', D1).ok);
+  assert.deepStrictEqual(R.accept(S, 'cuervo', D1), { ok: false, reason: 'active', active: 'manana' });
+  assert.ok(R.pause(S, 'manana'));
+  assert.strictEqual(R.stateOf(S, 'manana'), 'reconocido');
+  assert.ok(R.accept(S, 'cuervo', D1).ok);
 });
 t('cada prueba se mide con lo que se hace después de aceptar', () => {
-  const S = base({ km: 70 }); R.ensure(S, D1); R.refresh(S, D1);
+  const S = base({ km: 70, lies: [true, true, true, false] }); R.ensure(S, D1); R.refresh(S, D1);
   R.ev(S, 'quest', { attr: 'foco' }, D1); // antes de aceptar: no cuenta
   R.recognize(S, 'eterno', D1); R.accept(S, 'eterno', D1);
   assert.strictEqual(R.progress(S, 'eterno', D1).have, 0);
@@ -99,11 +105,13 @@ t('el segundo general de una región aparece al vencer al primero; el Rey con lo
   assert.strictEqual(R.stateOf(S, 'perfeccionista'), 'visto');
   D.BOSSES.forEach(b => { if (!R.isWon(S, b)) { S.rpg.b[b.id] = { st: 'vencido', at: {} }; } });
   R.refresh(S, D1);
+  assert.strictEqual(R.stateOf(S, 'rey'), 'oculto', 'con los 12 pero sin llegar a la Torre, el Rey no aparece');
+  S.km = D.REY.km; R.refresh(S, D1);
   assert.strictEqual(R.stateOf(S, 'rey'), 'visto');
   assert.strictEqual(R.regionsFree(S), 4);
 });
 t('la Gran Expedición pide los 4 atributos y una expedición', () => {
-  const S = base({ km: 90, lies: [true, true, true, true] }); R.ensure(S, D1);
+  const S = base({ km: D.REY.km, lies: [true, true, true, true] }); R.ensure(S, D1);
   D.BOSSES.forEach(b => { S.rpg.b[b.id] = { st: 'vencido', at: {} }; }); R.refresh(S, D1);
   R.recognize(S, 'rey', D1); R.accept(S, 'rey', D1);
   ['foco', 'calma', 'cuerpo'].forEach(a => R.ev(S, 'quest', { attr: a }, D1));

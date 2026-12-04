@@ -47,8 +47,8 @@
     function regionsFree(S) { return D.REGIONS.filter(function (g) { return regionDone(S, g.id); }).length; }
     function act1Done(S) { return D.BOSSES.every(function (b) { return b.act !== 1 || isWon(S, b); }); }
     function canAppear(S, b) {
-      if (b.act === 1) return S.km >= b.km;
-      if (b.act === 3) return wonCount(S) >= D.BOSSES.length;
+      if (b.act === 1) return S.km >= b.km && D.BOSSES.filter(function (x) { return x.act === 1 && isWon(S, x); }).length >= b.lie;
+      if (b.act === 3) return wonCount(S) >= D.BOSSES.length && S.km >= b.km;
       if (!act1Done(S)) return false;
       if (b.order === 1) return true;
       return regionBosses(b.region).every(function (x) { return x.act === 1 || x.order !== 1 || isWon(S, x); });

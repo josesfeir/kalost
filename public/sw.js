@@ -1,8 +1,8 @@
 // Service worker de Kalost: permite abrir la app sin conexión y muestra los recordatorios.
 // La API y el perfil de iPhone nunca se guardan en caché.
-// v25: mazmorras de Magnar en la vista Magnar.
-const CACHE = 'kalost-v25';
-const SHELL = ['/', '/index.html', '/rpg-data.js?v=1', '/rpg.js?v=1', '/manifest.webmanifest', '/icons/icon-64.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
+// v26: el Camino llega a la Torre (km 340) y cada parada pide km y generales vencidos.
+const CACHE = 'kalost-v26';
+const SHELL = ['/', '/index.html', '/rpg-data.js?v=2', '/rpg.js?v=2', '/manifest.webmanifest', '/icons/icon-64.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -64,9 +64,9 @@
       trial: { c: 'days', n: 7, go: 'hoy', text: 'Completa misiones en 7 días distintos, sin plazo.' } }
   ];
 
-  var REY = { id: 'rey', n: 13, region: null, act: 3, name: 'El Rey Demonio', dungeon: 'La Fortaleza del Velo', ecos: 'Velos',
+  var REY = { id: 'rey', n: 13, region: null, act: 3, km: 340, name: 'El Rey Demonio', dungeon: 'La cima de la Torre', ecos: 'Velos',
     say: '«Tú eres tus pensamientos.»', truth: 'No tengo que creer todo lo que pienso.', trap: 'Si lo pienso, debe ser verdad.',
-    story: 'Alimentó las doce mentiras desde su trono. Sin sus generales, solo le queda el velo que cubre su fortaleza.',
+    story: 'Alimentó las doce mentiras desde su trono. Sin sus generales, solo le queda el velo que cubre su torre.',
     trial: { c: 'gran', n: 5, go: 'hoy', text: 'La Gran Expedición: completa una misión de Foco, una de Calma, una de Cuerpo, una de Vínculos y una expedición de enfoque. Sin plazo.' },
     reward: { xp: 200, km: 5 } };
 
