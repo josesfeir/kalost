@@ -12,7 +12,7 @@ Lee primero `CLAUDE.md`, `docs/PROJECT_AUDIT.md`, `docs/ASSET_EXTRACTION_SPEC.md
 5. No edites archivos ni generes assets hasta completar esta fase y mostrar el plan.
 
 ### Fase 1 — inventario de fuentes
-1. Revisa todas las imágenes `references/REF-*.png`.
+1. Revisa todas las imágenes `references/REF-*.webp`.
 2. Construye un inventario por recurso con recorte candidato, referencia de origen, confianza y notas.
 3. Separa recursos que son sprites aislables de los que son ilustraciones compuestas o fondos.
 4. Marca las zonas donde el texto, los marcos o los elementos se solapan.

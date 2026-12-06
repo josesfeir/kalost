@@ -25,7 +25,7 @@ const METHODS = ['crop', 'manual_reconstruction', 'existing_asset'];
 const refDir = path.join(root, 'references');
 const refHashes = new Map();
 if (fs.existsSync(refDir)) for (const f of fs.readdirSync(refDir)) {
-  if (f.endsWith('.png')) refHashes.set(crypto.createHash('sha1').update(fs.readFileSync(path.join(refDir, f))).digest('hex'), f);
+  if (/\.(png|webp)$/.test(f)) refHashes.set(crypto.createHash('sha1').update(fs.readFileSync(path.join(refDir, f))).digest('hex'), f);
 }
 const REF_SIZES = new Set(['852x1846', '1536x1024']);
 

@@ -1,22 +1,22 @@
 ﻿id,file,original_filename,width,height,mode,category,usage
-REF-01,references/REF-01_escudos_-bloqueo-pixel-rpg.png,Escudos_ Bloqueo Pixel RPG.png,852,1846,RGBA,ui_screen,Referencia visual; no importar la lámina completa como sprite.
-REF-02,references/REF-02_diario-pixelado-del-reto-privado-1.png,Diario pixelado del reto privado(1).png,852,1846,RGBA,ui_screen,Referencia visual; no importar la lámina completa como sprite.
-REF-03,references/REF-03_registro-de-desliz-en-el-campamento-nocturno-1.png,Registro de desliz en el campamento nocturno(1).png,852,1846,RGBA,ui_screen,Referencia visual; no importar la lámina completa como sprite.
-REF-04,references/REF-04_pantalla-rpg_-cuestionar-una-mentira.png,Pantalla RPG_ Cuestionar una mentira.png,852,1846,RGBA,ui_screen,Referencia visual; no importar la lámina completa como sprite.
-REF-05,references/REF-05_rey-demonio_-las-mentiras-de-la-torre.png,Rey Demonio_ Las Mentiras de la Torre.png,852,1846,RGBA,character_screen,Referencia visual; no importar la lámina completa como sprite.
-REF-06,references/REF-06_peque-o-monstruo_-gu-a-del-impulso.png,Pequeño Monstruo_ Guía del Impulso.png,852,1846,RGBA,character_screen,Referencia visual; no importar la lámina completa como sprite.
-REF-07,references/REF-07_mapa-de-magnar_-camino-a-la-torre.png,Mapa de Magnar_ Camino a la Torre.png,852,1846,RGBA,world_map_screen,Referencia visual; no importar la lámina completa como sprite.
-REF-08,references/REF-08_expedici-n-de-enfoque-en-ruinas-nocturnas-1.png,Expedición de enfoque en ruinas nocturnas(1).png,852,1846,RGBA,ui_screen,Referencia visual; no importar la lámina completa como sprite.
-REF-09,references/REF-09_panel-de-kalost_-mag_nar-y-misiones-de-hoy-2.png,Panel de Kalost_ Mag_nar y misiones de hoy-2.png,852,1846,RGBA,home_screen,Referencia visual; no importar la lámina completa como sprite.
-REF-10,references/REF-10_interfaz-pixel-art-de-rpg-fant-stico-1.png,Interfaz pixel art de RPG fantástico-1.png,852,1846,RGBA,ui_screen,Referencia visual; no importar la lámina completa como sprite.
-REF-11,references/REF-11_hoja-de-recursos-pixel-art-de-kalost-11.png,Hoja de recursos pixel art de Kalost-11.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
-REF-12,references/REF-12_hoja-de-recursos-pixel-art-de-kalost-10.png,Hoja de recursos pixel art de Kalost-10.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
-REF-13,references/REF-13_hoja-pixel-art-del-reino-de-magnar-9.png,Hoja Pixel Art del Reino de Magnar-9.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
-REF-14,references/REF-14_gu-a-pixel-art-de-kalost-rpg-8.png,Guía Pixel Art de Kalost RPG-8.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
-REF-15,references/REF-15_hoja-de-recursos-pixel-art-de-magnar-7.png,Hoja de recursos pixel art de Magnar-7.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
-REF-16,references/REF-16_hoja-de-recursos-de-kalost_-reino-de-magnar-6.png,Hoja de recursos de Kalost_ Reino de Magnar-6.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
-REF-17,references/REF-17_hoja-de-recursos-pixel-art-de-kalost-5.png,Hoja de recursos pixel art de Kalost-5.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
-REF-18,references/REF-18_hoja-de-recursos-pixel-art-de-kalost-4.png,Hoja de recursos pixel art de Kalost-4.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
-REF-19,references/REF-19_panel-de-recursos-pixel-art-de-kalost-3.png,Panel de recursos pixel art de Kalost-3.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
-REF-20,references/REF-20_hoja-de-recursos-pixel-art-de-kalost-2.png,Hoja de recursos pixel art de Kalost-2.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
-REF-21,references/REF-21_kalost_-gu-a-pixel-de-aventuras-1.png,Kalost_ Guía Pixel de Aventuras-1.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
+REF-01,references/REF-01_escudos_-bloqueo-pixel-rpg.webp,Escudos_ Bloqueo Pixel RPG.png,852,1846,RGBA,ui_screen,Referencia visual; no importar la lámina completa como sprite.
+REF-02,references/REF-02_diario-pixelado-del-reto-privado-1.webp,Diario pixelado del reto privado(1).png,852,1846,RGBA,ui_screen,Referencia visual; no importar la lámina completa como sprite.
+REF-03,references/REF-03_registro-de-desliz-en-el-campamento-nocturno-1.webp,Registro de desliz en el campamento nocturno(1).png,852,1846,RGBA,ui_screen,Referencia visual; no importar la lámina completa como sprite.
+REF-04,references/REF-04_pantalla-rpg_-cuestionar-una-mentira.webp,Pantalla RPG_ Cuestionar una mentira.png,852,1846,RGBA,ui_screen,Referencia visual; no importar la lámina completa como sprite.
+REF-05,references/REF-05_rey-demonio_-las-mentiras-de-la-torre.webp,Rey Demonio_ Las Mentiras de la Torre.png,852,1846,RGBA,character_screen,Referencia visual; no importar la lámina completa como sprite.
+REF-06,references/REF-06_peque-o-monstruo_-gu-a-del-impulso.webp,Pequeño Monstruo_ Guía del Impulso.png,852,1846,RGBA,character_screen,Referencia visual; no importar la lámina completa como sprite.
+REF-07,references/REF-07_mapa-de-magnar_-camino-a-la-torre.webp,Mapa de Magnar_ Camino a la Torre.png,852,1846,RGBA,world_map_screen,Referencia visual; no importar la lámina completa como sprite.
+REF-08,references/REF-08_expedici-n-de-enfoque-en-ruinas-nocturnas-1.webp,Expedición de enfoque en ruinas nocturnas(1).png,852,1846,RGBA,ui_screen,Referencia visual; no importar la lámina completa como sprite.
+REF-09,references/REF-09_panel-de-kalost_-mag_nar-y-misiones-de-hoy-2.webp,Panel de Kalost_ Mag_nar y misiones de hoy-2.png,852,1846,RGBA,home_screen,Referencia visual; no importar la lámina completa como sprite.
+REF-10,references/REF-10_interfaz-pixel-art-de-rpg-fant-stico-1.webp,Interfaz pixel art de RPG fantástico-1.png,852,1846,RGBA,ui_screen,Referencia visual; no importar la lámina completa como sprite.
+REF-11,references/REF-11_hoja-de-recursos-pixel-art-de-kalost-11.webp,Hoja de recursos pixel art de Kalost-11.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
+REF-12,references/REF-12_hoja-de-recursos-pixel-art-de-kalost-10.webp,Hoja de recursos pixel art de Kalost-10.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
+REF-13,references/REF-13_hoja-pixel-art-del-reino-de-magnar-9.webp,Hoja Pixel Art del Reino de Magnar-9.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
+REF-14,references/REF-14_gu-a-pixel-art-de-kalost-rpg-8.webp,Guía Pixel Art de Kalost RPG-8.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
+REF-15,references/REF-15_hoja-de-recursos-pixel-art-de-magnar-7.webp,Hoja de recursos pixel art de Magnar-7.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
+REF-16,references/REF-16_hoja-de-recursos-de-kalost_-reino-de-magnar-6.webp,Hoja de recursos de Kalost_ Reino de Magnar-6.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
+REF-17,references/REF-17_hoja-de-recursos-pixel-art-de-kalost-5.webp,Hoja de recursos pixel art de Kalost-5.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
+REF-18,references/REF-18_hoja-de-recursos-pixel-art-de-kalost-4.webp,Hoja de recursos pixel art de Kalost-4.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
+REF-19,references/REF-19_panel-de-recursos-pixel-art-de-kalost-3.webp,Panel de recursos pixel art de Kalost-3.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
+REF-20,references/REF-20_hoja-de-recursos-pixel-art-de-kalost-2.webp,Hoja de recursos pixel art de Kalost-2.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.
+REF-21,references/REF-21_kalost_-gu-a-pixel-de-aventuras-1.webp,Kalost_ Guía Pixel de Aventuras-1.png,1536,1024,RGBA,sprite_reference_sheet,Referencia visual; no importar la lámina completa como sprite.

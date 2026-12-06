@@ -19,8 +19,16 @@ const PNG = require('./lib/png');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'public', 'assets');
 const REFS = {
-  'REF-14': 'references/REF-14_gu-a-pixel-art-de-kalost-rpg-8.png'
+  'REF-14': 'references/REF-14_gu-a-pixel-art-de-kalost-rpg-8.webp'
 };
+
+// Las láminas están en WebP sin pérdida; se pasan a un PNG temporal con ffmpeg para leerlas.
+function readRef(p) {
+  if (!p.endsWith('.webp')) return PNG.read(p);
+  const tmp = path.join(require('os').tmpdir(), path.basename(p, '.webp') + '.png');
+  require('child_process').execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', p, tmp]);
+  return PNG.read(tmp);
+}
 
 // box = [x, y, ancho, alto] en píxeles de la lámina. tol = tolerancia de color del fondo.
 const S = (id, dir, ref, box, extra = {}) => ({ id, dir, ref, box, mode: 'sprite', ...extra });
@@ -158,7 +166,7 @@ function trim(img, pad = 1) {
 const cache = {};
 const manifest = { version: 1, project: 'Kalost', world: 'Magnar', generatedBy: 'scripts/extract-assets.js', assets: [] };
 for (const a of ASSETS) {
-  const ref = cache[a.ref] || (cache[a.ref] = PNG.read(path.join(ROOT, REFS[a.ref])));
+  const ref = cache[a.ref] || (cache[a.ref] = readRef(path.join(ROOT, REFS[a.ref])));
   const [x, y, w, h] = a.box;
   let img = PNG.crop(ref, x, y, w, h);
   let bg = null, finalBox = a.box;
