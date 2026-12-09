@@ -192,7 +192,7 @@
   ]
  },
  "kalost-6": {
-  "src": "/assets/characters/kalost/anim/kalost-6.webp",
+  "src": "/assets/characters/kalost/anim/kalost-6b.webp",
   "w": 220,
   "h": 220,
   "cols": 4,
@@ -945,6 +945,30 @@
    "estandarte",
    "farol",
    "vitrina"
+  ]
+ },
+ "papa": {
+  "src": "/assets/characters/papa/papa.webp",
+  "w": 206,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "habla",
+   "bendice",
+   "corona"
+  ]
+ },
+ "lugar-catedral": {
+  "src": "/assets/environments/magnar/anim/catedral.webp",
+  "w": 163,
+  "h": 160,
+  "cols": 4,
+  "rows": [
+   "ambient",
+   "locked",
+   "unlock",
+   "here"
   ]
  }
 }

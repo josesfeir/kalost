@@ -1,7 +1,7 @@
 // Service worker de Kalost: permite abrir la app sin conexión y muestra los recordatorios.
 // La API y el perfil de iPhone nunca se guardan en caché.
-// v26: el Camino llega a la Torre (km 340) y cada parada pide km y generales vencidos.
-const CACHE = 'kalost-v28';
+// v29: la Coronación, la catedral de Magnar y el espadón del Rey.
+const CACHE = 'kalost-v29';
 const SHELL = ['/', '/index.html', '/rpg-data.js?v=3', '/rpg.js?v=3', '/manifest.webmanifest', '/icons/icon-64.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

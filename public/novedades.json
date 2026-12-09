@@ -1,10 +1,10 @@
 {
-  "version": "2026.12.01",
-  "title": "El Gremio de Aventureros",
-  "push": "Abrió el Gremio de Aventureros en Magnar: contratos contra los generales del Rey Demonio, rangos y encargos semanales.",
+  "version": "2026.12.09",
+  "title": "La Coronación",
+  "push": "Kalost ya puede ser coronado: al llegar al nivel 50 el Papa lo corona Rey de Magnar en la nueva catedral.",
   "items": [
-    "El Gremio de Aventureros abre en el Claro del Despertar (Magnar): recepción, tablero, registro, archivo y trofeos.",
-    "El Rey Demonio tiene 12 generales. Cada uno cae con una acción real, no solo respondiendo. Tus mentiras ya vencidas siguen vencidas.",
-    "Rangos de aventurero de E a S, encargos semanales sin castigo y el Códice de las Verdades."
+    "Al llegar al nivel 50, el Papa corona a Kalost Rey de Magnar en la catedral.",
+    "La Catedral de Magnar aparece en Magnar. Duerme bajo la niebla hasta tu coronación y después puedes revivir la ceremonia.",
+    "El Rey de Magnar estrena un espadón gigante."
   ]
 }

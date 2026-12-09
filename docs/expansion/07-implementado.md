@@ -17,6 +17,8 @@
   - contrato completo del Cuervo: reconocer, aceptar, cumplirlo desde Hoy (marcar y desmarcar no infla el contador), cobrar en el gremio, y luego subida de nivel, blasón y Códice;
   - las vistas Hoy, Enfoque, Magnar, Diario, Escudos, Rey, Gremio, Códice, Blasones y Yggdrasil se renderizan.
 
+- **La Coronación (9 de diciembre):** al llegar al nivel 50 la ventana de subida de nivel se convierte en la Coronación: cuatro escenas en la catedral, la bendición del Papa y la evolución a Rey de Magnar con el espadón nuevo. La **Catedral de Magnar** aparece en Magnar bajo el Gremio: con niebla hasta el nivel 50 (dice cuántos niveles faltan) y después abierta, con un toque para revivir la ceremonia. Guarda `S.coronado` y `S.catedralSeen` (claves nuevas, opcionales). Probado en el navegador: del nivel 49 al 50, la tarjeta abierta y cerrada, y revivir la coronación.
+
 ## Cambios respecto al diseño
 
 - **Rango D:** pide 20 puntos de atributos en total en lugar de «misiones en 5 días distintos». El registro diario empieza hoy, y quien ya llevaba semanas se habría quedado en E sin motivo.
