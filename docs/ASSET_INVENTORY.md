@@ -199,10 +199,10 @@ Cuatro imágenes hechas con ChatGPT a partir de `docs/expansion/08-prompts-coron
 
 | Recurso | Origen | Salida | Celda | Filas | Uso |
 |---|---|---|---|---|---|
-| Rey de Magnar con espadón | `kalost-6-espadon.webp` | `assets/characters/kalost/anim/kalost-6b.webp` | 220×220 (celda entera, como las demás evoluciones) | idle, walk, attack, levelup | Sustituye a `kalost-6.webp`. El nombre cambia para saltar la caché de 7 días. La hoja anterior sigue en `design/sprites-src/kalost-6.webp` y en git. |
+| Rey de Magnar con espadón | `kalost-6-espadon.webp` | `assets/characters/kalost/anim/kalost-6c.webp` | 220×220 (celda entera, como las demás evoluciones) | idle, walk, attack, levelup | Sustituye a `kalost-6.webp` (después `kalost-6b.webp`). El nombre cambia para saltar la caché de 7 días. La hoja anterior sigue en `design/sprites-src/kalost-6.webp` y en git. |
 | El Papa | `papa.webp` | `assets/characters/papa/papa.webp` | 206×220 | idle, habla, bendice, corona | `bendice` en la bendición final de la Coronación; `habla` en la tarjeta de la catedral. |
 | Catedral de Magnar | `lugar-catedral.webp` | `assets/environments/magnar/anim/catedral.webp` | 163×160 | ambient, locked, unlock, here | `locked` con niebla antes del nivel 50; `unlock` una vez la primera vez que se abre; después `here`. |
 | Coronación (banner) | `banner-coronacion.webp` (1536×1024) | `img/coronacion.webp` (1536×1024, WebP 0.86) | 4 escenas de 768×512 | arrodillado, corona alzada, coronación, «¡Viva el Rey!» | Se muestran una tras otra (2,8 s cada una, fundido) en la ventana de la Coronación. |
 
 - **Recorte:** igual que las hojas anteriores: una caja común para las 16 celdas y altura de 220 px (160 px la catedral). Ninguna celda trae restos de la vecina (revisado sobre fondo magenta).
-- **Nota del arte:** en la fila `walk` el Rey lleva además una espada pequeña en la mano, como la generó ChatGPT. No se retocó.
+- **Rey, versión del 12 de diciembre:** hoja nueva (`Héroe pixel art con espadón gigante.png`, guardada sobre `kalost-6-espadon.webp`). En la fila `walk` ahora lleva el espadón en la mano en lugar de una espada pequeña. Salida `kalost-6c.webp`; el nombre cambia otra vez para saltar la caché.
