@@ -19,11 +19,18 @@
 
 - **La Coronación (9 de diciembre):** al llegar al nivel 50 la ventana de subida de nivel se convierte en la Coronación: cuatro escenas en la catedral, la bendición del Papa y la evolución a Rey de Magnar con el espadón nuevo. La **Catedral de Magnar** aparece en Magnar bajo el Gremio: con niebla hasta el nivel 50 (dice cuántos niveles faltan) y después abierta, con un toque para revivir la ceremonia. Guarda `S.coronado` y `S.catedralSeen` (claves nuevas, opcionales). Probado en el navegador: del nivel 49 al 50, la tarjeta abierta y cerrada, y revivir la coronación.
 
+- **TDAH y Reto privado (16 de diciembre):**
+  - **Pequeño Monstruo:** antes de la cuenta atrás pregunta con un toque qué busca el cerebro (aburrimiento, estrés o ansiedad, soledad, cansancio o automatismo por señal) y propone 3 salidas físicas de menos de un minuto. La frase cambia sola cada 30 s con recordatorios sin culpa: el vacío es el monstruo pasando hambre, no una necesidad. Si hay aliado guardado, sale el botón para escribirle.
+  - **Mentiras nuevas** (`rpg-data.js`, sin nombrar el reto): el Hipnotizador («te relajas y te concentras mejor»), el Devorador («ese vacío es hambre de verdad») y el Eterno («dejarlo es un sacrificio, mejor modéralo»).
+  - **Desliz:** mensaje que corta el ciclo de vergüenza y registro en 2 toques: la señal (hora, aparato o lugar) y la emoción. Alimenta «Cuándo despierta». Los km, la XP y los días libres no cambian.
+  - **Diario:** 3 barreras nuevas (nada de móvil en la cama, escala de grises por la noche, pantallas en zonas comunes), **Aliado de Escudo** con mensaje listo de un toque (`S.ally`, solo en el navegador; usa el menú de compartir del teléfono, o SMS si no lo hay) y la tarjeta plegable «Cómo se recupera tu cerebro», que marca la fase según los días libres.
+  - Probado en el navegador: selector y micro-acciones, aliado guardado, desliz con señal y emoción, y la tarjeta del cerebro.
+
 ## Cambios respecto al diseño
 
 - **Rango D:** pide 20 puntos de atributos en total en lugar de «misiones en 5 días distintos». El registro diario empieza hoy, y quien ya llevaba semanas se habría quedado en E sin motivo.
 - **Blasones:** son 40 en total, no 44 (24 + 8 + 4 + 4).
-- **Caché de los scripts:** `rpg-data.js` y `rpg.js` se cargan con `?v=3` porque el servidor cachea los `.js` 7 días. **Hay que subir ese número cada vez que cambien.**
+- **Caché de los scripts:** `rpg-data.js` y `rpg.js` se cargan con `?v=4` porque el servidor cachea los `.js` 7 días. **Hay que subir ese número cada vez que cambien.**
 - **El Camino y la Torre (4 de diciembre):** la Torre es la última parada, porque ahí está el Rey Demonio. Ya no hay huida a la Fortaleza del Velo; su mazmorra se llama «La cima de la Torre» y usa la hoja `fortaleza`.
   - **La ruta tiene 10 paradas hasta el km 340:** Claro 0, Aldea 10, Bosque 25, Puente 45, Lago 65, Reino del Foco 120, Bosque de la Calma 165, Cumbres del Cuerpo 215, Ciudad de los Vínculos 270 y la Torre 340.
   - **Cada parada pide sus km y generales vencidos:** 1, 2 y 3 en el Camino; 4, 6, 8 y 10 en las regiones; y los 12 en la Torre.

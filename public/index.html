@@ -290,6 +290,12 @@ img{display:block;max-width:100%}
 .stat3 b{grid-column:2;font-family:var(--f-title);font-weight:900;font-size:30px;color:var(--teal);line-height:1}
 .stat3 .ico{grid-row:1/3}
 .causes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.fld{display:grid;gap:4px;font-weight:700;font-size:16px}
+.fld input,.fld textarea{font:inherit;font-weight:500;font-size:17px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:#211936;color:inherit;resize:vertical}
+.brain summary{cursor:pointer;list-style:none}.brain summary::-webkit-details-marker{display:none}
+.brain ol{list-style:none;display:grid;gap:6px;margin:10px 0}
+.brain li{border-left:4px solid var(--line);padding:4px 10px;font-size:16px}.brain li b{display:block;font-size:17px}
+.brain li.now{border-color:var(--teal)}.brain li.now b{color:var(--teal)}
 .cause{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font-weight:700;font-size:17px}
 .cause[aria-pressed="true"]{border-color:var(--teal);background:#163a43}
 .tip{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;font-size:17px}
@@ -504,8 +510,8 @@ img{display:block;max-width:100%}
 <div id="lvup" hidden><section class="box" role="dialog" aria-modal="true" aria-labelledby="lvup-t"><div id="lvup-body"></div></section></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="rpg-data.js?v=3"></script>
-<script src="rpg.js?v=3"></script>
+<script src="rpg-data.js?v=4"></script>
+<script src="rpg.js?v=4"></script>
 <script>
 (function(){
 'use strict';
@@ -601,22 +607,31 @@ function stopOpen(j){return S.km>=STOPS[j].km&&RPG.wonCount(S)>=STOPS[j].need}
 function curStop(){var c=0;for(var j=1;j<STOPS.length&&stopOpen(j);j++)c=j;return c}
 // Km que cuentan en el mapa: no pasan de la siguiente parada mientras esté cerrada.
 function routeKm(){var c=curStop();return c<STOPS.length-1&&RPG.wonCount(S)<STOPS[c+1].need?Math.min(S.km,STOPS[c+1].km):S.km}
-var LIES=[
-  {say:'«Solo es un rato, no pasa nada.»',truth:'Nunca es solo un rato. Después me cuesta más volver a lo mío.',trap:'Sí, un rato no le hace daño a nadie.'},
-  {say:'«Conmigo te concentras mejor después.»',truth:'Es una trampa. Después suele costarme más volver al foco.',trap:'Sí, un rato me relaja y luego puedo concentrarme mejor.'},
-  {say:'«Necesitas una recompensa por tanto esfuerzo.»',truth:'Mi recompensa es descansar de verdad, no algo que me deja peor.',trap:'Es cierto, me lo he ganado.'},
-  {say:'«No puedes dejarlo del todo, siempre volverás.»',truth:'Cada día libre suma. Un desliz no borra el camino.',trap:'Tiene razón, siempre termino volviendo.'}
-];
+// k:'cue' es la señal de antes (hora, aparato, lugar); k:'emo' es lo que el cerebro intentaba regular. Los ids viejos se conservan.
 var CAUSES=[
-  {id:'cama',label:'Móvil en la cama',icon:'bed',tip:'Esta noche el móvil carga fuera del cuarto.'},
-  {id:'cansancio',label:'Cansancio',icon:'bolt',tip:'Si estás cansado, prepara una rutina corta de cierre (agua, estiramiento y a dormir) y deja el móvil fuera del cuarto.'},
-  {id:'aburrimiento',label:'Aburrimiento',icon:'pad',tip:'Deja lista una actividad con las manos para esa hora.'},
-  {id:'estres',label:'Estrés',icon:'fire',tip:'Cuando suba la tensión, abre Pequeño Monstruo antes que el navegador.'},
-  {id:'soledad',label:'Soledad',icon:'people',tip:'Elige a una persona a quien escribirle ese día.'}
+  {id:'cama',k:'cue',label:'Móvil en la cama',icon:'bed',tip:'Esta noche el móvil carga fuera del cuarto.'},
+  {id:'noche',k:'cue',label:'Tarde por la noche',icon:'moon',tip:'Pon una hora de cierre: a partir de ahí, pantallas fuera del cuarto.'},
+  {id:'solo',k:'cue',label:'Solo en casa',icon:'home',tip:'Cuando te quedes solo, ten un plan corto listo: salir, llamar o una tarea con las manos.'},
+  {id:'scroll',k:'cue',label:'Navegando sin rumbo',icon:'phone',tip:'Las redes y el navegador sin rumbo son la puerta. Abre Pequeño Monstruo antes de seguir bajando.'},
+  {id:'ordenador',k:'cue',label:'Ordenador a solas',icon:'grid',tip:'Usa el ordenador en una zona común o con la puerta abierta.'},
+  {id:'aburrimiento',k:'emo',label:'Aburrimiento',icon:'pad',tip:'Deja lista una actividad con las manos para esa hora.'},
+  {id:'estres',k:'emo',label:'Estrés / Ansiedad',icon:'fire',tip:'Cuando suba la tensión, abre Pequeño Monstruo antes que el navegador.'},
+  {id:'soledad',k:'emo',label:'Soledad',icon:'people',tip:'Elige a una persona a quien escribirle ese día.'},
+  {id:'cansancio',k:'emo',label:'Cansancio',icon:'bolt',tip:'Si estás cansado, prepara una rutina corta de cierre (agua, estiramiento y a dormir) y deja el móvil fuera del cuarto.'},
+  {id:'senal',k:'emo',label:'Automatismo por señal',icon:'refresh',tip:'Fue el piloto automático. Cambia la señal: otro sitio, otra hora o el móvil en otra habitación.'}
 ];
-var BARRERAS=[{id:'filtro',label:'Filtro con clave de otra persona',icon:'lock'},{id:'cuarto',label:'El móvil carga fuera del cuarto',icon:'phone'},{id:'menu',label:'Lista de cosas que me gustan, preparada',icon:'clipboard'}];
+// Cortan la reacción a la señal antes de que empiece la cascada. Los ids viejos se conservan.
+var BARRERAS=[{id:'filtro',label:'Filtro con clave de otra persona',icon:'lock'},{id:'cuarto',label:'El móvil carga fuera del cuarto',icon:'phone'},{id:'cama',label:'Nada de móvil en la cama',icon:'bed'},{id:'gris',label:'Pantalla en escala de grises por la noche',icon:'moon'},{id:'comun',label:'Pantallas solo en zonas comunes',icon:'home'},{id:'menu',label:'Lista de cosas que me gustan, preparada',icon:'clipboard'}];
+// Lo que busca el cerebro cuando aparece el impulso, y salidas rápidas (30–90 s) que no son el estímulo.
+var NEEDS=[
+  {id:'aburrimiento',label:'Aburrimiento',icon:'pad',moves:[{t:'Levántate y cambia de habitación',i:'runner'},{t:'15 sentadillas',i:'dumbbell'},{t:'Algo con las manos 1 minuto',i:'clipboard'}]},
+  {id:'estres',label:'Estrés / Ansiedad',icon:'fire',moves:[{t:'Agua fría en la cara',i:'drop'},{t:'Respira lento 1 minuto',i:'wind'},{t:'Sal a la puerta sin el móvil',i:'trees'}]},
+  {id:'soledad',label:'Soledad',icon:'people',moves:[{t:'Escríbele a alguien real',i:'people'},{t:'Llama a alguien 2 minutos',i:'phone'},{t:'Ve donde haya gente',i:'home'}]},
+  {id:'cansancio',label:'Cansancio',icon:'bolt',moves:[{t:'Deja el móvil fuera del cuarto',i:'bed'},{t:'Un vaso de agua',i:'drop'},{t:'Acuéstate sin pantalla',i:'moon'}]},
+  {id:'senal',label:'Automatismo por señal',icon:'refresh',moves:[{t:'Suelta el móvil en otra habitación',i:'phone'},{t:'Levántate y cambia de sitio',i:'runner'},{t:'Agua fría en las manos',i:'drop'}]}
+];
 var MOVES=[{t:'Agua fría en la cara',i:'drop'},{t:'15 sentadillas',i:'dumbbell'},{t:'Salir sin el móvil',i:'trees'},{t:'Escribirle a alguien',i:'people'}];
-var VOICES=['«Solo una mirada» es el monstruo hablando, no tú.','«Me lo merezco»: sí, y lo que mereces es descansar de verdad.','«Ya da igual»: no da igual. Esta vez también cuenta.','Las ganas suben y bajan como una ola. Si no le das de comer, bajan solas.'];
+var VOICES=['Esa inquietud es el Pequeño Monstruo pasando hambre. No duele: solo se queja mientras se apaga.','No tienes que pelear con fuerza de voluntad. Solo mira cómo pierde fuerza.','Ese vacío no es una necesidad real. Es el grifo que gotea del ciclo anterior.','No es deseo de verdad: es una señal que tu cerebro aprendió. Cada vez que no responde, se debilita.','«Solo una mirada» es el monstruo hablando, no tú.','«Me lo merezco»: sí, y lo que mereces es descansar de verdad.','«Ya da igual»: no da igual. Esta vez también cuenta.','Las ganas suben y bajan como una ola. Si no le das de comer, bajan solas.'];
 var CATS=[{id:'adultos',label:'Contenido para adultos',icon:'adult'},{id:'redes',label:'Redes sociales',icon:'people'},{id:'apuestas',label:'Apuestas',icon:'pad'},{id:'citas',label:'Apps de citas',icon:'heart'},{id:'juegos',label:'Videojuegos online',icon:'pad'},{id:'stream',label:'Vídeo en streaming',icon:'video'}];
 var APPS=[{id:'tiktok',label:'TikTok',bg:'#111',t:'♪'},{id:'x',label:'X (Twitter)',bg:'#111',t:'X'},{id:'instagram',label:'Instagram',bg:'linear-gradient(45deg,#f9a33b,#e1306c,#833ab4)',t:'IG'},{id:'youtube',label:'YouTube',bg:'#e62117',t:'▶'},{id:'facebook',label:'Facebook',bg:'#1877f2',t:'f'},{id:'reddit',label:'Reddit',bg:'#ff4500',t:'r'}];
 var EXTRAS=[{id:'safe',label:'Búsqueda segura (SafeSearch)',icon:'search'},{id:'ytr',label:'Modo restringido de YouTube',icon:'video'},{id:'vpn',label:'Bloquear VPN y proxies',icon:'shield'}];
@@ -875,14 +890,19 @@ function renderMagnar(){
 /* ---------- Diario ---------- */
 var CAL={y:null,m:null};
 function slipMap(){var m={};S.slips.forEach(function(s){m[s.date]=true});return m}
-function renderDiario(){
+// Días libres desde el inicio: se suman y nunca vuelven a cero.
+function freeDays(){
   var t=today(), total=daysBetween(S.start,t)+1, sm=slipMap();
   var slipDays=Object.keys(sm).filter(function(k){return daysBetween(S.start,k)>=0&&daysBetween(k,t)>=0}).length;
-  var free=Math.max(0,total-slipDays);
+  return Math.max(0,total-slipDays);
+}
+function renderDiario(){
+  var t=today(), sm=slipMap(), free=freeDays();
   var now=new Date(); if(CAL.y===null){CAL.y=now.getFullYear();CAL.m=now.getMonth()}
   var h=banner('diario',852,205,true,'Diario: reto privado y aprendizaje');
   h+='<section class="panel" style="display:flex;align-items:center;gap:14px">'+ic('lockShield',44)+'<div><h2 style="font-size:22px">Reto privado</h2><p style="font-size:17px">Solo se guarda en este navegador.</p></div></section>';
   h+='<section class="panel teal" id="tut-diario" style="text-align:center"><div class="laurel-title">'+laurel()+'<p class="big-num">'+free+(free===1?' día libre':' días libres')+'</p>'+laurel(true)+'</div><p style="font-size:18px;margin-top:6px">Se suman. Nunca vuelven a cero.</p></section>';
+  h+=renderCerebro();
   h+='<section class="panel calwrap"><div><div class="calhead"><button type="button" class="navbtn" data-act="cal" data-d="-1" aria-label="Mes anterior">'+CHEVL+'</button><b>'+MESES[CAL.m]+' '+CAL.y+'</b><button type="button" class="navbtn" data-act="cal" data-d="1" aria-label="Mes siguiente" style="transform:scaleX(-1)">'+CHEVL+'</button></div><div class="cal">';
   ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].forEach(function(d){h+='<span class="dw">'+d+'</span>'});
   var first=new Date(CAL.y,CAL.m,1), off=(first.getDay()+6)%7, dim=new Date(CAL.y,CAL.m+1,0).getDate();
@@ -902,8 +922,9 @@ function renderDiario(){
   h+='<section class="panel"><h2 class="ph">'+ic('shieldGold',32)+'Barreras en casa</h2><div style="margin-top:6px">';
   BARRERAS.forEach(function(s){var on=!!S.shields[s.id];h+='<div class="trow">'+ic(s.icon,26)+'<span class="lbl">'+s.label+'</span><button type="button" class="pill" data-act="barrera" data-id="'+s.id+'" aria-pressed="'+on+'" aria-label="'+s.label+'">'+(on?'Activo':'Inactivo')+'<i></i></button></div>'});
   h+='</div></section>';
+  h+=renderAlly();
   h+='<button type="button" class="btn gold full" data-go="desliz">'+ic('burgerC',34)+'Registrar que comió algo'+CHEV+'</button>';
-  h+='<p class="note">'+ic('heartO',22)+'Si esto te pesa mucho, hablarlo con un profesional puede ayudar.</p>';
+  h+='<p class="note">'+ic('heartO',22)+'Si esto te pesa mucho, hablarlo con un profesional puede ayudar. Tratar el TDAH con tu médico o psicólogo también hace este camino más fácil.</p>';
   return h;
 }
 
@@ -1045,7 +1066,7 @@ function renderCuestionar(){
 }
 
 /* ---------- Pequeño Monstruo ---------- */
-var I={start:0,iv:0,picked:{},voice:0,done:false};
+var I={start:0,iv:0,picked:{},voice:0,done:false,need:null,vauto:0};
 function impVals(){
   var el=Math.floor((Date.now()-I.start)/1000), left=Math.max(0,1200-el);
   var n=Object.keys(I.picked).filter(function(k){return I.picked[k]}).length;
@@ -1061,18 +1082,29 @@ function renderImpulso(){
     h+='<button type="button" class="btn gold full" data-go="hoy">Volver a Hoy</button>';
     return h;
   }
+  var nd=NEEDS.filter(function(x){return x.id===I.need})[0];
+  h+='<section class="panel gold" style="text-align:center"><h2 style="font-size:22px">¿Qué está buscando tu cerebro ahora?</h2><p style="font-size:16px;margin:2px 0 10px">Un toque. Sin pensarlo mucho.</p><div class="causes">'+NEEDS.map(function(x){var on=I.need===x.id;return '<button type="button" class="cause" data-act="need" data-id="'+x.id+'" aria-pressed="'+on+'">'+(on?ic('checkCircle',24):ic(x.icon,24))+x.label+'</button>'}).join('')+'</div></section>';
+  if(nd){
+    h+='<h2 class="secline">'+ic('runner',26)+'Haz una ahora (menos de 1 minuto)</h2><div class="moves">';
+    nd.moves.forEach(function(m,i){h+='<button type="button" class="move" data-act="move" data-i="'+i+'" aria-pressed="'+!!I.picked[i]+'">'+ic(m.i,34)+'<span>'+m.t+'</span></button>'});
+    h+='</div>';
+    if(S.ally&&S.ally.name)h+=allyBtn();
+  }
   h+='<div class="tbox" role="timer" aria-label="Tiempo restante">'+ic('hourglass',36)+'<b id="i-clock">'+v.clock+'</b></div>';
-  h+='<div style="text-align:center"><h2 style="font-size:24px">No lo pelees. No le des de comer.</h2><p style="font-size:18px">No tienes que decidir nada ahora.<br>Quédate aquí 20 minutos.</p></div>';
+  h+='<div style="text-align:center"><h2 style="font-size:24px">No lo pelees. No le des de comer.</h2><p style="font-size:18px">No tienes que decidir nada ahora.<br>Solo mira cómo baja. Quédate aquí 20 minutos.</p></div>';
   h+='<div class="scene"><img id="i-img" src="img/impulso.webp" width="852" height="270" alt="El Pequeño Monstruo pierde fuerza con el tiempo" style="filter:saturate('+(0.35+v.str/100*0.65)+') brightness('+(0.6+v.str/100*0.4)+')"></div>';
   h+='<div class="brasa-box">'+spr('brasa',brasaRow(v.str),130,{id:'i-brasa',label:'El Pequeño Monstruo',fps:5})+'</div>';
   h+='<section class="panel force"><span>Fuerza <span id="i-str">'+v.str+'%</span></span><span class="track"><i id="i-bar" style="width:'+v.str+'%"></i></span></section>';
   h+='<div class="breath" aria-label="Guía de respiración"><div>'+ic('wind',30)+'<b>Guía de respiración</b></div>';
   [['lungs','Inhala','4 s'],['pauseC','Sostén','4 s'],['lungs','Exhala','6 s']].forEach(function(s,i){h+='<div id="br'+i+'" class="'+(v.phase===i?'on':'')+'">'+ic(s[0],24)+s[1]+'<small>'+s[2]+'</small></div>'});
   h+='</div>';
-  h+='<section class="panel voice"><p>'+VOICES[I.voice%VOICES.length]+'</p><button type="button" class="sq" data-act="voice" aria-label="Otra frase">'+ic('shuffle',26)+'</button></section>';
-  h+='<h2 class="secline">'+ic('runner',26)+'Elige una cosa con el cuerpo</h2><div class="moves">';
-  MOVES.forEach(function(m,i){h+='<button type="button" class="move" data-act="move" data-i="'+i+'" aria-pressed="'+!!I.picked[i]+'">'+ic(m.i,34)+'<span>'+m.t+'</span></button>'});
-  h+='</div><div class="duo2"><button type="button" class="btn gold" data-act="slept">'+ic('moon',34)+'Se durmió</button><button type="button" class="btn purple" data-go="desliz">'+ic('burger',32)+'Comió algo</button></div>';
+  h+='<section class="panel voice"><p id="i-voice" aria-live="polite">'+VOICES[I.voice%VOICES.length]+'</p><button type="button" class="sq" data-act="voice" aria-label="Otra frase">'+ic('shuffle',26)+'</button></section>';
+  if(!nd){
+    h+='<h2 class="secline">'+ic('runner',26)+'Elige una cosa con el cuerpo</h2><div class="moves">';
+    MOVES.forEach(function(m,i){h+='<button type="button" class="move" data-act="move" data-i="'+i+'" aria-pressed="'+!!I.picked[i]+'">'+ic(m.i,34)+'<span>'+m.t+'</span></button>'});
+    h+='</div>';
+  }
+  h+='<div class="duo2"><button type="button" class="btn gold" data-act="slept">'+ic('moon',34)+'Se durmió</button><button type="button" class="btn purple" data-go="desliz">'+ic('burger',32)+'Comió algo</button></div>';
   return h;
 }
 function updImpulso(){
@@ -1084,6 +1116,8 @@ function updImpulso(){
   if(q('i-img'))q('i-img').style.filter='saturate('+(0.35+v.str/100*0.65)+') brightness('+(0.6+v.str/100*0.4)+')';
   for(var i=0;i<3;i++){var e=q('br'+i);if(e)e.className=v.phase===i?'on':''}
   if(q('i-brasa'))setRow(q('i-brasa'),brasaRow(v.str));
+  var vi=Math.floor((Date.now()-I.start)/30000);
+  if(vi>I.vauto){I.vauto=vi;I.voice++;if(q('i-voice'))q('i-voice').textContent=VOICES[I.voice%VOICES.length]}
 }
 
 /* ---------- Desliz ---------- */
@@ -1091,13 +1125,44 @@ var D={causes:{}};
 function renderDesliz(){
   var sel=CAUSES.filter(function(c){return D.causes[c.id]});
   var h=banner('desliz',852,405,true,'El héroe descansa junto al fuego mientras el monstruo duerme');
-  h+='<section class="panel gold msg"><h2>Nada de lo que caminaste se borra.</h2><p style="font-size:18px">El monstruo comió algo, nada más.<br>Veamos qué pasó, sin juicio.</p></section>';
+  h+='<section class="panel gold msg"><h2>Nada de lo que caminaste se borra.</h2><p style="font-size:18px">Un desliz no borra tu progreso ni te define. La culpa solo alimenta el siguiente impulso: vamos a entender la señal.</p></section>';
   h+='<section class="panel stat3"><div>'+ic('castle',36)+'<small>Km</small><b>'+S.km+'</b></div><div><img class="ico" src="img/avatar.webp" alt="" width="36" height="36" style="grid-row:1/3;border-radius:50%"><small>Nivel</small><b>'+level()+'</b></div><div>'+ic('coin',36)+'<small>XP</small><b>'+S.xp+'</b></div></section>';
-  h+='<div style="display:flex;gap:12px;align-items:center">'+ic('clipboard',40)+'<div><h2 style="font-size:23px">¿Qué había justo antes?</h2><p style="font-size:17px">Puedes elegir una o varias.</p></div></div>';
-  h+='<div class="causes">'+CAUSES.map(function(c){var on=!!D.causes[c.id];return '<button type="button" class="cause" data-act="cause" data-id="'+c.id+'" aria-pressed="'+on+'">'+(on?ic('checkCircle',24):ic(c.icon,24))+c.label+'</button>'}).join('')+'</div>';
+  function chips(k){return '<div class="causes">'+CAUSES.filter(function(c){return c.k===k}).map(function(c){var on=!!D.causes[c.id];return '<button type="button" class="cause" data-act="cause" data-id="'+c.id+'" aria-pressed="'+on+'">'+(on?ic('checkCircle',24):ic(c.icon,24))+c.label+'</button>'}).join('')+'</div>'}
+  h+='<div style="display:flex;gap:12px;align-items:center">'+ic('clipboard',40)+'<div><h2 style="font-size:23px">1. ¿Cuál fue la señal?</h2><p style="font-size:17px">La hora, el aparato o el lugar de justo antes.</p></div></div>'+chips('cue');
+  h+='<div style="display:flex;gap:12px;align-items:center">'+ic('heartO',40)+'<div><h2 style="font-size:23px">2. ¿Qué intentabas calmar?</h2><p style="font-size:17px">Lo que tu cerebro buscaba en ese momento.</p></div></div>'+chips('emo');
   if(sel.length)h+='<section class="panel"><h2 class="ph">'+ic('shieldGold',30)+'Nuevo escudo para la próxima</h2><div class="tip" style="margin-top:10px">'+ic('potion',52)+'<div class="stack" style="gap:6px">'+sel.map(function(c){return '<p>'+c.tip+'</p>'}).join('')+'</div></div></section>';
   h+='<button type="button" class="btn gold full" data-act="save-slip"'+(sel.length?'':' disabled')+'>'+ic('checkCircle',30)+'Guardar y seguir caminando'+CHEV+'</button>';
   h+='<p class="note">'+ic('heartO',22)+'Si esto te pesa mucho, hablarlo con un profesional puede ayudar.</p>';
+  return h;
+}
+
+/* ---------- Aliado de Escudo ---------- */
+// Una persona de confianza y un mensaje listo para mandar con un toque. Solo se guarda en este navegador.
+var ALLY_MSG='¿Tienes 5 minutos para hablar? Me vendría bien distraerme un rato.';
+function allyBtn(){return '<button type="button" class="btn purple full" data-act="ally-send">'+ic('people',30)+'Escribir a '+esc(S.ally.name)+CHEV+'</button>'}
+function allySend(){
+  var a=S.ally;if(!a)return;var msg=a.msg||ALLY_MSG,c=(a.contact||'').replace(/[^\d+]/g,'');
+  if(navigator.share){navigator.share({text:msg}).catch(function(){});return}
+  if(c.length>=6){location.href='sms:'+c+'?&body='+encodeURIComponent(msg);return}
+  try{navigator.clipboard.writeText(msg);toast('Mensaje copiado. Pégalo en tu chat con '+a.name+'.')}catch(e){toast(msg)}
+}
+function renderAlly(){
+  var a=S.ally||{};
+  var h='<section class="panel"><h2 class="ph">'+ic('people',32)+'<span>Aliado de Escudo<br><small class="muted" style="font-size:15px;font-weight:500">Alguien de confianza, o tu grupo de apoyo, a quien escribir cuando el impulso apriete.</small></span></h2>';
+  h+='<div class="stack" style="gap:8px;margin-top:8px"><label class="fld">Nombre<input id="ally-name" maxlength="40" autocomplete="off" value="'+esc(a.name||'')+'"></label>';
+  h+='<label class="fld">Teléfono (opcional)<input id="ally-contact" type="tel" maxlength="30" autocomplete="off" value="'+esc(a.contact||'')+'"></label>';
+  h+='<label class="fld">Mensaje listo<textarea id="ally-msg" rows="2" maxlength="200">'+esc(a.msg||ALLY_MSG)+'</textarea></label>';
+  h+='<button type="button" class="btn gold full" data-act="ally-save">'+ic('checkCircle',28)+'Guardar aliado</button>';
+  if(a.name)h+=allyBtn();
+  h+='</div><p class="muted" style="font-size:15px;margin-top:8px">Se guarda solo en este navegador. El mensaje no dice nada de tu reto.</p></section>';
+  return h;
+}
+function renderCerebro(){
+  var free=freeDays(),st=free<15?0:(free<30?1:(free<90?2:3));
+  var rows=[['Días 1 a 14','Las señales se notan más y el Pequeño Monstruo protesta. Es la fase de más trabajo, y pasa.'],['Días 15 a 29','Las ganas llegan menos seguido y duran menos.'],['Días 30 a 90','Los receptores de dopamina recuperan sensibilidad: las cosas normales vuelven a dar gusto y hay más claridad emocional.'],['Después de 90','El camino se vuelve tu forma normal de vivir.']];
+  var h='<details class="panel brain"><summary><h2 class="ph" style="display:inline-flex">'+ic('lotus',32)+'Cómo se recupera tu cerebro</h2></summary><ol>';
+  rows.forEach(function(r,i){h+='<li class="'+(i===st?'now':'')+'"><b>'+r[0]+(i===st?' · ahora':'')+'</b>'+r[1]+'</li>'});
+  h+='</ol><p style="font-size:16px">Cuentan tus días libres, no una racha perfecta. Cada día libre suma aunque haya habido tropiezos.</p></details>';
   return h;
 }
 
@@ -1846,7 +1911,7 @@ function render(){
 }
 function go(v,noPush){
   if(!R[v])v='hoy';
-  if(v==='impulso'&&VIEW!=='impulso'){I={start:Date.now(),iv:0,picked:{},voice:0,done:false}}
+  if(v==='impulso'&&VIEW!=='impulso'){I={start:Date.now(),iv:0,picked:{},voice:0,done:false,need:null,vauto:0}}
   if(v==='desliz'&&VIEW!=='desliz'){D={causes:{}}}
   if(!noPush&&v!==VIEW)HIST.push(VIEW);
   if(VIEW==='impulso'&&v!=='impulso')clearInterval(I.iv);
@@ -1932,6 +1997,11 @@ document.addEventListener('click',function(e){
       else{G.fb=true;render()}
       break;
     case 'voice':I.voice++;render();break;
+    case 'need':I.need=I.need===id?null:id;I.picked={};render();updImpulso();break;
+    case 'ally-save':
+      var an=(document.getElementById('ally-name').value||'').trim(),ac=(document.getElementById('ally-contact').value||'').trim(),am=(document.getElementById('ally-msg').value||'').trim();
+      S.ally=an?{name:an,contact:ac,msg:am||ALLY_MSG}:null;save();toast(an?'Aliado guardado en este navegador.':'Aliado borrado.');render();break;
+    case 'ally-send':allySend();break;
     case 'move':var i=+b.getAttribute('data-i');I.picked[i]=!I.picked[i];render();updImpulso();break;
     case 'slept':I.done=true;clearInterval(I.iv);S.slept=(S.slept||0)+1;I.got=reward(30+(has('resp')?10:0),1,'calma','Se durmió');render();break;
     case 'cause':D.causes[id]=!D.causes[id];render();break;

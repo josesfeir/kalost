@@ -1,8 +1,8 @@
 // Service worker de Kalost: permite abrir la app sin conexión y muestra los recordatorios.
 // La API y el perfil de iPhone nunca se guardan en caché.
-// v30: hoja nueva del Rey de Magnar con el espadón (kalost-6c).
-const CACHE = 'kalost-v30';
-const SHELL = ['/', '/index.html', '/rpg-data.js?v=3', '/rpg.js?v=3', '/manifest.webmanifest', '/icons/icon-64.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
+// v31: Pequeño Monstruo para TDAH, desliz sin vergüenza, aliado de escudo y mentiras nuevas (rpg-data v4).
+const CACHE = 'kalost-v31';
+const SHELL = ['/', '/index.html', '/rpg-data.js?v=4', '/rpg.js?v=4', '/manifest.webmanifest', '/icons/icon-64.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
