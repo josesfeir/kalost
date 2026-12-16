@@ -1,7 +1,7 @@
 // Service worker de Kalost: permite abrir la app sin conexión y muestra los recordatorios.
 // La API y el perfil de iPhone nunca se guardan en caché.
-// v31: Pequeño Monstruo para TDAH, desliz sin vergüenza, aliado de escudo y mentiras nuevas (rpg-data v4).
-const CACHE = 'kalost-v31';
+// v32: ejercicio antes de quitar un escudo, brazos arriba, plantillas del aliado y voz del monstruo.
+const CACHE = 'kalost-v32';
 const SHELL = ['/', '/index.html', '/rpg-data.js?v=4', '/rpg.js?v=4', '/manifest.webmanifest', '/icons/icon-64.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

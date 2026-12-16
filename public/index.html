@@ -631,7 +631,10 @@ var NEEDS=[
   {id:'senal',label:'Automatismo por señal',icon:'refresh',moves:[{t:'Suelta el móvil en otra habitación',i:'phone'},{t:'Levántate y cambia de sitio',i:'runner'},{t:'Agua fría en las manos',i:'drop'}]}
 ];
 var MOVES=[{t:'Agua fría en la cara',i:'drop'},{t:'15 sentadillas',i:'dumbbell'},{t:'Salir sin el móvil',i:'trees'},{t:'Escribirle a alguien',i:'people'}];
-var VOICES=['Esa inquietud es el Pequeño Monstruo pasando hambre. No duele: solo se queja mientras se apaga.','No tienes que pelear con fuerza de voluntad. Solo mira cómo pierde fuerza.','Ese vacío no es una necesidad real. Es el grifo que gotea del ciclo anterior.','No es deseo de verdad: es una señal que tu cerebro aprendió. Cada vez que no responde, se debilita.','«Solo una mirada» es el monstruo hablando, no tú.','«Me lo merezco»: sí, y lo que mereces es descansar de verdad.','«Ya da igual»: no da igual. Esta vez también cuenta.','Las ganas suben y bajan como una ola. Si no le das de comer, bajan solas.'];
+var VOICES=['Esa inquietud es el Pequeño Monstruo pasando hambre. No duele: solo se queja mientras se apaga.','Nota la sensación en el pecho o en el abdomen. No hay nada que combatir: solo es una señal pidiendo su dosis. Deja que baje sola.','Ese vacío no es una necesidad real. Es el grifo que gotea del ciclo anterior.','No es deseo de verdad: es una señal que tu cerebro aprendió. Cada vez que no responde, se debilita.','«Solo una mirada» es el monstruo hablando, no tú.','«Me lo merezco»: sí, y lo que mereces es descansar de verdad.','«Ya da igual»: no da igual. Esta vez también cuenta.','Las ganas suben y bajan como una ola. Solo mírala pasar.'];
+// Brazos arriba: notar una incomodidad física sin huir de ella. [segundo desde el que se muestra, texto]
+var ARMS=[[0,'Levanta los dos brazos hacia el techo y mantenlos ahí.'],[30,'Nota el ardor en los hombros. Es solo una sensación; no hay que hacer nada con ella.'],[60,'Puedes sostener una incomodidad sin huir. Con las ganas pasa lo mismo.'],[90,'Baja los brazos despacio. Lo sostuviste.']];
+function armsText(){var t=(Date.now()-I.arms)/1000,x=ARMS[0];ARMS.forEach(function(a){if(t>=a[0])x=a});return x[1]}
 var CATS=[{id:'adultos',label:'Contenido para adultos',icon:'adult'},{id:'redes',label:'Redes sociales',icon:'people'},{id:'apuestas',label:'Apuestas',icon:'pad'},{id:'citas',label:'Apps de citas',icon:'heart'},{id:'juegos',label:'Videojuegos online',icon:'pad'},{id:'stream',label:'Vídeo en streaming',icon:'video'}];
 var APPS=[{id:'tiktok',label:'TikTok',bg:'#111',t:'♪'},{id:'x',label:'X (Twitter)',bg:'#111',t:'X'},{id:'instagram',label:'Instagram',bg:'linear-gradient(45deg,#f9a33b,#e1306c,#833ab4)',t:'IG'},{id:'youtube',label:'YouTube',bg:'#e62117',t:'▶'},{id:'facebook',label:'Facebook',bg:'#1877f2',t:'f'},{id:'reddit',label:'Reddit',bg:'#ff4500',t:'r'}];
 var EXTRAS=[{id:'safe',label:'Búsqueda segura (SafeSearch)',icon:'search'},{id:'ytr',label:'Modo restringido de YouTube',icon:'video'},{id:'vpn',label:'Bloquear VPN y proxies',icon:'shield'}];
@@ -901,7 +904,7 @@ function renderDiario(){
   var now=new Date(); if(CAL.y===null){CAL.y=now.getFullYear();CAL.m=now.getMonth()}
   var h=banner('diario',852,205,true,'Diario: reto privado y aprendizaje');
   h+='<section class="panel" style="display:flex;align-items:center;gap:14px">'+ic('lockShield',44)+'<div><h2 style="font-size:22px">Reto privado</h2><p style="font-size:17px">Solo se guarda en este navegador.</p></div></section>';
-  h+='<section class="panel teal" id="tut-diario" style="text-align:center"><div class="laurel-title">'+laurel()+'<p class="big-num">'+free+(free===1?' día libre':' días libres')+'</p>'+laurel(true)+'</div><p style="font-size:18px;margin-top:6px">Se suman. Nunca vuelven a cero.</p></section>';
+  h+='<section class="panel teal" id="tut-diario" style="text-align:center"><div class="laurel-title">'+laurel()+'<p class="big-num">'+free+(free===1?' día libre':' días libres')+'</p>'+laurel(true)+'</div><p style="font-size:18px;margin-top:6px">Se suman. Nunca vuelven a cero. Eres libre desde el día 1.</p></section>';
   h+=renderCerebro();
   h+='<section class="panel calwrap"><div><div class="calhead"><button type="button" class="navbtn" data-act="cal" data-d="-1" aria-label="Mes anterior">'+CHEVL+'</button><b>'+MESES[CAL.m]+' '+CAL.y+'</b><button type="button" class="navbtn" data-act="cal" data-d="1" aria-label="Mes siguiente" style="transform:scaleX(-1)">'+CHEVL+'</button></div><div class="cal">';
   ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].forEach(function(d){h+='<span class="dw">'+d+'</span>'});
@@ -992,6 +995,14 @@ function sw(it,lead){
   return '<button type="button" class="sw'+(pend?' pending':'')+'" role="switch" aria-checked="'+it.active+'" data-act="sh" data-kind="'+it.kind+'" data-id="'+esc(it.id)+'"'+(E.busy?' disabled':'')+'>'+lead+'<span class="lbl">'+esc(it.label)+(pend?'<br><small style="color:#f0b23c">Se desactiva en <span data-offat="'+it.offAt+'">'+fmt((it.offAt-Date.now())/1000)+'</span> · toca para mantener</small>':'')+'</span><span class="tg"></span></button>';
 }
 function brand(id){var b=BRAND[id]||['#5a48a8',(id[0]||'?').toUpperCase()];return '<span class="brand" style="background:'+b[0]+'" aria-hidden="true">'+b[1]+'</span>'}
+// Antes de pedir que un escudo se desactive: 2 minutos de cuerpo (brazos arriba y respiración).
+var RIT_S=120;
+function ritText(){var t=(Date.now()-E.ritual.t0)/1000;return t<90?(t<30?'Levanta los brazos hacia el techo y mantenlos.':'Nota el ardor en los hombros sin huir de él.'):(t<RIT_S?'Baja los brazos. Inhala 4 s y exhala 6 s.':'Listo. Ahora decide con calma.')}
+setInterval(function(){if(VIEW!=='escudos'||!E.ritual)return;var left=RIT_S-(Date.now()-E.ritual.t0)/1000,c=document.getElementById('rit-cd'),t=document.getElementById('rit-t'),b=document.getElementById('rit-go');if(c)c.textContent=fmt(left);if(t)t.textContent=ritText();if(b&&left<=0)b.disabled=false},1000);
+function renderRitual(){
+  var left=RIT_S-(Date.now()-E.ritual.t0)/1000;
+  return '<section class="panel gold" style="text-align:center"><h2 style="font-size:22px">Antes de quitar «'+esc(E.ritual.label||'este escudo')+'»</h2><p style="font-size:16px;margin:4px 0 8px">Dos minutos con el cuerpo. Si después lo sigues queriendo, lo pides.</p><div class="tbox" role="timer" aria-label="Tiempo restante">'+ic('hourglass',30)+'<b id="rit-cd">'+fmt(left)+'</b></div><p id="rit-t" aria-live="polite" style="font-size:18px;margin:10px 0">'+ritText()+'</p><div class="duo2"><button type="button" class="btn teal" data-act="rit-no">'+ic('shield',26)+'Lo dejo activo</button><button type="button" class="btn purple" id="rit-go" data-act="rit-go"'+(left>0?' disabled':'')+'>Pedir que se quite</button></div></section>';
+}
 function renderEscudos(){
   var c=E.cfg,s=E.state;
   var h=banner('escudos',852,200,true,'Escudos: bloquea lo que te distrae');
@@ -1009,6 +1020,7 @@ function renderEscudos(){
     if(E.err)h+='<p class="err">'+esc(E.err)+'</p>';
     h+='<button class="btn teal full" type="submit"'+(E.busy?' disabled':'')+'>'+ic('play',18)+'Entrar</button></form>';
   }else{
+    if(E.ritual)h+=renderRitual();
     h+='<section class="panel teal" style="display:flex;align-items:center;gap:14px">'+ic('bolt',36)+'<div style="flex:1"><h2 style="font-size:21px">Activar es inmediato.</h2><p style="font-size:17px">Quitarlo tarda '+s.delayMinutes+' minutos.</p></div><button type="button" class="navbtn" data-act="esc-info" aria-label="Por qué tarda '+s.delayMinutes+' minutos">'+ic('infoT',30)+'</button></section>';
     h+='<section class="panel"><h2 class="ph">'+ic('grid',28)+'Categorías</h2><div class="cols2">'+s.categories.map(function(x){return sw(x,ic(CAT_ICON[x.id]||'shield',26))}).join('')+'</div></section>';
     h+='<section class="panel"><h2 class="ph">'+ic('link',28)+'Apps y sitios específicos</h2><div class="cols2">'+s.services.map(function(x){return sw(x,brand(x.id))}).join('')+'</div></section>';
@@ -1055,7 +1067,7 @@ var G={id:'susurrador',sel:null,fb:false};
 function renderCuestionar(){
   var b=RPG.BY[G.id]||RD.BOSSES[0], flip=b.n%2===0;
   var h=banner('cuestionar',852,500,true,'Un general del Rey Demonio te susurra');
-  h+='<section class="panel gold whisper" style="margin-top:8px">'+(SPRITES['jefe-'+b.id]?spr('jefe-'+b.id,'ataque',72,{fps:4}):spr('rey','talk',72,{fps:4}))+'<span class="lbl">'+esc(b.name)+' te susurra:</span><q>'+b.say+'</q></section>';
+  h+='<section class="panel gold whisper" style="margin-top:8px">'+(SPRITES['jefe-'+b.id]?spr('jefe-'+b.id,'ataque',72,{fps:4}):spr('rey','talk',72,{fps:4}))+'<span class="lbl">'+esc(b.name)+' te habla con tu voz:</span><q>'+b.say+'</q><small class="muted" style="display:block;font-size:15px;margin-top:4px">Suena como tú, pero es la voz del monstruo.</small></section>';
   h+='<div style="text-align:center"><h2 style="font-size:24px;display:flex;align-items:center;justify-content:center;gap:10px">'+ic('scales',34)+'¿Qué es más verdadero?</h2><p style="font-size:18px">Elige la respuesta que te acerque a la realidad.</p></div>';
   var a='<button type="button" class="opt" role="radio" aria-checked="'+(G.sel==='truth')+'" data-act="opt" data-v="truth">'+ic('compass',40)+'<span><b>La verdad</b><span>'+b.truth+'</span></span><span class="radio"></span></button>';
   var t='<button type="button" class="opt" role="radio" aria-checked="'+(G.sel==='trap')+'" data-act="opt" data-v="trap">'+ic('sword',40)+'<span><b>La trampa</b><span>'+b.trap+'</span></span><span class="radio"></span></button>';
@@ -1066,10 +1078,10 @@ function renderCuestionar(){
 }
 
 /* ---------- Pequeño Monstruo ---------- */
-var I={start:0,iv:0,picked:{},voice:0,done:false,need:null,vauto:0};
+var I={start:0,iv:0,picked:{},voice:0,done:false,need:null,vauto:0,arms:0};
 function impVals(){
   var el=Math.floor((Date.now()-I.start)/1000), left=Math.max(0,1200-el);
-  var n=Object.keys(I.picked).filter(function(k){return I.picked[k]}).length;
+  var n=Object.keys(I.picked).filter(function(k){return I.picked[k]}).length+(I.arms&&Date.now()-I.arms>=90000?1:0);
   var str=Math.max(5,Math.round(100-el/12-n*15)), b=el%14;
   return {clock:fmt(left),str:str,phase:b<4?0:(b<8?1:2)};
 }
@@ -1090,8 +1102,9 @@ function renderImpulso(){
     h+='</div>';
     if(S.ally&&S.ally.name)h+=allyBtn();
   }
+  h+='<section class="panel arms" style="text-align:center"><h2 style="font-size:21px">'+ic('dumbbell',28)+' Brazos arriba · 90 s</h2>'+(I.arms?'<p id="i-arms" aria-live="polite" style="font-size:18px;margin-top:6px">'+armsText()+'</p>':'<p style="font-size:16px;margin:6px 0 10px">Sostener una incomodidad pequeña enseña al cuerpo que tampoco tiene que huir de las ganas.</p><button type="button" class="btn teal full" data-act="arms">'+ic('play',20)+'Empezar</button>')+'</section>';
   h+='<div class="tbox" role="timer" aria-label="Tiempo restante">'+ic('hourglass',36)+'<b id="i-clock">'+v.clock+'</b></div>';
-  h+='<div style="text-align:center"><h2 style="font-size:24px">No lo pelees. No le des de comer.</h2><p style="font-size:18px">No tienes que decidir nada ahora.<br>Solo mira cómo baja. Quédate aquí 20 minutos.</p></div>';
+  h+='<div style="text-align:center"><h2 style="font-size:24px">No hay nada que combatir. Solo observa.</h2><p style="font-size:18px">No tienes que decidir nada ahora.<br>Solo mira cómo baja. Quédate aquí 20 minutos.</p></div>';
   h+='<div class="scene"><img id="i-img" src="img/impulso.webp" width="852" height="270" alt="El Pequeño Monstruo pierde fuerza con el tiempo" style="filter:saturate('+(0.35+v.str/100*0.65)+') brightness('+(0.6+v.str/100*0.4)+')"></div>';
   h+='<div class="brasa-box">'+spr('brasa',brasaRow(v.str),130,{id:'i-brasa',label:'El Pequeño Monstruo',fps:5})+'</div>';
   h+='<section class="panel force"><span>Fuerza <span id="i-str">'+v.str+'%</span></span><span class="track"><i id="i-bar" style="width:'+v.str+'%"></i></span></section>';
@@ -1116,6 +1129,7 @@ function updImpulso(){
   if(q('i-img'))q('i-img').style.filter='saturate('+(0.35+v.str/100*0.65)+') brightness('+(0.6+v.str/100*0.4)+')';
   for(var i=0;i<3;i++){var e=q('br'+i);if(e)e.className=v.phase===i?'on':''}
   if(q('i-brasa'))setRow(q('i-brasa'),brasaRow(v.str));
+  if(I.arms&&q('i-arms'))q('i-arms').textContent=armsText();
   var vi=Math.floor((Date.now()-I.start)/30000);
   if(vi>I.vauto){I.vauto=vi;I.voice++;if(q('i-voice'))q('i-voice').textContent=VOICES[I.voice%VOICES.length]}
 }
@@ -1125,7 +1139,7 @@ var D={causes:{}};
 function renderDesliz(){
   var sel=CAUSES.filter(function(c){return D.causes[c.id]});
   var h=banner('desliz',852,405,true,'El héroe descansa junto al fuego mientras el monstruo duerme');
-  h+='<section class="panel gold msg"><h2>Nada de lo que caminaste se borra.</h2><p style="font-size:18px">Un desliz no borra tu progreso ni te define. La culpa solo alimenta el siguiente impulso: vamos a entender la señal.</p></section>';
+  h+='<section class="panel gold msg"><h2>Nada de lo que caminaste se borra.</h2><p style="font-size:18px">Un desliz no borra tu progreso ni te define. La culpa solo alimenta el siguiente impulso: vamos a entender la señal.</p><p style="font-size:17px;margin-top:6px">No eres algo roto que hay que reparar: estás sanando. Sigue caminando.</p></section>';
   h+='<section class="panel stat3"><div>'+ic('castle',36)+'<small>Km</small><b>'+S.km+'</b></div><div><img class="ico" src="img/avatar.webp" alt="" width="36" height="36" style="grid-row:1/3;border-radius:50%"><small>Nivel</small><b>'+level()+'</b></div><div>'+ic('coin',36)+'<small>XP</small><b>'+S.xp+'</b></div></section>';
   function chips(k){return '<div class="causes">'+CAUSES.filter(function(c){return c.k===k}).map(function(c){var on=!!D.causes[c.id];return '<button type="button" class="cause" data-act="cause" data-id="'+c.id+'" aria-pressed="'+on+'">'+(on?ic('checkCircle',24):ic(c.icon,24))+c.label+'</button>'}).join('')+'</div>'}
   h+='<div style="display:flex;gap:12px;align-items:center">'+ic('clipboard',40)+'<div><h2 style="font-size:23px">1. ¿Cuál fue la señal?</h2><p style="font-size:17px">La hora, el aparato o el lugar de justo antes.</p></div></div>'+chips('cue');
@@ -1139,6 +1153,7 @@ function renderDesliz(){
 /* ---------- Aliado de Escudo ---------- */
 // Una persona de confianza y un mensaje listo para mandar con un toque. Solo se guarda en este navegador.
 var ALLY_MSG='¿Tienes 5 minutos para hablar? Me vendría bien distraerme un rato.';
+var ALLY_TPL=[ALLY_MSG,'Estoy pasando un momento difícil y mi cabeza está fabricando excusas. No necesito que me resuelvas nada ni que me sermonees; solo saber que estás ahí mientras pasa la ola.','¿Te puedo llamar un momento? Solo quiero hablar de cualquier cosa.'];
 function allyBtn(){return '<button type="button" class="btn purple full" data-act="ally-send">'+ic('people',30)+'Escribir a '+esc(S.ally.name)+CHEV+'</button>'}
 function allySend(){
   var a=S.ally;if(!a)return;var msg=a.msg||ALLY_MSG,c=(a.contact||'').replace(/[^\d+]/g,'');
@@ -1151,7 +1166,8 @@ function renderAlly(){
   var h='<section class="panel"><h2 class="ph">'+ic('people',32)+'<span>Aliado de Escudo<br><small class="muted" style="font-size:15px;font-weight:500">Alguien de confianza, o tu grupo de apoyo, a quien escribir cuando el impulso apriete.</small></span></h2>';
   h+='<div class="stack" style="gap:8px;margin-top:8px"><label class="fld">Nombre<input id="ally-name" maxlength="40" autocomplete="off" value="'+esc(a.name||'')+'"></label>';
   h+='<label class="fld">Teléfono (opcional)<input id="ally-contact" type="tel" maxlength="30" autocomplete="off" value="'+esc(a.contact||'')+'"></label>';
-  h+='<label class="fld">Mensaje listo<textarea id="ally-msg" rows="2" maxlength="200">'+esc(a.msg||ALLY_MSG)+'</textarea></label>';
+  h+='<label class="fld">Mensaje listo<textarea id="ally-msg" rows="3" maxlength="300">'+esc(a.msg||ALLY_MSG)+'</textarea></label>';
+  h+='<div class="causes" style="justify-content:flex-start">'+ALLY_TPL.map(function(t,i){return '<button type="button" class="cause" data-act="ally-tpl" data-i="'+i+'" aria-label="Usar el mensaje '+(i+1)+': '+esc(t)+'">Mensaje '+(i+1)+'</button>'}).join('')+'</div>';
   h+='<button type="button" class="btn gold full" data-act="ally-save">'+ic('checkCircle',28)+'Guardar aliado</button>';
   if(a.name)h+=allyBtn();
   h+='</div><p class="muted" style="font-size:15px;margin-top:8px">Se guarda solo en este navegador. El mensaje no dice nada de tu reto.</p></section>';
@@ -1911,7 +1927,7 @@ function render(){
 }
 function go(v,noPush){
   if(!R[v])v='hoy';
-  if(v==='impulso'&&VIEW!=='impulso'){I={start:Date.now(),iv:0,picked:{},voice:0,done:false,need:null,vauto:0}}
+  if(v==='impulso'&&VIEW!=='impulso'){I={start:Date.now(),iv:0,picked:{},voice:0,done:false,need:null,vauto:0,arms:0}}
   if(v==='desliz'&&VIEW!=='desliz'){D={causes:{}}}
   if(!noPush&&v!==VIEW)HIST.push(VIEW);
   if(VIEW==='impulso'&&v!=='impulso')clearInterval(I.iv);
@@ -1953,10 +1969,14 @@ document.addEventListener('click',function(e){
     case 'barrera':S.shields[id]=!S.shields[id];save();render();break;
     case 'sh':
       var it=findShield(b.getAttribute('data-kind'),id);if(!it||E.busy)break;
-      if(it.offAt)cancelShield(it.kind,it.id);else setShield(it.kind,it.id,!it.active);
+      if(it.offAt)cancelShield(it.kind,it.id);else if(it.active){E.ritual={kind:it.kind,id:it.id,label:it.label,t0:Date.now()};render();window.scrollTo(0,0)}else setShield(it.kind,it.id,true);
       break;
     case 'esc-keep':keepAll();break;
     case 'esc-info':toast('La espera de '+((E.state&&E.state.delayMinutes)||20)+' minutos deja pasar el impulso antes de quitar un escudo.');break;
+    case 'rit-go':var r=E.ritual;E.ritual=null;if(r&&Date.now()-r.t0>=RIT_S*1000)setShield(r.kind,r.id,false);else render();break;
+    case 'rit-no':E.ritual=null;toast('Se mantiene activo.');render();break;
+    case 'arms':I.arms=Date.now();render();updImpulso();break;
+    case 'ally-tpl':var ta=document.getElementById('ally-msg');if(ta)ta.value=ALLY_TPL[+b.getAttribute('data-i')];break;
     case 'sh-retry':E.err='';E.cfg=null;loadEscudos();render();break;
     case 'sh-logout':forgetPin();render();break;
     case 'copy':
@@ -2007,7 +2027,7 @@ document.addEventListener('click',function(e){
     case 'cause':D.causes[id]=!D.causes[id];render();break;
     case 'save-slip':
       var cs=Object.keys(D.causes).filter(function(k){return D.causes[k]});if(!cs.length)break;
-      S.slips.push({date:today(),causes:cs});save();toast('Guardado. Tu XP y tus km siguen intactos.');HIST=[];go('diario',true);break;
+      S.slips.push({date:today(),causes:cs});save();toast('Guardado. Nada se perdió: sigues sanando.');HIST=[];go('diario',true);break;
   }
 });
 document.addEventListener('submit',function(e){

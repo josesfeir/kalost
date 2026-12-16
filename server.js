@@ -138,16 +138,20 @@ function clientIp(req) {
   const fwd = req.headers['x-forwarded-for'];
   return (typeof fwd === 'string' && fwd.split(',')[0].trim()) || req.socket.remoteAddress || '?';
 }
+const LOCK_MIN = [15, 60, 240];
 function checkPin(req, given) {
-  const ip = clientIp(req);
-  const f = fails.get(ip);
-  if (f && f.count >= 5 && Date.now() - f.since < 15 * 60000) return 'locked';
+  const ip = clientIp(req), now = Date.now();
+  const f = fails.get(ip) || { count: 0, since: now, strikes: 0, until: 0 };
+  if (now < f.until) return 'locked';
   const ok = PIN && typeof given === 'string' && crypto.timingSafeEqual(hash(given), hash(PIN));
   if (ok) { fails.delete(ip); return 'ok'; }
-  const cur = f && Date.now() - f.since < 15 * 60000 ? f : { count: 0, since: Date.now() };
-  cur.count += 1; fails.set(ip, cur);
-  return 'bad';
+  if (now - f.since >= 15 * 60000) { f.count = 0; f.since = now; } // los fallos sueltos caducan a los 15 min
+  f.count += 1;
+  if (f.count >= 5) { f.until = now + LOCK_MIN[Math.min(f.strikes, LOCK_MIN.length - 1)] * 60000; f.strikes += 1; f.count = 0; f.since = now; }
+  fails.set(ip, f);
+  return f.until > now ? 'locked' : 'bad';
 }
+function lockLeftMin(req) { const f = fails.get(clientIp(req)); return f ? Math.max(1, Math.ceil((f.until - Date.now()) / 60000)) : 15; }
 
 // ---------- HTTP ----------
 function send(res, status, body, headers = {}) {
@@ -263,7 +267,7 @@ const server = http.createServer(async (req, res) => {
       if (!configured()) return send(res, 503, { error: 'Faltan NEXTDNS_API_KEY o NEXTDNS_PROFILE en el servidor.' });
       if (!PIN) return send(res, 503, { error: 'Falta KALOST_PIN en el servidor. Sin PIN, cualquiera podría quitar tus escudos.' });
       const pinState = checkPin(req, req.headers['x-kalost-pin']);
-      if (pinState === 'locked') return send(res, 429, { error: 'Demasiados intentos. Espera 15 minutos.' });
+      if (pinState === 'locked') { const m = lockLeftMin(req); return send(res, 429, { error: 'Demasiados intentos. Espera ' + (m >= 60 ? Math.round(m / 60) + (m >= 90 ? ' horas.' : ' hora.') : m + ' minutos.') }); }
       if (pinState === 'bad') return send(res, 401, { error: 'PIN incorrecto.' });
 
       if (p === '/api/shields' && req.method === 'GET') return send(res, 200, await readState());

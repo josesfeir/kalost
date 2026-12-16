@@ -26,6 +26,13 @@
   - **Diario:** 3 barreras nuevas (nada de móvil en la cama, escala de grises por la noche, pantallas en zonas comunes), **Aliado de Escudo** con mensaje listo de un toque (`S.ally`, solo en el navegador; usa el menú de compartir del teléfono, o SMS si no lo hay) y la tarjeta plegable «Cómo se recupera tu cerebro», que marca la fase según los días libres.
   - Probado en el navegador: selector y micro-acciones, aliado guardado, desliz con señal y emoción, y la tarjeta del cerebro.
 
+- **Mejoras del informe de auditoría (16 de diciembre):** se hicieron 5 de las 6 aceptadas; la copia de seguridad quedó fuera a pedido.
+  - **Escudos:** pedir que un escudo se quite exige antes 2 minutos de cuerpo (brazos arriba 90 s y respiración). El botón se habilita al terminar; «Lo dejo activo» cancela. Activar sigue siendo inmediato. Es fricción en la app: la API no cambia.
+  - **PIN:** tras cada tanda de 5 fallos, el bloqueo crece: 15 min, 1 h y 4 h. Acertar lo reinicia. Prueba: `node scripts/test-pin.js`.
+  - **Pequeño Monstruo:** ejercicio «Brazos arriba · 90 s» con frases que cambian; al terminar cuenta como una acción y baja la fuerza. Sin frases de pelea.
+  - **Desliz y Diario:** «No eres algo roto que hay que reparar: estás sanando» y «Eres libre desde el día 1». El aliado tiene 3 mensajes listos para elegir.
+  - **Cuestionar:** el general «te habla con tu voz», con la nota «Suena como tú, pero es la voz del monstruo».
+
 ## Cambios respecto al diseño
 
 - **Rango D:** pide 20 puntos de atributos en total en lugar de «misiones en 5 días distintos». El registro diario empieza hoy, y quien ya llevaba semanas se habría quedado en E sin motivo.
