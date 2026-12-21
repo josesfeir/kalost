@@ -862,7 +862,7 @@ function renderBestiario(){
   if(!S.coronado)return '';
   var bs=RPG.BEASTS,vis=bs.filter(function(b){return RPG.stateOf(S,b)!=='oculto'}),won=bs.filter(function(b){return RPG.isWon(S,b)}).length;
   var h='<section class="panel"><h2 class="ph" style="font-size:18px">'+ic('heart',28)+'Bestiario<span class="n">'+won+' de '+bs.length+'</span></h2><p class="muted" style="font-size:15px;margin:2px 0 8px">Bestias legendarias que se vuelven aliadas.</p>';
-  h+='<div class="dgrid">'+vis.map(function(b){var st=RPG.stateOf(S,b);
+  h+='<div class="dgrid" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))">'+vis.map(function(b){var st=RPG.stateOf(S,b);
     return '<button type="button" class="'+st+'" data-act="rpg-open" data-id="'+b.id+'">'+rpgArt(b,70,st==='vencido'?'aliado':'idle',st==='vencido'?{frame:3,label:b.name}:{fps:4,label:b.name})+'<b>'+esc(b.name)+'</b>'+(st==='vencido'?'<span class="stchip vencido">'+(S.rpg.pet===b.id?'Te acompaña':'Aliado')+'</span>':st==='reconocido'?'<span class="stchip reconocido">Despertó</span>':stChip(st,b))+'</button>'}).join('')+'</div>';
   if(vis.length<bs.length)h+='<p class="muted" style="font-size:15px;margin-top:6px">'+(won===vis.length?'Otra bestia despierta pronto.':'Gánate su confianza y despertará la siguiente.')+'</p>';
   return h+'</section>';

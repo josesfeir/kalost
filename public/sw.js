@@ -1,7 +1,7 @@
 // Service worker de Kalost: permite abrir la app sin conexión y muestra los recordatorios.
 // La API y el perfil de iPhone nunca se guardan en caché.
-// v34: Bestiario (Dullahan sorpresa y bestias aliadas); rpg ?v=5.
-const CACHE = 'kalost-v34';
+// v35: tarjetas del Bestiario sin desbordes en pantalla ancha.
+const CACHE = 'kalost-v35';
 const SHELL = ['/', '/index.html', '/rpg-data.js?v=5', '/rpg.js?v=5', '/manifest.webmanifest', '/icons/icon-64.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
