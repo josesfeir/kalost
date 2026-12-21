@@ -219,8 +219,8 @@ Siete hojas hechas con ChatGPT con los prompts de esta conversación, usando la 
 | Wyvern | `bestia-wyvern.webp` | `assets/characters/bestias/wyvern.webp` | 239×220 | idle, ataque, golpe, aliado |
 | Oso Colosal | `bestia-oso.webp` | `assets/characters/bestias/oso.webp` | 249×220 | idle, ataque, golpe, aliado |
 | Fenrir | `bestia-fenrir.webp` | `assets/characters/bestias/fenrir.webp` | 263×220 | idle, ataque, golpe, aliado |
-| Sleipnir | `bestia-sleipnir.webp` | `assets/characters/bestias/sleipnir.webp` | 229×220 | idle, ataque, golpe, aliado |
+| Sleipnir | `bestia-sleipnir.webp` | `assets/characters/bestias/sleipnir-b.webp` | 229×220 | idle, ataque, golpe, aliado |
 
 - **Recorte:** las celdas se separan por las bandas vacías de cada fila; cada celda conserva la posición que le dio el artista y todas comparten una caja común, escalada a 220 px de alto (WebP 0.92). Los píxeles con alfa ≤ 40 se descartan: Grifo y Sleipnir traían un velo blanco casi invisible.
-- **Sleipnir:** sin bandas vacías entre algunas celdas; el corte va por la línea con menos píxeles y pierde de 2 a 14 píxeles de crin en tres cortes. No se nota a 220 px.
+- **Sleipnir, versión del 21 de diciembre:** hoja nueva (`Hoja de sprites del carnero púrpura.png`, guardada sobre `bestia-sleipnir.webp`; la anterior sigue en git). Sus celdas tienen bandas vacías entre sí y no se pierde ningún píxel. Salida `sleipnir-b.webp`: el nombre cambia para saltar la caché de 7 días.
 - Todas miran a la izquierda. En el Dullahan, la espada que cae en la fila de derrota queda dentro de su celda.
