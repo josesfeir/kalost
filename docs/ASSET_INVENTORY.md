@@ -206,3 +206,21 @@ Cuatro imágenes hechas con ChatGPT a partir de `docs/expansion/08-prompts-coron
 
 - **Recorte:** igual que las hojas anteriores: una caja común para las 16 celdas y altura de 220 px (160 px la catedral). Ninguna celda trae restos de la vecina (revisado sobre fondo magenta).
 - **Rey, versión del 12 de diciembre:** hoja nueva (`Héroe pixel art con espadón gigante.png`, guardada sobre `kalost-6-espadon.webp`). En la fila `walk` ahora lleva el espadón en la mano en lugar de una espada pequeña. Salida `kalost-6c.webp`; el nombre cambia otra vez para saltar la caché.
+
+## Bestiario: Dullahan y bestias aliadas (20 de diciembre de 2026)
+
+Siete hojas hechas con ChatGPT con los prompts de esta conversación, usando la lámina «Bestiario de Magnar» solo como referencia de estilo. Los PNG se guardaron en WebP sin pérdida en `design/sprites-src/bestia-*.webp`. Todavía no se usan en la app: el diseño (Dullahan como jefe sorpresa antes del Rey; las demás como jefes tras la Coronación que se vuelven aliados) está pendiente de construir.
+
+| Recurso | Origen | Salida | Celda | Filas |
+|---|---|---|---|---|
+| Dullahan | `bestia-dullahan.webp` | `assets/characters/bestias/dullahan.webp` | 229×220 | idle, galope, golpe, derrota |
+| Grifo | `bestia-grifo.webp` | `assets/characters/bestias/grifo.webp` | 244×220 | idle, ataque, golpe, aliado |
+| Coloso | `bestia-coloso.webp` | `assets/characters/bestias/coloso.webp` | 269×220 | idle, ataque, golpe, aliado |
+| Wyvern | `bestia-wyvern.webp` | `assets/characters/bestias/wyvern.webp` | 239×220 | idle, ataque, golpe, aliado |
+| Oso Colosal | `bestia-oso.webp` | `assets/characters/bestias/oso.webp` | 249×220 | idle, ataque, golpe, aliado |
+| Fenrir | `bestia-fenrir.webp` | `assets/characters/bestias/fenrir.webp` | 263×220 | idle, ataque, golpe, aliado |
+| Sleipnir | `bestia-sleipnir.webp` | `assets/characters/bestias/sleipnir.webp` | 229×220 | idle, ataque, golpe, aliado |
+
+- **Recorte:** las celdas se separan por las bandas vacías de cada fila; cada celda conserva la posición que le dio el artista y todas comparten una caja común, escalada a 220 px de alto (WebP 0.92). Los píxeles con alfa ≤ 40 se descartan: Grifo y Sleipnir traían un velo blanco casi invisible.
+- **Sleipnir:** sin bandas vacías entre algunas celdas; el corte va por la línea con menos píxeles y pierde de 2 a 14 píxeles de crin en tres cortes. No se nota a 220 px.
+- Todas miran a la izquierda. En el Dullahan, la espada que cae en la fila de derrota queda dentro de su celda.

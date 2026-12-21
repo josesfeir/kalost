@@ -970,5 +970,89 @@
    "unlock",
    "here"
   ]
+ },
+ "bestia-dullahan": {
+  "src": "/assets/characters/bestias/dullahan.webp",
+  "w": 229,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "galope",
+   "golpe",
+   "derrota"
+  ]
+ },
+ "bestia-grifo": {
+  "src": "/assets/characters/bestias/grifo.webp",
+  "w": 244,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "aliado"
+  ]
+ },
+ "bestia-coloso": {
+  "src": "/assets/characters/bestias/coloso.webp",
+  "w": 269,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "aliado"
+  ]
+ },
+ "bestia-wyvern": {
+  "src": "/assets/characters/bestias/wyvern.webp",
+  "w": 239,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "aliado"
+  ]
+ },
+ "bestia-oso": {
+  "src": "/assets/characters/bestias/oso.webp",
+  "w": 249,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "aliado"
+  ]
+ },
+ "bestia-fenrir": {
+  "src": "/assets/characters/bestias/fenrir.webp",
+  "w": 263,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "aliado"
+  ]
+ },
+ "bestia-sleipnir": {
+  "src": "/assets/characters/bestias/sleipnir.webp",
+  "w": 229,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "aliado"
+  ]
  }
 }
