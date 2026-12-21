@@ -226,4 +226,16 @@ t('las bestias despiertan de una en una tras la Coronación y se vencen con su p
   assert.deepStrictEqual(R.refresh(S, D2), ['coloso']);
   assert.strictEqual(R.BEASTS.map(b => b.id).join(), 'grifo,coloso,wyvern,oso,sleipnir,fenrir');
 });
+t('cada bestia del Bestiario está completa y tiene su hoja', () => {
+  const sp = require(path.join(__dirname, '..', 'public', 'assets', 'characters', 'sprites.json'));
+  const all = D.BOSSES.concat([D.REY], D.EXTRA);
+  assert.strictEqual(new Set(all.map(b => b.id)).size, all.length, 'ids únicos');
+  assert.strictEqual(new Set(all.map(b => b.n)).size, all.length, 'números únicos');
+  R.BEASTS.forEach(b => {
+    ['name', 'dungeon', 'say', 'truth', 'story', 'scene', 'trial', 'reward'].forEach(k => assert.ok(b[k], b.id + ' sin ' + k));
+    assert.ok(b.region || b.where, b.id + ' sin region ni where');
+    assert.ok(sp[b.scene], b.id + ': no existe el escenario ' + b.scene);
+    assert.deepStrictEqual((sp['jefe-' + b.id] || {}).rows, ['idle', 'ataque', 'golpe', 'aliado'], b.id + ' sin hoja jefe-' + b.id);
+  });
+});
 console.log(n + ' pruebas correctas');

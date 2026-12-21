@@ -432,6 +432,7 @@ img{display:block;max-width:100%}
 .dgrid>*{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:inherit;font:inherit;text-align:center;cursor:pointer}
 .dgrid b{font-size:13px;line-height:1.1}
 .dgrid .oculto{opacity:.6;cursor:default}
+.spr.sil{filter:brightness(0) drop-shadow(0 0 1px #b9a8ff)}
 .dgrid .vencido{border-color:var(--teal)}
 .dgrid .desafio{border-color:var(--gold)}
 .dhead{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-top:6px}
@@ -857,14 +858,15 @@ function renderMazmorras(){
   h+='<p class="dhead"><span style="color:#ff6fd2">La Torre del Rey Demonio</span></p>'+(shown(RD.REY)?'<div class="dgrid" style="grid-template-columns:minmax(0,1fr)">'+dCell(RD.REY)+'</div>':'<p class="muted" style="font-size:15px;margin:0 0 8px">Bajo la niebla del Rey.</p>');
   return h+'</section>';
 }
-// Bestiario: tras la Coronación las bestias despiertan de una en una; solo se ven las que ya despertaron.
+// Bestiario: tras la Coronación las bestias despiertan de una en una; las demás se ven como siluetas sin nombre.
+// Sale de EXTRA (rpg-data.js): para añadir una bestia no hay que tocar esta función.
 function renderBestiario(){
-  if(!S.coronado)return '';
   var bs=RPG.BEASTS,vis=bs.filter(function(b){return RPG.stateOf(S,b)!=='oculto'}),won=bs.filter(function(b){return RPG.isWon(S,b)}).length;
   var h='<section class="panel"><h2 class="ph" style="font-size:18px">'+ic('heart',28)+'Bestiario<span class="n">'+won+' de '+bs.length+'</span></h2><p class="muted" style="font-size:15px;margin:2px 0 8px">Bestias legendarias que se vuelven aliadas.</p>';
-  h+='<div class="dgrid" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))">'+vis.map(function(b){var st=RPG.stateOf(S,b);
+  h+='<div class="dgrid" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))">'+bs.map(function(b){var st=RPG.stateOf(S,b);
+    if(st==='oculto')return '<div class="oculto">'+rpgArt(b,70,'idle',{frame:0,cls:'sil',label:'Bestia dormida'})+'<b>???</b><small class="muted" style="font-size:12px">Dormida</small></div>';
     return '<button type="button" class="'+st+'" data-act="rpg-open" data-id="'+b.id+'">'+rpgArt(b,70,st==='vencido'?'aliado':'idle',st==='vencido'?{frame:3,label:b.name}:{fps:4,label:b.name})+'<b>'+esc(b.name)+'</b>'+(st==='vencido'?'<span class="stchip vencido">'+(S.rpg.pet===b.id?'Te acompaña':'Aliado')+'</span>':st==='reconocido'?'<span class="stchip reconocido">Despertó</span>':stChip(st,b))+'</button>'}).join('')+'</div>';
-  if(vis.length<bs.length)h+='<p class="muted" style="font-size:15px;margin-top:6px">'+(won===vis.length?'Otra bestia despierta pronto.':'Gánate su confianza y despertará la siguiente.')+'</p>';
+  if(vis.length<bs.length)h+='<p class="muted" style="font-size:15px;margin-top:6px">'+(!S.coronado?'Despiertan cuando seas Rey de Magnar, en el nivel 50.':won===vis.length?'Otra bestia despierta pronto.':'Gánate su confianza y despertará la siguiente.')+'</p>';
   return h+'</section>';
 }
 function renderMagnar(){
