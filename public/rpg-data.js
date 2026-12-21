@@ -67,8 +67,45 @@
   var REY = { id: 'rey', n: 13, region: null, act: 3, km: 340, name: 'El Rey Demonio', dungeon: 'La cima de la Torre', ecos: 'Velos',
     say: '«Tú eres tus pensamientos.»', truth: 'No tengo que creer todo lo que pienso.', trap: 'Si lo pienso, debe ser verdad.',
     story: 'Alimentó las doce mentiras desde su trono. Sin sus generales, solo le queda el velo que cubre su torre.',
-    trial: { c: 'gran', n: 5, go: 'hoy', text: 'La Gran Expedición: completa una misión de Foco, una de Calma, una de Cuerpo, una de Vínculos y una expedición de enfoque. Sin plazo.' },
+    trial: { c: 'gran', n: 5, go: 'hoy', text: 'La Gran Expedición: completa una misión de Foco, una de Calma, una de Cuerpo, una de Vínculos y una expedición de enfoque.' },
     reward: { xp: 200, km: 5 } };
+
+  // Fuera de la campaña de los 13: no cuentan para generales vencidos, regiones ni el Códice.
+  // kind 'jinete': el Dullahan aparece de improviso (un día cualquiera tras vencer a 8 generales) y es opcional.
+  // ally: las bestias despiertan de una en una tras la Coronación; al vencerlas se unen al Bestiario.
+  var EXTRA = [
+    { id: 'dullahan', n: 14, kind: 'jinete', region: null, where: 'El camino', scene: 'lugar-claro', name: 'El Dullahan', dungeon: 'El Camino sin Cabeza', ecos: 'Galopes',
+      ann: '¡Un jinete sin cabeza cruza el camino!',
+      say: '«Ya lo hiciste sin darte cuenta. ¿Para qué parar ahora?»', truth: 'Puedo frenar y elegir, aunque haya empezado en automático.', trap: 'Si ya empecé, da igual seguir.',
+      story: 'Cabalga sin cabeza porque nunca se detuvo a pensar hacia dónde iba. Aparece sin avisar, como el piloto automático, y se desvanece cuando alguien frena.',
+      trial: { c: 'rests', n: 3, go: 'enfoque', text: 'Termina 3 descansos completos en el campamento de Enfoque. Frenar a tiempo también es avanzar.' },
+      reward: { xp: 120, km: 3 } },
+    { id: 'grifo', n: 15, ally: true, region: 'foco', scene: 'lugar-torre', name: 'El Grifo', dungeon: 'El Nido de las Alturas',
+      say: '«Desde aquí arriba nadie se pierde. ¿Podrás seguirme con la mirada?»', truth: 'Desde las alturas, el Grifo te recuerda mirar el camino entero antes de dar el siguiente paso.',
+      story: 'Guardián de las alturas del Reino del Foco. Solo confía en quien mantiene la mirada en lo que importa.',
+      trial: { c: 'qfoco', n: 7, go: 'hoy', text: 'Cumple 7 misiones de Foco.' }, reward: { xp: 100, km: 2 } },
+    { id: 'coloso', n: 16, ally: true, region: 'calma', scene: 'lugar-lago', name: 'El Coloso', dungeon: 'Las Marismas Hondas',
+      say: '«Nada me mueve. ¿Podrás quedarte en calma conmigo?»', truth: 'El Coloso te enseña que la calma también es fuerza: lenta, pero imparable.',
+      story: 'Duerme bajo el musgo de las marismas del Bosque de la Calma. Despierta con el ruido y solo se apacigua con quien sabe bajar el ritmo.',
+      trial: { c: 'qcalma', n: 7, go: 'hoy', text: 'Cumple 7 misiones de Calma.' }, reward: { xp: 100, km: 2 } },
+    { id: 'wyvern', n: 17, ally: true, region: 'cuerpo', scene: 'lugar-bosque', name: 'La Wyvern', dungeon: 'El Pico de las Tormentas',
+      say: '«Mis alas nunca se cansan. ¿Y las tuyas?»', truth: 'La Wyvern te recuerda que el cuerpo va primero: muévelo y la mente lo sigue.',
+      story: 'Vuela entre los picos nevados de las Cumbres del Cuerpo. Respeta a quien entrena, aunque sea un poco cada día.',
+      trial: { c: 'qcuerpo', n: 7, go: 'hoy', text: 'Cumple 7 misiones de Cuerpo.' }, reward: { xp: 100, km: 2 } },
+    { id: 'oso', n: 18, ally: true, region: 'vinculos', scene: 'lugar-aldea', name: 'El Oso Colosal', dungeon: 'La Cueva del Guardián',
+      say: '«Protejo a los míos. ¿Quiénes son los tuyos?»', truth: 'El Oso Colosal protege lo que construiste: nadie sana solo, y tú tampoco tienes que hacerlo.',
+      story: 'Guarda la entrada de la Ciudad de los Vínculos. Solo baja la guardia ante quien cuida de los demás.',
+      trial: { c: 'qvinculos', n: 7, go: 'hoy', text: 'Cumple 7 misiones de Vínculos.' }, reward: { xp: 100, km: 2 } },
+    { id: 'sleipnir', n: 19, ally: true, region: null, where: 'Los caminos de Magnar', scene: 'lugar-puente', name: 'Sleipnir', dungeon: 'Los Establos del Viento',
+      say: '«Ocho patas y ningún descanso. ¿Me alcanzas?»', truth: 'Sleipnir te lleva lejos, pero a su ritmo: una expedición cada vez.',
+      story: 'El corcel de ocho patas recorre todos los caminos de Magnar. Solo deja que lo monte quien sabe sostener el enfoque.',
+      trial: { c: 'sessions', n: 5, go: 'enfoque', text: 'Completa 5 expediciones de enfoque.' }, reward: { xp: 100, km: 2 } },
+    { id: 'fenrir', n: 20, ally: true, region: null, where: 'Las ruinas del lobo', scene: 'lugar-torre', name: 'Fenrir', dungeon: 'Las Ruinas Encadenadas',
+      say: '«Mis cadenas no me sujetan a mí. Te sujetan a ti.»', truth: 'El lobo que antes te cazaba ahora cuida tu puerta.',
+      story: 'El hambre más antigua del monstruo, encadenada bajo las ruinas. Despierta cuando las demás bestias ya caminan a tu lado.',
+      trial: { c: 'gran', n: 5, go: 'hoy', text: 'La gran prueba: completa una misión de Foco, una de Calma, una de Cuerpo, una de Vínculos y una expedición de enfoque.' },
+      reward: { xp: 200, km: 3 } }
+  ];
 
   var RANKS = [
     { id: 'E', name: 'Aspirante', req: [] },
@@ -104,7 +141,7 @@
     aldara: { name: 'Aldara', role: 'Maestra del Gremio', color: '#7CF0C8' }
   };
 
-  var DATA = { REGIONS: REGIONS, BOSSES: BOSSES, REY: REY, RANKS: RANKS, REQ_TEXT: REQ_TEXT, WEEKLY: WEEKLY, WEEKLY_XP: WEEKLY_XP,
+  var DATA = { REGIONS: REGIONS, BOSSES: BOSSES, REY: REY, EXTRA: EXTRA, RANKS: RANKS, REQ_TEXT: REQ_TEXT, WEEKLY: WEEKLY, WEEKLY_XP: WEEKLY_XP,
     WEEKLY_BONUS: WEEKLY_BONUS, SPECIAL_TIERS: SPECIAL_TIERS, SPECIAL_XP: SPECIAL_XP, NPC: NPC, BOSS_XP: 60, BOSS_KM: 2 };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA; else root.KALOST_RPG_DATA = DATA;
 })(this);

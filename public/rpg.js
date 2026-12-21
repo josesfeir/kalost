@@ -2,8 +2,9 @@
 // Funciones puras sobre el estado S (sin DOM), para poder probarlas con Node: node scripts/test-rpg.js
 (function (root) {
   function make(D) {
-    var ALL = D.BOSSES.concat([D.REY]);
-    var BY = {}; ALL.forEach(function (b) { BY[b.id] = b; });
+    var ALL = D.BOSSES.concat([D.REY]), EXTRA = D.EXTRA || [];
+    var BY = {}; ALL.concat(EXTRA).forEach(function (b) { BY[b.id] = b; });
+    var BEASTS = EXTRA.filter(function (b) { return b.ally; });
 
     function dnum(k) { var p = k.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
     function dkey(n) { var d = new Date(n * 86400000); return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2); }
@@ -54,7 +55,9 @@
     function regionDone(S, rid) { return regionBosses(rid).every(function (b) { return isWon(S, b); }); }
     function regionsFree(S) { return D.REGIONS.filter(function (g) { return regionDone(S, g.id); }).length; }
     function act1Done(S) { return D.BOSSES.every(function (b) { return b.act !== 1 || isWon(S, b); }); }
-    function canAppear(S, b) {
+    function canAppear(S, b, today) {
+      if (b.kind === 'jinete') return wonCount(S) >= 8 && !isWon(S, D.REY) && !!today && dnum(today) % 3 === 0; // de improviso: no se sabe qué día
+      if (b.ally) { var i = BEASTS.indexOf(b); return !!S.coronado && (i === 0 || isWon(S, BEASTS[i - 1])); } // de una en una
       if (b.act === 1) return S.km >= b.km && D.BOSSES.filter(function (x) { return x.act === 1 && isWon(S, x); }).length >= b.lie;
       if (b.act === 3) return wonCount(S) >= D.BOSSES.length && S.km >= b.km;
       var g = D.REGIONS.filter(function (x) { return x.id === b.region; })[0];
@@ -65,9 +68,10 @@
     // Avista a los generales cuyos requisitos ya se cumplen; devuelve los nuevos.
     function refresh(S, today) {
       var news = [];
-      ALL.forEach(function (b) {
-        if (stateOf(S, b) !== 'oculto' || !canAppear(S, b)) return;
+      ALL.concat(EXTRA).forEach(function (b) {
+        if (stateOf(S, b) !== 'oculto' || !canAppear(S, b, today)) return;
         var x = rec(S, b.id); x.st = 'visto'; x.at.visto = today; news.push(b.id);
+        if (b.ally) { x.st = 'reconocido'; x.at.reconocido = today; } // las bestias no traen mentira: van directas a la prueba
         S.rpg.inbox.push({ t: 'visto', id: b.id, d: today });
       });
       if (S.rpg.inbox.length > 20) S.rpg.inbox.splice(0, S.rpg.inbox.length - 20);
@@ -219,7 +223,7 @@
       return 0;
     }
 
-    return { D: D, ALL: ALL, BY: BY, ensure: ensure, isWon: isWon, stateOf: stateOf, wonCount: wonCount, regionBosses: regionBosses, regionDone: regionDone,
+    return { D: D, ALL: ALL, BY: BY, EXTRA: EXTRA, BEASTS: BEASTS, ensure: ensure, isWon: isWon, stateOf: stateOf, wonCount: wonCount, regionBosses: regionBosses, regionDone: regionDone,
       regionsFree: regionsFree, act1Done: act1Done, canAppear: canAppear, refresh: refresh, ev: ev, daysCount: daysCount, val: val, progress: progress,
       recognize: recognize, accept: accept, pause: pause, tick: tick, claim: claim, reps: reps, rankReqs: rankReqs, checkRank: checkRank, rank: rank,
       nextRank: nextRank, weekly: weekly, payWeekly: payWeekly, specials: specials, paySpecial: paySpecial, returnCheck: returnCheck, weekStart: weekStart };

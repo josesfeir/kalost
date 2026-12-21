@@ -971,19 +971,19 @@
    "here"
   ]
  },
- "bestia-dullahan": {
+ "jefe-dullahan": {
   "src": "/assets/characters/bestias/dullahan.webp",
   "w": 229,
   "h": 220,
   "cols": 4,
   "rows": [
    "idle",
-   "galope",
+   "ataque",
    "golpe",
    "derrota"
   ]
  },
- "bestia-grifo": {
+ "jefe-grifo": {
   "src": "/assets/characters/bestias/grifo.webp",
   "w": 244,
   "h": 220,
@@ -995,7 +995,7 @@
    "aliado"
   ]
  },
- "bestia-coloso": {
+ "jefe-coloso": {
   "src": "/assets/characters/bestias/coloso.webp",
   "w": 269,
   "h": 220,
@@ -1007,7 +1007,7 @@
    "aliado"
   ]
  },
- "bestia-wyvern": {
+ "jefe-wyvern": {
   "src": "/assets/characters/bestias/wyvern.webp",
   "w": 239,
   "h": 220,
@@ -1019,7 +1019,7 @@
    "aliado"
   ]
  },
- "bestia-oso": {
+ "jefe-oso": {
   "src": "/assets/characters/bestias/oso.webp",
   "w": 249,
   "h": 220,
@@ -1031,7 +1031,7 @@
    "aliado"
   ]
  },
- "bestia-fenrir": {
+ "jefe-fenrir": {
   "src": "/assets/characters/bestias/fenrir.webp",
   "w": 263,
   "h": 220,
@@ -1043,7 +1043,7 @@
    "aliado"
   ]
  },
- "bestia-sleipnir": {
+ "jefe-sleipnir": {
   "src": "/assets/characters/bestias/sleipnir.webp",
   "w": 229,
   "h": 220,

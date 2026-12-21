@@ -192,4 +192,38 @@ t('el registro diario se recorta a 120 días sin perder el total de días', () =
   assert.strictEqual(Object.keys(S.rpg.log).length, 120);
   assert.strictEqual(R.daysCount(S), 150);
 });
+t('el Dullahan aparece de improviso tras 8 generales, es opcional y no cuenta como general', () => {
+  const S = base(); R.ensure(S, D1);
+  const won = n => D.BOSSES.slice(0, n).forEach(b => { S.rpg.b[b.id] = { st: 'vencido', at: {} }; if (b.act === 1) S.lies[b.lie] = true; });
+  const dayOk = k => Math.floor(Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8)) / 86400000) % 3 === 0;
+  const days = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04'], yes = days.find(dayOk), no = days.find(k => !dayOk(k));
+  won(7); assert.ok(!R.refresh(S, yes).includes('dullahan'), 'con 7 generales no aparece');
+  won(8); assert.ok(!R.refresh(S, no).includes('dullahan'), 'no aparece todos los días');
+  assert.ok(R.refresh(S, yes).includes('dullahan'));
+  assert.strictEqual(R.stateOf(S, 'dullahan'), 'visto', 'trae mentira: hay que reconocerla');
+  assert.strictEqual(R.wonCount(S), 8);
+  S.rpg.b.dullahan.st = 'vencido'; assert.strictEqual(R.wonCount(S), 8, 'vencerlo no suma generales');
+});
+t('el Dullahan no aparece si el Rey ya cayó', () => {
+  const S = base(); R.ensure(S, D1);
+  D.BOSSES.forEach(b => { S.rpg.b[b.id] = { st: 'vencido', at: {} }; if (b.act === 1) S.lies[b.lie] = true; });
+  S.rpg.b.rey = { st: 'vencido', at: {} };
+  ['2026-12-01', '2026-12-02', '2026-12-03'].forEach(k => assert.ok(!R.refresh(S, k).includes('dullahan')));
+});
+t('las bestias despiertan de una en una tras la Coronación y se vencen con su prueba', () => {
+  const S = base(); R.ensure(S, D1);
+  assert.ok(!R.refresh(S, D1).some(id => R.BY[id].ally), 'sin Coronación no despierta ninguna');
+  S.coronado = true;
+  assert.deepStrictEqual(R.refresh(S, D1).filter(id => R.BY[id].ally), ['grifo']);
+  assert.strictEqual(R.stateOf(S, 'grifo'), 'reconocido', 'sin mentira: directa a la prueba');
+  assert.ok(R.accept(S, 'grifo', D1).ok);
+  for (let i = 0; i < 6; i++) R.ev(S, 'quest', { attr: 'foco' }, D1);
+  assert.strictEqual(R.tick(S, D1), null);
+  R.ev(S, 'quest', { attr: 'foco' }, D2);
+  assert.deepStrictEqual(R.tick(S, D2), { id: 'grifo', train: false });
+  assert.ok(!R.refresh(S, D2).includes('coloso'), 'la siguiente espera a que se cobre');
+  assert.strictEqual(R.claim(S, 'grifo', D2).id, 'grifo');
+  assert.deepStrictEqual(R.refresh(S, D2), ['coloso']);
+  assert.strictEqual(R.BEASTS.map(b => b.id).join(), 'grifo,coloso,wyvern,oso,sleipnir,fenrir');
+});
 console.log(n + ' pruebas correctas');

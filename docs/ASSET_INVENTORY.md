@@ -209,11 +209,11 @@ Cuatro imágenes hechas con ChatGPT a partir de `docs/expansion/08-prompts-coron
 
 ## Bestiario: Dullahan y bestias aliadas (20 de diciembre de 2026)
 
-Siete hojas hechas con ChatGPT con los prompts de esta conversación, usando la lámina «Bestiario de Magnar» solo como referencia de estilo. Los PNG se guardaron en WebP sin pérdida en `design/sprites-src/bestia-*.webp`. Todavía no se usan en la app: el diseño (Dullahan como jefe sorpresa antes del Rey; las demás como jefes tras la Coronación que se vuelven aliados) está pendiente de construir.
+Siete hojas hechas con ChatGPT con los prompts de esta conversación, usando la lámina «Bestiario de Magnar» solo como referencia de estilo. Los PNG se guardaron en WebP sin pérdida en `design/sprites-src/bestia-*.webp`. En la app como `jefe-<id>` (ver `docs/expansion/07-implementado.md`, «Bestiario»).
 
 | Recurso | Origen | Salida | Celda | Filas |
 |---|---|---|---|---|
-| Dullahan | `bestia-dullahan.webp` | `assets/characters/bestias/dullahan.webp` | 229×220 | idle, galope, golpe, derrota |
+| Dullahan (`jefe-dullahan`) | `bestia-dullahan.webp` | `assets/characters/bestias/dullahan.webp` | 229×220 | idle, ataque (galope), golpe, derrota |
 | Grifo | `bestia-grifo.webp` | `assets/characters/bestias/grifo.webp` | 244×220 | idle, ataque, golpe, aliado |
 | Coloso | `bestia-coloso.webp` | `assets/characters/bestias/coloso.webp` | 269×220 | idle, ataque, golpe, aliado |
 | Wyvern | `bestia-wyvern.webp` | `assets/characters/bestias/wyvern.webp` | 239×220 | idle, ataque, golpe, aliado |
