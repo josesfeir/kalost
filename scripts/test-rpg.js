@@ -224,7 +224,7 @@ t('las bestias despiertan de una en una tras la Coronación y se vencen con su p
   assert.ok(!R.refresh(S, D2).includes('coloso'), 'la siguiente espera a que se cobre');
   assert.strictEqual(R.claim(S, 'grifo', D2).id, 'grifo');
   assert.deepStrictEqual(R.refresh(S, D2), ['coloso']);
-  assert.strictEqual(R.BEASTS.map(b => b.id).join(), 'grifo,coloso,wyvern,oso,sleipnir,fenrir');
+  assert.strictEqual(R.BEASTS.map(b => b.id).join(), 'grifo,coloso,wyvern,oso,sleipnir,kitsune,fenrir');
 });
 t('cada bestia del Bestiario está completa y tiene su hoja', () => {
   const sp = require(path.join(__dirname, '..', 'public', 'assets', 'characters', 'sprites.json'));

@@ -1054,5 +1054,17 @@
    "golpe",
    "aliado"
   ]
+ },
+ "jefe-kitsune": {
+  "src": "/assets/characters/bestias/kitsune.webp",
+  "w": 243,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "aliado"
+  ]
  }
 }
