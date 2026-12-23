@@ -221,9 +221,10 @@ Siete hojas hechas con ChatGPT con los prompts de esta conversación, usando la 
 | Fenrir | `bestia-fenrir.webp` | `assets/characters/bestias/fenrir.webp` | 263×220 | idle, ataque, golpe, aliado |
 | Sleipnir | `bestia-sleipnir.webp` | `assets/characters/bestias/sleipnir-b.webp` | 229×220 | idle, ataque, golpe, aliado |
 | Kitsune | `bestia-kitsune.webp` | `assets/characters/bestias/kitsune.webp` | 243×220 | idle, ataque, golpe, aliado |
+| Lord Vampiro (`jefe-vampiro`) | `jefe-vampiro.webp` | `assets/characters/bestias/vampiro.webp` | 228×220 | idle, ataque, golpe, derrota |
 
 - **Recorte:** las celdas se separan por las bandas vacías de cada fila; cada celda conserva la posición que le dio el artista y todas comparten una caja común, escalada a 220 px de alto (WebP 0.92). Los píxeles con alfa ≤ 40 se descartan: Grifo y Sleipnir traían un velo blanco casi invisible.
 - **Sleipnir, versión del 21 de diciembre:** hoja nueva (`Hoja de sprites del carnero púrpura.png`, guardada sobre `bestia-sleipnir.webp`; la anterior sigue en git). Sus celdas tienen bandas vacías entre sí y no se pierde ningún píxel. Salida `sleipnir-b.webp`: el nombre cambia para saltar la caché de 7 días.
 - **Kitsune (22 de diciembre):** en la fila de ataque las llamas se cruzan entre columnas, así que se recortó por trazos conexos y no por líneas rectas. Se descartan los píxeles con alfa ≤ 128 (halo de las llamas).
-- **Pendiente de integrar:** `design/sprites-src/jefe-vampiro.webp`, hoja del Lord Vampiro (idle, ataque, golpe, derrota). Aún no se usa en la app.
+- **Lord Vampiro (22 de diciembre):** recortado por trazos conexos, igual que el Kitsune.
 - Todas miran a la izquierda. En el Dullahan, la espada que cae en la fila de derrota queda dentro de su celda.

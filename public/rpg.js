@@ -55,11 +55,14 @@
     function regionDone(S, rid) { return regionBosses(rid).every(function (b) { return isWon(S, b); }); }
     function regionsFree(S) { return D.REGIONS.filter(function (g) { return regionDone(S, g.id); }).length; }
     function act1Done(S) { return D.BOSSES.every(function (b) { return b.act !== 1 || isWon(S, b); }); }
+    // El Lord Vampiro cierra el paso al Rey, salvo a quien ya lo había avistado antes de que existiera.
+    function lordBlocks(S) { return !!BY.vampiro && wonCount(S) >= D.BOSSES.length && !isWon(S, 'vampiro') && stateOf(S, D.REY) === 'oculto'; }
     function canAppear(S, b, today) {
       if (b.kind === 'jinete') return wonCount(S) >= 8 && !isWon(S, D.REY) && !!today && dnum(today) % 3 === 0; // de improviso: no se sabe qué día
+      if (b.kind === 'lord') return wonCount(S) >= D.BOSSES.length && !isWon(S, D.REY);
       if (b.ally) { var i = BEASTS.indexOf(b); return !!S.coronado && (i === 0 || isWon(S, BEASTS[i - 1])); } // de una en una
       if (b.act === 1) return S.km >= b.km && D.BOSSES.filter(function (x) { return x.act === 1 && isWon(S, x); }).length >= b.lie;
-      if (b.act === 3) return wonCount(S) >= D.BOSSES.length && S.km >= b.km;
+      if (b.act === 3) return wonCount(S) >= D.BOSSES.length && S.km >= b.km && !lordBlocks(S);
       var g = D.REGIONS.filter(function (x) { return x.id === b.region; })[0];
       if (!act1Done(S) || S.km < g.km || wonCount(S) < g.need) return false;
       if (b.order === 1) return true;
@@ -223,7 +226,7 @@
       return 0;
     }
 
-    return { D: D, ALL: ALL, BY: BY, EXTRA: EXTRA, BEASTS: BEASTS, ensure: ensure, isWon: isWon, stateOf: stateOf, wonCount: wonCount, regionBosses: regionBosses, regionDone: regionDone,
+    return { D: D, ALL: ALL, BY: BY, EXTRA: EXTRA, BEASTS: BEASTS, lordBlocks: lordBlocks, ensure: ensure, isWon: isWon, stateOf: stateOf, wonCount: wonCount, regionBosses: regionBosses, regionDone: regionDone,
       regionsFree: regionsFree, act1Done: act1Done, canAppear: canAppear, refresh: refresh, ev: ev, daysCount: daysCount, val: val, progress: progress,
       recognize: recognize, accept: accept, pause: pause, tick: tick, claim: claim, reps: reps, rankReqs: rankReqs, checkRank: checkRank, rank: rank,
       nextRank: nextRank, weekly: weekly, payWeekly: payWeekly, specials: specials, paySpecial: paySpecial, returnCheck: returnCheck, weekStart: weekStart };

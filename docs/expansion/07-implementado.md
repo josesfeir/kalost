@@ -35,6 +35,7 @@
 
 - **Bestiario (20 de diciembre):** contenido fuera de la campaña de los 13, en `EXTRA` de `rpg-data.js`. Usa el mismo flujo que los generales (aviso en Hoy, contrato, desafío, cobro en el gremio) y no cuenta para generales vencidos, regiones, rangos ni el Códice.
   - **El Dullahan, jefe sorpresa:** aparece una sola vez, de improviso (un día cualquiera de cada tres) después de vencer a 8 generales y mientras el Rey siga en pie. Trae mentira y se reconoce en Cuestionar. Prueba: 3 descansos completos en el campamento. Es opcional para llegar al Rey; al vencerlo desaparece (no se une a nadie).
+  - **El Lord Vampiro, segundo al mando (22 de diciembre):** aparece al vencer a los 12 generales, sin importar los km. Es obligatorio: el Rey no se avista hasta cobrar su contrato (`lordBlocks` en `rpg.js`). A quien ya había avistado al Rey no lo bloquea: le sale como opcional. Trae mentira. Prueba: 3 misiones o expediciones después de las 18:00 (contador `late`, el mismo del Espectro). Da 150 XP y 3 km; al vencerlo desaparece y no cuenta como general.
   - **Siete bestias tras la Coronación:** Grifo (7 misiones de Foco), Coloso (Calma), Wyvern (Cuerpo), Oso Colosal (Vínculos), Sleipnir (5 expediciones de enfoque), Kitsune (3 días con 3 misiones o menos, todas cumplidas; añadido el 22 de diciembre) y Fenrir (la gran prueba mixta). Despiertan de una en una: la siguiente, al cobrar la anterior. No traen mentira: van directas a la prueba. Al vencerlas se unen al Bestiario (Magnar) y una de ellas, a elegir, acompaña en Hoy con su frase. Solo compañía: ningún bonus.
   - El Oso iba a vencerse con días de escudos activos, pero la app no guarda ese historial (está en el servidor y depende del PIN); se vence con misiones de Vínculos.
   - **Antes de despertar** cada bestia se ve en Magnar como silueta «???»; antes de la Coronación, con el aviso «Despiertan cuando seas Rey de Magnar, en el nivel 50».
@@ -46,7 +47,7 @@
 
 - **Rango D:** pide 20 puntos de atributos en total en lugar de «misiones en 5 días distintos». El registro diario empieza hoy, y quien ya llevaba semanas se habría quedado en E sin motivo.
 - **Blasones:** son 40 en total, no 44 (24 + 8 + 4 + 4).
-- **Caché de los scripts:** `rpg-data.js` y `rpg.js` se cargan con `?v=6` porque el servidor cachea los `.js` 7 días. **Hay que subir ese número cada vez que cambien.**
+- **Caché de los scripts:** `rpg-data.js` y `rpg.js` se cargan con `?v=7` porque el servidor cachea los `.js` 7 días. **Hay que subir ese número cada vez que cambien.**
 - **El Camino y la Torre (4 de diciembre):** la Torre es la última parada, porque ahí está el Rey Demonio. Ya no hay huida a la Fortaleza del Velo; su mazmorra se llama «La cima de la Torre» y usa la hoja `fortaleza`.
   - **La ruta tiene 10 paradas hasta el km 340:** Claro 0, Aldea 10, Bosque 25, Puente 45, Lago 65, Reino del Foco 120, Bosque de la Calma 165, Cumbres del Cuerpo 215, Ciudad de los Vínculos 270 y la Torre 340.
   - **Cada parada pide sus km y generales vencidos:** 1, 2 y 3 en el Camino; 4, 6, 8 y 10 en las regiones; y los 12 en la Torre.

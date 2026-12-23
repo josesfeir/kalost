@@ -72,6 +72,7 @@
 
   // Fuera de la campaña de los 13: no cuentan para generales vencidos, regiones ni el Códice.
   // kind 'jinete': el Dullahan aparece de improviso (un día cualquiera tras vencer a 8 generales) y es opcional.
+  // kind 'lord': el Lord Vampiro sale tras los 12 generales y el Rey no aparece hasta vencerlo.
   // ally: las bestias despiertan de una en una tras la Coronación; al vencerlas se unen al Bestiario.
   var EXTRA = [
     { id: 'dullahan', n: 14, kind: 'jinete', region: null, where: 'El camino', scene: 'lugar-claro', name: 'El Dullahan', dungeon: 'El Camino sin Cabeza', ecos: 'Galopes',
@@ -80,6 +81,12 @@
       story: 'Cabalga sin cabeza porque nunca se detuvo a pensar hacia dónde iba. Aparece sin avisar, como el piloto automático, y se desvanece cuando alguien frena.',
       trial: { c: 'rests', n: 3, go: 'enfoque', text: 'Termina 3 descansos completos en el campamento de Enfoque. Frenar a tiempo también es avanzar.' },
       reward: { xp: 120, km: 3 } },
+    { id: 'vampiro', n: 22, kind: 'lord', region: null, where: 'La puerta de la Torre', scene: 'lugar-torre', name: 'El Lord Vampiro', dungeon: 'El Salón de la Medianoche', ecos: 'Murciélagos',
+      ann: '¡El segundo al mando del Rey te corta el paso!',
+      say: '«La noche ya está perdida. Mañana empiezas.»', truth: 'La noche también es mía. Un paso pequeño todavía cuenta.', trap: 'Si ya es de noche, el día no tiene arreglo.',
+      story: 'Mano derecha del Rey Demonio. Mientras los doce generales te robaban el día, él se quedaba con tus noches. Guarda la última puerta antes del trono.',
+      trial: { c: 'late', n: 3, go: 'hoy', text: 'Completa 3 misiones o expediciones de enfoque después de las 18:00. No hace falta que sean el mismo día.' },
+      reward: { xp: 150, km: 3 } },
     { id: 'grifo', n: 15, ally: true, region: 'foco', scene: 'lugar-torre', name: 'El Grifo', dungeon: 'El Nido de las Alturas',
       say: '«Desde aquí arriba nadie se pierde. ¿Podrás seguirme con la mirada?»', truth: 'Desde las alturas, el Grifo te recuerda mirar el camino entero antes de dar el siguiente paso.',
       story: 'Guardián de las alturas del Reino del Foco. Solo confía en quien mantiene la mirada en lo que importa.',

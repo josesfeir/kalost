@@ -124,12 +124,14 @@ t('el segundo general de una región aparece al vencer al primero; el Rey con lo
   R.refresh(S, D1);
   assert.strictEqual(R.stateOf(S, 'rey'), 'oculto', 'con los 12 pero sin llegar a la Torre, el Rey no aparece');
   S.km = D.REY.km; R.refresh(S, D1);
+  assert.strictEqual(R.stateOf(S, 'rey'), 'oculto', 'el Lord Vampiro le cierra el paso');
+  S.rpg.b.vampiro.st = 'vencido'; R.refresh(S, D1);
   assert.strictEqual(R.stateOf(S, 'rey'), 'visto');
   assert.strictEqual(R.regionsFree(S), 4);
 });
 t('la Gran Expedición pide los 4 atributos y una expedición', () => {
   const S = base({ km: D.REY.km, lies: [true, true, true, true] }); R.ensure(S, D1);
-  D.BOSSES.forEach(b => { S.rpg.b[b.id] = { st: 'vencido', at: {} }; }); R.refresh(S, D1);
+  D.BOSSES.forEach(b => { S.rpg.b[b.id] = { st: 'vencido', at: {} }; }); S.rpg.b.vampiro = { st: 'vencido', at: {} }; R.refresh(S, D1);
   R.recognize(S, 'rey', D1); R.accept(S, 'rey', D1);
   ['foco', 'calma', 'cuerpo'].forEach(a => R.ev(S, 'quest', { attr: a }, D1));
   S.sessions = 3;
@@ -209,6 +211,29 @@ t('el Dullahan no aparece si el Rey ya cayó', () => {
   D.BOSSES.forEach(b => { S.rpg.b[b.id] = { st: 'vencido', at: {} }; if (b.act === 1) S.lies[b.lie] = true; });
   S.rpg.b.rey = { st: 'vencido', at: {} };
   ['2026-12-01', '2026-12-02', '2026-12-03'].forEach(k => assert.ok(!R.refresh(S, k).includes('dullahan')));
+});
+t('el Lord Vampiro sale tras los 12 generales, se vence de noche y abre el paso al Rey', () => {
+  const S = base({ km: D.REY.km, lies: [true, true, true, true] }); R.ensure(S, D1);
+  const win = bs => bs.forEach(b => { S.rpg.b[b.id] = { st: 'vencido', at: {} }; });
+  win(D.BOSSES.slice(0, 11)); assert.ok(!R.refresh(S, D1).includes('vampiro'), 'con 11 no aparece');
+  assert.ok(!R.lordBlocks(S));
+  win(D.BOSSES); let news = R.refresh(S, D1);
+  assert.ok(news.includes('vampiro') && !news.includes('rey')); assert.ok(R.lordBlocks(S));
+  R.recognize(S, 'vampiro', D1); assert.ok(R.accept(S, 'vampiro', D1).ok);
+  R.ev(S, 'quest', { attr: 'foco' }, D1); R.ev(S, 'quest', { attr: 'foco', late: true }, D1); R.ev(S, 'session', { len: 15, late: true }, D1);
+  assert.strictEqual(R.tick(S, D1), null, 'solo cuentan las de después de las 18:00');
+  R.ev(S, 'quest', { attr: 'calma', late: true }, D2);
+  assert.deepStrictEqual(R.tick(S, D2), { id: 'vampiro', train: false });
+  assert.ok(!R.refresh(S, D2).includes('rey'), 'el Rey espera a que se cobre');
+  R.claim(S, 'vampiro', D2); assert.ok(R.refresh(S, D2).includes('rey')); assert.ok(!R.lordBlocks(S));
+  assert.strictEqual(R.wonCount(S), 12, 'no cuenta como general');
+});
+t('el Lord Vampiro no bloquea a quien ya había avistado o vencido al Rey', () => {
+  const S = base({ km: D.REY.km, lies: [true, true, true, true] }); R.ensure(S, D1);
+  D.BOSSES.forEach(b => { S.rpg.b[b.id] = { st: 'vencido', at: {} }; });
+  S.rpg.b.rey = { st: 'visto', at: {} }; assert.ok(R.refresh(S, D1).includes('vampiro'), 'aparece, pero es opcional');
+  assert.ok(!R.lordBlocks(S)); assert.strictEqual(R.stateOf(S, 'rey'), 'visto');
+  delete S.rpg.b.vampiro; S.rpg.b.rey.st = 'vencido'; assert.ok(!R.refresh(S, D1).includes('vampiro'));
 });
 t('las bestias despiertan de una en una tras la Coronación y se vencen con su prueba', () => {
   const S = base(); R.ensure(S, D1);

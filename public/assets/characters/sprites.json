@@ -1066,5 +1066,17 @@
    "golpe",
    "aliado"
   ]
+ },
+ "jefe-vampiro": {
+  "src": "/assets/characters/bestias/vampiro.webp",
+  "w": 228,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "derrota"
+  ]
  }
 }

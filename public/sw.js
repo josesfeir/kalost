@@ -1,8 +1,8 @@
 // Service worker de Kalost: permite abrir la app sin conexión y muestra los recordatorios.
 // La API y el perfil de iPhone nunca se guardan en caché.
-// v38: el Kitsune se une al Bestiario.
-const CACHE = 'kalost-v38';
-const SHELL = ['/', '/index.html', '/rpg-data.js?v=6', '/rpg.js?v=6', '/manifest.webmanifest', '/icons/icon-64.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
+// v39: el Lord Vampiro guarda la puerta del Rey.
+const CACHE = 'kalost-v39';
+const SHELL = ['/', '/index.html', '/rpg-data.js?v=7', '/rpg.js?v=7', '/manifest.webmanifest', '/icons/icon-64.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
