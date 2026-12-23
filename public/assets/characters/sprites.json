@@ -1078,5 +1078,53 @@
    "golpe",
    "derrota"
   ]
+ },
+ "jefe-kirin": {
+  "src": "/assets/characters/bestias/kirin.webp",
+  "w": 242,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "aliado"
+  ]
+ },
+ "jefe-manticora": {
+  "src": "/assets/characters/bestias/manticora.webp",
+  "w": 239,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "ataque",
+   "golpe",
+   "aliado"
+  ]
+ },
+ "brann-forja": {
+  "src": "/assets/characters/brann/brann-forja.webp",
+  "w": 212,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "idle",
+   "habla",
+   "forja",
+   "lista"
+  ]
+ },
+ "mithril": {
+  "src": "/assets/objects/mithril/mithril.webp",
+  "w": 248,
+  "h": 220,
+  "cols": 4,
+  "rows": [
+   "lingote",
+   "collar",
+   "alforjas",
+   "corona"
+  ]
  }
 }

@@ -111,6 +111,14 @@
       say: '«Nueve colas, nueve caminos. ¿Seguro que no los quieres todos?»', truth: 'El Kitsune te recuerda que no hace falta seguir todos los caminos: elige pocos y termínalos.',
       story: 'Zorro de nueve colas que llena el claro de espejismos brillantes. Solo se inclina ante quien elige poco y lo termina.',
       trial: { c: 'calmday', n: 3, go: 'hoy', text: 'Ten 3 días con 3 misiones o menos en Hoy y cúmplelas todas. No hace falta que sean seguidos.' }, reward: { xp: 100, km: 2 } },
+    { id: 'kirin', n: 23, ally: true, region: null, where: 'La pradera sin huellas', scene: 'lugar-bosque', name: 'El Kirin', dungeon: 'El Jardín del Amanecer',
+      say: '«Camino sin aplastar la hierba. ¿Sabes ir así de suave contigo?»', truth: 'El Kirin te recuerda que ir suave también es avanzar.',
+      story: 'Dicen que solo aparece donde alguien se trata con amabilidad. Sus llamas no queman: dan calor.',
+      trial: { c: 'rests', n: 5, go: 'enfoque', text: 'Termina 5 descansos completos de 5 minutos en Enfoque, sin saltarlos.' }, reward: { xp: 100, km: 2 } },
+    { id: 'manticora', n: 24, ally: true, region: null, where: 'El paso de los rugidos', scene: 'lugar-puente', name: 'La Mantícora', dungeon: 'El Desfiladero del Aguijón',
+      say: '«Rugiré hasta que te distraigas. ¿Cuánto aguantas?»', truth: 'La Mantícora te enseña que puedes seguir, aunque algo ruja alrededor.',
+      story: 'Guarda un desfiladero donde todo hace ruido. Respeta a quien la oye rugir y sigue con lo suyo.',
+      trial: { c: 's25', n: 5, go: 'enfoque', text: 'Completa 5 expediciones de enfoque de 25 minutos o más.' }, reward: { xp: 100, km: 2 } },
     { id: 'fenrir', n: 20, ally: true, region: null, where: 'Las ruinas del lobo', scene: 'lugar-torre', name: 'Fenrir', dungeon: 'Las Ruinas Encadenadas',
       say: '«Mis cadenas no me sujetan a mí. Te sujetan a ti.»', truth: 'El lobo que antes te cazaba ahora cuida tu puerta.',
       story: 'El hambre más antigua del monstruo, encadenada bajo las ruinas. Despierta cuando las demás bestias ya caminan a tu lado.',
@@ -152,7 +160,15 @@
     aldara: { name: 'Aldara', role: 'Maestra del Gremio', color: '#7CF0C8' }
   };
 
+  // La Forja de Brann: el mithril se gana entrenando en mazmorras vencidas. Las piezas son solo adorno de la bestia que acompaña.
+  // Cada id es también su fila en la hoja 'mithril'.
+  var FORGE = [
+    { id: 'collar', name: 'Collar de mithril', cost: 3 },
+    { id: 'alforjas', name: 'Alforjas de mithril', cost: 5 },
+    { id: 'corona', name: 'Corona de mithril', cost: 10 }
+  ];
+
   var DATA = { REGIONS: REGIONS, BOSSES: BOSSES, REY: REY, EXTRA: EXTRA, RANKS: RANKS, REQ_TEXT: REQ_TEXT, WEEKLY: WEEKLY, WEEKLY_XP: WEEKLY_XP,
-    WEEKLY_BONUS: WEEKLY_BONUS, SPECIAL_TIERS: SPECIAL_TIERS, SPECIAL_XP: SPECIAL_XP, NPC: NPC, BOSS_XP: 60, BOSS_KM: 2 };
+    WEEKLY_BONUS: WEEKLY_BONUS, SPECIAL_TIERS: SPECIAL_TIERS, SPECIAL_XP: SPECIAL_XP, NPC: NPC, FORGE: FORGE, BOSS_XP: 60, BOSS_KM: 2 };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA; else root.KALOST_RPG_DATA = DATA;
 })(this);

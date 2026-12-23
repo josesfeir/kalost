@@ -23,6 +23,8 @@
       if (!r.seen || typeof r.seen !== 'object') r.seen = {};
       if (!r.spec || typeof r.spec !== 'object') r.spec = {};
       if (!r.week || typeof r.week !== 'object') r.week = { id: '', paid: [] };
+      if (typeof r.mith !== 'number') r.mith = 0;
+      if (!r.forge || typeof r.forge !== 'object') r.forge = {};
       if (!r.rank) r.rank = 'E';
       if (r.active === undefined) r.active = null;
       if (!r.lastOpen) r.lastOpen = today;
@@ -144,7 +146,10 @@
       var x = S.rpg.b[id], p = progress(S, id, today);
       if (p.have < p.need) return null;
       S.rpg.active = null; delete x.snap;
-      if (x.train) { x.train = false; x.rep = (x.rep || 0) + 1; return { id: id, train: true }; }
+      if (x.train) { x.train = false; x.rep = (x.rep || 0) + 1;
+        var mith = S.rpg.mithDay !== today; if (mith) { S.rpg.mith++; S.rpg.mithDay = today; } // 1 al día como máximo
+        return { id: id, train: true, mith: mith };
+      }
       x.st = 'cumplido'; x.at.cumplido = today; if (S.rpg.claim.indexOf(id) < 0) S.rpg.claim.push(id);
       return { id: id, train: false };
     }
@@ -217,6 +222,14 @@
     }
     function paySpecial(S, a) { var s = specials(S).filter(function (x) { return x.attr === a; })[0]; if (!s || !s.ready) return 0; S.rpg.spec[a] = s.tier + 1; return D.SPECIAL_XP; }
 
+    // ---------- Forja de Brann ----------
+    // Gasta el mithril y guarda la pieza para siempre. Devuelve la pieza o null.
+    function forge(S, id, today) {
+      var p = D.FORGE.filter(function (x) { return x.id === id; })[0];
+      if (!p || S.rpg.forge[id] || S.rpg.mith < p.cost) return null;
+      S.rpg.mith -= p.cost; S.rpg.forge[id] = today; return p;
+    }
+
     // ---------- Regreso ----------
     // Al abrir la app: si pasaron 3 días o más, cuenta un regreso (nunca un reproche). Devuelve los días o 0.
     function returnCheck(S, today) {
@@ -229,7 +242,7 @@
     return { D: D, ALL: ALL, BY: BY, EXTRA: EXTRA, BEASTS: BEASTS, lordBlocks: lordBlocks, ensure: ensure, isWon: isWon, stateOf: stateOf, wonCount: wonCount, regionBosses: regionBosses, regionDone: regionDone,
       regionsFree: regionsFree, act1Done: act1Done, canAppear: canAppear, refresh: refresh, ev: ev, daysCount: daysCount, val: val, progress: progress,
       recognize: recognize, accept: accept, pause: pause, tick: tick, claim: claim, reps: reps, rankReqs: rankReqs, checkRank: checkRank, rank: rank,
-      nextRank: nextRank, weekly: weekly, payWeekly: payWeekly, specials: specials, paySpecial: paySpecial, returnCheck: returnCheck, weekStart: weekStart };
+      nextRank: nextRank, weekly: weekly, payWeekly: payWeekly, specials: specials, paySpecial: paySpecial, forge: forge, returnCheck: returnCheck, weekStart: weekStart };
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = make;
   else root.KalostRPG = make(root.KALOST_RPG_DATA);

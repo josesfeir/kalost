@@ -143,7 +143,7 @@ t('entrenar en una mazmorra vencida no da recompensa y suma una repetición', ()
   const S = base({ km: 10, lies: [true, false, false, false] }); R.ensure(S, D1);
   assert.ok(R.accept(S, 'susurrador', D1).train);
   S.slept = 1;
-  assert.deepStrictEqual(R.tick(S, D1), { id: 'susurrador', train: true });
+  assert.deepStrictEqual(R.tick(S, D1), { id: 'susurrador', train: true, mith: true });
   assert.strictEqual(R.reps(S), 1);
   assert.deepStrictEqual(S.rpg.claim, []);
 });
@@ -235,6 +235,19 @@ t('el Lord Vampiro no bloquea a quien ya había avistado o vencido al Rey', () =
   assert.ok(!R.lordBlocks(S)); assert.strictEqual(R.stateOf(S, 'rey'), 'visto');
   delete S.rpg.b.vampiro; S.rpg.b.rey.st = 'vencido'; assert.ok(!R.refresh(S, D1).includes('vampiro'));
 });
+t('el mithril: 1 al día por entrenar, y Brann forja cada pieza una sola vez', () => {
+  const S = base({ km: 10, lies: [true, false, false, false] }); R.ensure(S, D1);
+  const train = d => { assert.ok(R.accept(S, 'susurrador', d).train); S.slept++; return R.tick(S, d).mith; };
+  assert.strictEqual(train(D1), true); assert.strictEqual(train(D1), false, 'el segundo del día no da');
+  assert.strictEqual(S.rpg.mith, 1); assert.strictEqual(train(D2), true);
+  assert.strictEqual(R.forge(S, 'collar', D2), null, 'con 2 no alcanza'); assert.strictEqual(S.rpg.mith, 2);
+  S.rpg.mith = 4; assert.strictEqual(R.forge(S, 'collar', D2).id, 'collar');
+  assert.strictEqual(S.rpg.mith, 1); assert.strictEqual(S.rpg.forge.collar, D2);
+  S.rpg.mith = 9; assert.strictEqual(R.forge(S, 'collar', D2), null, 'no se forja dos veces'); assert.strictEqual(R.forge(S, 'nada', D2), null);
+  R.ensure(S, D2); assert.strictEqual(S.rpg.mith, 9, 'ensure no lo borra');
+  const sp = require(path.join(__dirname, '..', 'public', 'assets', 'characters', 'sprites.json'));
+  D.FORGE.forEach(p => assert.ok(sp.mithril.rows.includes(p.id)));
+});
 t('las bestias despiertan de una en una tras la Coronación y se vencen con su prueba', () => {
   const S = base(); R.ensure(S, D1);
   assert.ok(!R.refresh(S, D1).some(id => R.BY[id].ally), 'sin Coronación no despierta ninguna');
@@ -249,7 +262,7 @@ t('las bestias despiertan de una en una tras la Coronación y se vencen con su p
   assert.ok(!R.refresh(S, D2).includes('coloso'), 'la siguiente espera a que se cobre');
   assert.strictEqual(R.claim(S, 'grifo', D2).id, 'grifo');
   assert.deepStrictEqual(R.refresh(S, D2), ['coloso']);
-  assert.strictEqual(R.BEASTS.map(b => b.id).join(), 'grifo,coloso,wyvern,oso,sleipnir,kitsune,fenrir');
+  assert.strictEqual(R.BEASTS.map(b => b.id).join(), 'grifo,coloso,wyvern,oso,sleipnir,kitsune,kirin,manticora,fenrir');
 });
 t('cada bestia del Bestiario está completa y tiene su hoja', () => {
   const sp = require(path.join(__dirname, '..', 'public', 'assets', 'characters', 'sprites.json'));
